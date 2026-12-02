@@ -33,6 +33,12 @@
 - **Raw/typed inventory mismatch:** data can change between reads or typed parsing
   can omit a malformed row. Report incomplete verification, inspect safe schema
   details privately and allow at most a separately justified bounded retry.
+- **Empty device report or export file:** on 0.3.2 and earlier, `devices_report()`,
+  `generate_device_report()` and exports of client or port-profile models return
+  nothing. See [version-specific defects](response-handling.md#version-specific-defects).
+  Empty output is not evidence that the site has no devices or clients.
+- **Daily access-point statistics look hourly or client-shaped:** the same releases
+  request the wrong report from `get_aps_stats_daily()`. Check the installed source.
 - **Model code instead of friendly name:** check the installed catalogue and exact
   code/case. This is not proof of adoption or connectivity failure. Never replace
   the older model list wholesale with a store scrape.
@@ -42,6 +48,8 @@
 
 Do not enable broad DEBUG logging or print full `UnifiAPIError` values to resolve
 these issues. SDK errors can contain controller-reflected text and older auth
-logging can expose response bodies. Whitelist only the necessary nonsecret fields
+logging can expose response bodies. Even INFO output names sites and URLs, and the
+event query and user-group edit helpers log their request payloads at INFO. A
+record that fails to map is logged at ERROR in full, including WLAN passphrases. Whitelist only the necessary nonsecret fields
 before any diagnostic output or retention. Report a blocker instead of fabricating
 success or trying unrelated network changes.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ with unifi-controller-api installed; live use requires authorized network access and a local controller account.
 metadata:
   author: tnware
-  version: "1.0"
+  version: "1.1"
 ---
 
 # UniFi Controller API
@@ -90,6 +90,8 @@ Read [response handling](references/response-handling.md) before expanding beyon
 the example. Key rules:
 
 - `get_unifi_site(include_health=False, raw=True)` returns site dictionaries.
+  `include_health` has no default. A site's `name` is the internal ID that every
+  `site_name` argument takes; `desc` is only its display label.
 - `get_unifi_site_device(site_name=..., detailed=False, raw=False)` returns typed
   device objects; `raw=True` returns dictionaries. Choose explicitly.
 - `invoke_get_rest_api_call(...)` returns a `requests.Response`, not decoded JSON.
@@ -98,6 +100,17 @@ the example. Key rules:
   revision. Never interpret an error envelope as a record or empty success.
 - Preserve unknown fields and exact model codes; friendly names can lag new
   hardware. Unknown-code fallback does not establish connection failure.
+- Look a helper up before writing a request. The documentation's
+  [method index](https://tnware.github.io/unifi-controller-api/reference/methods/) lists every public
+  `UnifiController` method with its HTTP verb, private endpoint and summary, read
+  from the documented release's source. Confirm the signature in the installed package.
+- Mind units and identifiers: statistics, speed-test and IPS windows are Unix
+  milliseconds, session/authorization windows are seconds, and history lookbacks
+  are hours. Connection commands take MAC addresses; record edits take `_id` values.
+  See [response handling](references/response-handling.md#identifiers-and-units).
+- Releases up to 0.3.2 have helper defects that later source fixes. Check them in
+  [version-specific defects](references/response-handling.md#version-specific-defects)
+  before relying on device reports, daily AP statistics or model exports.
 - For missing helpers, first verify an endpoint against the target Network version.
   The leading-underscore authenticated invoker is private/version-bound, not a
   stable public request API. Do not use it casually or bypass CSRF with bare writes.
@@ -118,6 +131,12 @@ an older release. Never print an exception object or traceback indiscriminately.
 - [Troubleshooting](references/troubleshooting.md)
 - [Executable read-only example](scripts/read_only_inventory.py)
 - [Project README](https://github.com/tnware/unifi-controller-api/blob/main/README.md)
+- [Documentation](https://tnware.github.io/unifi-controller-api/): guides, the generated
+  [method index](https://tnware.github.io/unifi-controller-api/reference/methods/) and
+  [Python API reference](https://tnware.github.io/unifi-controller-api/api/unifi_controller_api/), also as
+  [Markdown](https://tnware.github.io/unifi-controller-api/api/unifi_controller_api/llms.txt). The site is
+  published from each release and its footer names the version and commit; it can be
+  newer than the installed artifact.
 
 Keep this procedure versioned with the package. Validate examples offline in CI
 and against any claimed released artifacts; live tests require their own scope,
