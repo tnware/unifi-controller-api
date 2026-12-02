@@ -1,3 +1,4 @@
+import dataclasses
 import json
 import os
 import time
@@ -30,6 +31,50 @@ from .exceptions import (
 )
 
 logger = get_logger(__name__)
+
+
+def _error_kind(error: BaseException) -> str:
+    """Describe an exception for logs without its message.
+
+    Exception text from requests and from the controller can echo URLs,
+    controller messages and configuration values back, so log lines name only
+    the exception class and, when there is one, the HTTP status. The exception
+    raised to the caller keeps its full message and structured fields.
+    """
+    status = getattr(error, "status_code", None)
+    if status is None:
+        status = getattr(getattr(error, "response", None), "status_code", None)
+    name = type(error).__name__
+    return f"{name}, HTTP {status}" if status is not None else name
+
+
+def _log_unmapped_record(model: type, record: Any, error: BaseException) -> None:
+    """Log a controller record that couldn't be mapped to a model, without its values.
+
+    Records can hold secrets (a WLAN's passphrase, for example), so only the
+    model, the exception class and the names of missing required fields reach
+    ERROR; the field names received go to DEBUG.
+    """
+    missing: List[str] = []
+    if isinstance(record, dict) and dataclasses.is_dataclass(model):
+        mapped, _ = map_api_data_to_model(record, model)
+        missing = [
+            f.name
+            for f in dataclasses.fields(model)
+            if f.default is dataclasses.MISSING
+            and f.default_factory is dataclasses.MISSING
+            and f.name not in mapped
+        ]
+    detail = f"; missing required fields: {', '.join(missing)}" if missing else ""
+    logger.error(
+        f"Skipped a record that could not be mapped to {model.__name__} "
+        f"({_error_kind(error)}){detail}"
+    )
+    if isinstance(record, dict):
+        logger.debug(
+            f"Unmapped {model.__name__} record had fields: "
+            f"{', '.join(sorted(str(key) for key in record))}"
+        )
 
 DEFAULT_REPORT_FIELDS = [
     "site_name",
@@ -200,7 +245,7 @@ class UnifiController:
                 error_message = response_data.get(
                     "message", "Authentication failed.")
                 full_message = f"{error_code}: {error_message}"
-                logger.warning(f"Authentication failed: {full_message}")
+                logger.warning("Authentication failed: the controller rejected the sign-in")
                 raise UnifiAuthenticationError(full_message)
 
             is_unifi_os_response = isinstance(response_data, dict) and (
@@ -222,7 +267,7 @@ class UnifiController:
                 raise UnifiAuthenticationError(error_msg)
         except requests.exceptions.RequestException as e:
             error_msg = f"Authentication failed: {e}"
-            logger.error(error_msg)
+            logger.error(f"Authentication request failed ({_error_kind(e)})")
             raise UnifiAuthenticationError(error_msg) from e
 
     def _invoke_api_call(
@@ -317,7 +362,7 @@ class UnifiController:
 
                         except UnifiAuthenticationError as auth_err:
                             logger.error(
-                                f"Re-authentication failed during retry {retry+1}: {auth_err}")
+                                f"Re-authentication failed during retry {retry+1} ({_error_kind(auth_err)})")
                             break
 
                     if response.status_code == 401:
@@ -338,7 +383,7 @@ class UnifiController:
         except requests.exceptions.RequestException as e:
             if not isinstance(e, UnifiAuthenticationError):
                 error_msg = f"API {method} request to {url} failed: {str(e)}"
-                logger.error(error_msg)
+                logger.error(f"API {method} request to {url} failed ({_error_kind(e)})")
                 raise UnifiAPIError(
                     error_msg,
                     method=method,
@@ -376,7 +421,7 @@ class UnifiController:
                 logger.warning("CSRF token not found within JWT payload.")
                 return None
         except (IndexError, binascii.Error, json.JSONDecodeError, UnicodeDecodeError) as e:
-            logger.error(f"Error decoding JWT payload from TOKEN cookie: {e}")
+            logger.error(f"Error decoding JWT payload from TOKEN cookie ({_error_kind(e)})")
             return None
 
     def invoke_get_rest_api_call(self, url, headers=None, timeout=None):
@@ -446,7 +491,7 @@ class UnifiController:
 
                         except UnifiAuthenticationError as auth_err:
                             logger.error(
-                                f"Re-authentication failed: {auth_err}")
+                                f"Re-authentication failed ({_error_kind(auth_err)})")
 
                     if response.status_code == 401:
                         raise UnifiAuthenticationError(
@@ -464,7 +509,7 @@ class UnifiController:
         except requests.exceptions.RequestException as e:
             if not isinstance(e, UnifiAuthenticationError):
                 error_msg = f"API GET request to {url} failed: {str(e)}"
-                logger.error(error_msg)
+                logger.error(f"API GET request to {url} failed ({_error_kind(e)})")
                 raise UnifiAPIError(
                     error_msg,
                     method="GET",
@@ -483,7 +528,7 @@ class UnifiController:
         if not isinstance(meta, dict) or meta.get("rc") != "error":
             return
         error_msg = str(meta.get("msg") or f"API request to {uri} failed")
-        logger.warning(f"UniFi API error for {uri}: {error_msg}")
+        logger.warning(f"Controller returned an error response for {method} {uri}")
         raise UnifiAPIError(
             error_msg,
             method=method,
@@ -528,7 +573,7 @@ class UnifiController:
             return raw_results
         except (ValueError, AttributeError) as e:
             error_msg = f"Failed to parse API response: {e}"
-            logger.error(error_msg)
+            logger.error(f"Failed to parse API response from {uri} ({_error_kind(e)})")
             raise UnifiDataError(error_msg) from e
 
     def get_unifi_site(
@@ -587,8 +632,7 @@ class UnifiController:
                         site._extra_fields = extra_fields
                     sites.append(site)
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiSite model from data: {site_data}. Error: {e}")
+                    _log_unmapped_record(UnifiSite, site_data, e)
             return sites
         else:
             return raw_results
@@ -674,8 +718,7 @@ class UnifiController:
                         device._extra_fields = _extra_fields
                     devices.append(device)
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiDevice model from data: {device_data}. Error: {e}")
+                    _log_unmapped_record(UnifiDevice, device_data, e)
 
             if devices and self.auto_model_mapping:
                 logger.debug("Resolving model names for devices.")
@@ -742,11 +785,9 @@ class UnifiController:
                         client._extra_fields = _extra_fields
                     clients.append(client)
                 except TypeError as e:
-                    logger.error(
-                        f"Error instantiating UnifiClient dataclass (likely missing fields): {model_fields}. Error: {e}")
+                    _log_unmapped_record(UnifiClient, client_data, e)
                 except Exception as e:
-                    logger.error(
-                        f"Error processing client data into dataclass: {client_data}. Error: {e}")
+                    _log_unmapped_record(UnifiClient, client_data, e)
             logger.debug(
                 f"Returning {len(clients)} mapped UnifiClient dataclass objects.")
             return clients
@@ -806,7 +847,7 @@ class UnifiController:
             '_limit': limit,
         }
         logger.info(
-            f"Fetching events for site '{site_name}' from {uri} with payload: {payload}")
+            f"Fetching events for site '{site_name}' from {uri}")
         # This endpoint uses POST
         response = self._invoke_api_call(
             method="POST", url=uri, json_payload=payload)
@@ -824,8 +865,7 @@ class UnifiController:
                         event._extra_fields = extra_fields
                     events.append(event)
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiEvent model from data: {event_data}. Error: {e}")
+                    _log_unmapped_record(UnifiEvent, event_data, e)
             logger.debug(f"Returning {len(events)} mapped UnifiEvent objects.")
             return events
         else:
@@ -886,7 +926,7 @@ class UnifiController:
             response = self.invoke_get_rest_api_call(url=uri)
         except UnifiAPIError as e:
             logger.warning(
-                f"GET request to {uri} failed ({e}), trying POST as per PHP client.")
+                f"GET request to {uri} failed ({_error_kind(e)}), trying POST as per PHP client.")
             # If GET fails, try POST with optional payload
             response = self._invoke_api_call(
                 method="POST", url=uri, json_payload=payload if archived is None else {})
@@ -905,8 +945,7 @@ class UnifiController:
                         alarm._extra_fields = extra_fields
                     alarms.append(alarm)
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiAlarm model from data: {alarm_data}. Error: {e}")
+                    _log_unmapped_record(UnifiAlarm, alarm_data, e)
             logger.debug(f"Returning {len(alarms)} mapped UnifiAlarm objects.")
             return alarms
         else:
@@ -969,8 +1008,7 @@ class UnifiController:
                         conf._extra_fields = extra_fields
                     wlanconfs.append(conf)
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiWlanConf model from data: {conf_data}. Error: {e}")
+                    _log_unmapped_record(UnifiWlanConf, conf_data, e)
             logger.debug(
                 f"Returning {len(wlanconfs)} mapped UnifiWlanConf objects.")
             return wlanconfs
@@ -1035,9 +1073,7 @@ class UnifiController:
                         ap._extra_fields = extra_fields
                     rogueaps.append(ap)
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiRogueAp model from data: {ap_data}. Error: {e}"
-                    )
+                    _log_unmapped_record(UnifiRogueAp, ap_data, e)
             logger.debug(
                 f"Returning {len(rogueaps)} mapped UnifiRogueAp objects.")
             return rogueaps
@@ -1101,9 +1137,7 @@ class UnifiController:
                         conf._extra_fields = extra_fields
                     networkconfs.append(conf)
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiNetworkConf model from data: {conf_data}. Error: {e}"
-                    )
+                    _log_unmapped_record(UnifiNetworkConf, conf_data, e)
             logger.debug(
                 f"Returning {len(networkconfs)} mapped UnifiNetworkConf objects."
             )
@@ -1129,9 +1163,7 @@ class UnifiController:
                 rule._extra_fields = extra_fields
                 firewall_rules.append(rule)
             except Exception as e:
-                logger.error(
-                    f"Error creating UnifiFirewallRule model from data: {rule_data}. Error: {e}"
-                )
+                _log_unmapped_record(UnifiFirewallRule, rule_data, e)
         logger.debug(
             f"Returning {len(firewall_rules)} mapped UnifiFirewallRule objects."
         )
@@ -1381,7 +1413,7 @@ class UnifiController:
 
             except (UnifiAPIError, UnifiDataError) as e:
                 logger.error(
-                    f"Error getting devices for site {site_name}: {e}")
+                    f"Error getting devices for site {site_name} ({_error_kind(e)})")
 
         if report_data and self.auto_model_mapping:
             if use_custom_models:
@@ -1438,8 +1470,7 @@ class UnifiController:
 
             for subsystem_data in raw_results:
                 if 'subsystem' not in subsystem_data:
-                    logger.warning(
-                        f"Skipping health entry without 'subsystem' key: {subsystem_data}")
+                    logger.warning("Skipping a health entry without a 'subsystem' key")
                     continue
 
                 subsystem_name = subsystem_data['subsystem']
@@ -1454,8 +1485,7 @@ class UnifiController:
                         subsystem._extra_fields = extra_fields
                     health.subsystems[subsystem_name] = subsystem
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiSubsystemHealth model from data: {subsystem_data}. Error: {e}")
+                    _log_unmapped_record(UnifiSubsystemHealth, subsystem_data, e)
             return health
         else:
             logger.debug("Returning raw health data.")
@@ -1511,8 +1541,7 @@ class UnifiController:
                         conf._extra_fields = extra_fields
                     port_confs.append(conf)
                 except Exception as e:
-                    logger.error(
-                        f"Error creating UnifiPortConf model from data: {conf_data}. Error: {e}")
+                    _log_unmapped_record(UnifiPortConf, conf_data, e)
             logger.debug(
                 f"Returning {len(port_confs)} mapped UnifiPortConf objects.")
             return port_confs
@@ -2066,7 +2095,7 @@ class UnifiController:
         }
 
         logger.info(
-            f"Setting REST name for client {client_id} to '{name}' on site {site_name} via {uri}")
+            f"Setting REST name for client {client_id} on site {site_name} via {uri}")
         response = self._invoke_api_call(
             method="PUT", url=uri, json_payload=payload)
         raw_results = self._process_api_response(response, uri)
@@ -2157,7 +2186,7 @@ class UnifiController:
             'qos_rate_max_up': qos_rate_max_up_kbps,
         }
         logger.info(
-            f"Creating user group '{name}' on site {site_name} via {uri}")
+            f"Creating a user group on site {site_name} via {uri}")
         response = self._invoke_api_call(
             method="POST", url=uri, json_payload=payload)
         raw_results = self._process_api_response(response, uri)
@@ -2222,7 +2251,7 @@ class UnifiController:
             # For now, proceed with empty payload PUT (might be no-op or error on controller)
 
         logger.info(
-            f"Editing user group {group_id} on site {site_name} with payload: {payload} via {uri}")
+            f"Editing user group {group_id} on site {site_name} via {uri}")
         response = self._invoke_api_call(
             method="PUT", url=uri, json_payload=payload)
         raw_results = self._process_api_response(response, uri)
@@ -3273,7 +3302,7 @@ class UnifiController:
                 raw_results = [raw_results]
         except (ValueError, AttributeError) as e:
             error_msg = f"Failed to parse V2 API response for {uri}: {e}. Response: {response.text[:200]}"
-            logger.error(error_msg)
+            logger.error(f"Failed to parse V2 API response for {uri} ({_error_kind(e)})")
             raise UnifiDataError(error_msg) from e
 
         # TODO: Define UnifiClientV2 dataclass and map raw_results.
@@ -3317,7 +3346,7 @@ class UnifiController:
                 raw_results = [raw_results]
         except (ValueError, AttributeError) as e:
             error_msg = f"Failed to parse V2 API response for {uri}: {e}. Response: {response.text[:200]}"
-            logger.error(error_msg)
+            logger.error(f"Failed to parse V2 API response for {uri} ({_error_kind(e)})")
             raise UnifiDataError(error_msg) from e
 
         # TODO: Define UnifiClientHistoryV2 dataclass and map raw_results.
@@ -3393,11 +3422,11 @@ class UnifiController:
             return response.json()
         except requests.exceptions.RequestException as e:
             error_msg = f"Failed to get controller status from {status_uri}: {e}"
-            logger.error(error_msg)
+            logger.error(f"Failed to get controller status from {status_uri} ({_error_kind(e)})")
             raise UnifiAPIError(error_msg) from e
         except json.JSONDecodeError as e:
             error_msg = f"Failed to decode controller status response: {e}. Response: {getattr(response, 'text', '')[:200]}"
-            logger.error(error_msg)
+            logger.error(f"Failed to decode controller status response ({_error_kind(e)})")
             raise UnifiDataError(error_msg) from e
 
     def get_self(self, site_name: str) -> List[Dict[str, Any]]:
@@ -3574,7 +3603,7 @@ class UnifiController:
                 raw_results = [raw_results]
         except (ValueError, AttributeError) as e:
             error_msg = f"Failed to parse V2 API response for {uri}: {e}. Response: {response.text[:200]}"
-            logger.error(error_msg)
+            logger.error(f"Failed to parse V2 API response for {uri} ({_error_kind(e)})")
             raise UnifiDataError(error_msg) from e
 
         # TODO: Define UnifiFingerprintDeviceV2 dataclass and map raw_results.
@@ -3620,11 +3649,11 @@ class UnifiController:
             return response.json()
         except requests.exceptions.RequestException as e:
             error_msg = f"Failed to get device name mappings from {bundles_uri}: {e}"
-            logger.error(error_msg)
+            logger.error(f"Failed to get device name mappings from {bundles_uri} ({_error_kind(e)})")
             raise UnifiAPIError(error_msg) from e
         except json.JSONDecodeError as e:
             error_msg = f"Failed to decode device name mappings response: {e}. Response: {getattr(response, 'text', '')[:200]}"
-            logger.error(error_msg)
+            logger.error(f"Failed to decode device name mappings response ({_error_kind(e)})")
             raise UnifiDataError(error_msg) from e
 
     def get_vouchers(
@@ -4115,7 +4144,7 @@ class UnifiController:
             'macs': mac_list
         }
         logger.info(
-            f"Migrating device(s) {mac_list} to {inform_url} on site {site_name} via {uri}")
+            f"Migrating device(s) {mac_list} to a new inform URL on site {site_name} via {uri}")
         response = self._invoke_api_call(
             method="POST", url=uri, json_payload=payload)
         raw_results = self._process_api_response(response, uri)
@@ -4300,7 +4329,7 @@ class UnifiController:
 
         payload = {'led_override': mode}
         logger.info(
-            f"Setting LED override to '{mode}' for device {device_id} on site {site_name} via {uri}")
+            f"Setting LED override for device {device_id} on site {site_name} via {uri}")
         response = self._invoke_api_call(
             method="PUT", url=uri, json_payload=payload)
         raw_results = self._process_api_response(response, uri)
@@ -4379,7 +4408,7 @@ class UnifiController:
             ]
         }
         logger.info(
-            f"Setting radio ({radio}) settings for device {device_id} on site {site_name} via {uri}")
+            f"Setting radio settings for device {device_id} on site {site_name} via {uri}")
         response = self._invoke_api_call(
             method="POST", url=uri, json_payload=payload)
         raw_results = self._process_api_response(response, uri)
@@ -4415,7 +4444,7 @@ class UnifiController:
             f'wlangroup_id_{radio_type}': group_id,
         }
         logger.info(
-            f"Assigning WLAN group {group_id} to radio {radio_type} for device {device_id} on site {site_name} via {uri}")
+            f"Assigning WLAN group {group_id} to a radio of device {device_id} on site {site_name} via {uri}")
         response = self._invoke_api_call(
             method="POST", url=uri, json_payload=payload)
         raw_results = self._process_api_response(response, uri)
@@ -4440,7 +4469,7 @@ class UnifiController:
         uri = f"{self.controller_url}/api/s/{site_name}/upd/device/{device_id}"
         payload = {'name': name}
         logger.info(
-            f"Setting name to '{name}' for device {device_id} on site {site_name} via {uri}")
+            f"Setting name for device {device_id} on site {site_name} via {uri}")
         response = self._invoke_api_call(
             method="POST", url=uri, json_payload=payload)
         raw_results = self._process_api_response(response, uri)
