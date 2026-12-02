@@ -72,6 +72,52 @@ An empty firewall rule list or static route list doesn't mean none of these poli
 read; the client can't change these policies yet. They were checked against Network 11.0.104, and other versions
 may not have every resource.
 
+## ACL, NAT and static DNS records
+
+These return lists of raw records, including unknown fields:
+
+- <Api name="UnifiController.get_acl_rules_v2" /> reads switch ACL rules, not gateway firewall rules.
+- <Api name="UnifiController.get_nat_rules_v2" /> reads custom NAT rules, not all automatically generated NAT state.
+- <Api name="UnifiController.get_static_dns_records_v2" /> reads UniFi-managed static DNS records, not records from a separate DNS server.
+
+A successful empty list means no records in that resource, not that the feature is unsupported.
+An HTTP or application error is raised, never converted to an empty list or retried against a different endpoint.
+
+## Defaults and Wi-Fi capabilities
+
+The controller exposes defaults it uses to build new configurations. These are **not active configuration**
+and may contain variants or fields not applicable to a particular device. Reading them makes no changes;
+do not blindly submit a defaults object as a creation request.
+
+- <Api name="UnifiController.get_wlan_defaults_v2" /> returns a **list** of WLAN-default variants, not configured SSIDs.
+- <Api name="UnifiController.get_port_profile_defaults_v2" /> returns a port-profile defaults **object**; it applies nothing to switch ports.
+- <Api name="UnifiController.get_wan_defaults_v2" /> returns a WAN defaults **object**, not the current WAN settings.
+- <Api name="UnifiController.get_wlan_capabilities_v2" /> returns a capability **object**, not a per-client or per-radio performance test.
+
+```python
+variants = controller.get_wlan_defaults_v2("default")
+capabilities = controller.get_wlan_capabilities_v2("default")
+summary = {"default_variants": len(variants), "wpa3_supported": capabilities.get("wpa3_supported")}
+```
+
+Choose a small output projection rather than printing whole configuration objects. Unknown fields, nested
+values, false flags and nulls are retained; these helpers do not merge defaults into an existing configuration.
+
+## WAN load balancing
+
+<Api name="UnifiController.get_wan_load_balancing_config_v2" /> reads the configured mode and interface records.
+<Api name="UnifiController.get_wan_load_balancing_status_v2" /> reads the status object. Keep configuration,
+reported status and independently tested failover separate: neither call starts a connectivity test or proves
+that an uplink failover works. Both return complete raw objects, without flattening interface records.
+
+## Qualification limits
+
+The nine readers above were qualified through exact allowlisted GETs against **Network 11.0.104** after tracing
+its versioned UI resource definitions. Defaults, capabilities and WAN load-balancing resources returned nonempty
+objects/lists. ACL, custom NAT and static DNS collections returned empty lists: nonempty fixtures for these are
+synthetic preservation tests, not live record-schema qualification. Other controller versions may differ.
+No configuration changes, test VLANs, radio changes or bandwidth/failover tests were needed for these reads.
+
 ## Other configuration
 
 Each of these returns the controller's dicts for one area of the settings UI:

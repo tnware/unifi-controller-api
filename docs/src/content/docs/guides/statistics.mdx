@@ -80,3 +80,9 @@ laptop = controller.get_client_stats_daily("default", mac="a4:83:e7:12:34:56")
 reads history; it never starts a speed test.
 
 DPI data only exists if traffic identification is turned on for the site.
+
+## WAN load-balancing status
+
+<Api name="UnifiController.get_wan_load_balancing_status_v2" /> returns the complete controller status object.
+The corresponding configuration reader and the distinction between reported status and tested failover are
+covered in [Network configuration](/unifi-controller-api/guides/network-configuration/#wan-load-balancing).

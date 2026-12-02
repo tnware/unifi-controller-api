@@ -88,6 +88,12 @@ find one, and keep credentials, cookies and response bodies out of anything you 
 Then add tests with synthetic responses that keep unknown fields and cover failures and the exact path, and add the
 method to a group in `docs/src/lib/methods.ts`.
 
+On UniFi OS, the console's app metadata can identify the Network UI's exact `uiVersion`, versioned CDN base,
+entrypoint and prefetch files. Follow that manifest rather than assuming the console's own JavaScript contains
+Network's contracts or guessing chunk filenames. Inspect resource builders and their HTTP-method owners without
+executing downloaded code. Keep a private provenance receipt of the manifest/version and asset hashes; do not
+publish the full authenticated app metadata. A UI definition remains a lead until a live operation is qualified.
+
 ## Working on the docs
 
 The site is [Astro Starlight](https://starlight.astro.build/). The API reference is generated at build time by
