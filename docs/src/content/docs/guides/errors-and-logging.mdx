@@ -93,14 +93,19 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname
 
 | Level     | What you see                                                                     |
 | --------- | -------------------------------------------------------------------------------- |
-| `DEBUG`   | Sign-in steps and the username, and how responses were mapped to models.         |
-| `INFO`    | Each request's URL and successful sign-in. Event queries and user-group edits also log their request payloads. |
+| `DEBUG`   | Sign-in steps and the username, how fields were mapped, and the field names of records that couldn't be mapped. |
+| `INFO`    | Each request's URL and successful sign-in.                                       |
 | `WARNING` | Session renewals after a `401`, TLS verification being off, skipped data.         |
-| `ERROR`   | Failed requests and records that couldn't be mapped to a model.                  |
+| `ERROR`   | Failed requests (method, URL, exception type and status) and records that couldn't be mapped (model and missing fields). |
 
-<Aside type="caution" title="Logs contain controller data">
-  Even `INFO` lines name sites and URLs, and some include request payloads. `DEBUG` adds the username. An `ERROR`
-  for a record that couldn't be mapped includes the whole record, so a Wi-Fi network that fails to map logs its
-  passphrase (`x_passphrase`). Older releases also logged sign-in responses at `DEBUG`. Keep these logs where that
-  data is allowed to go, and turn `DEBUG` on only for a short session on the version you're running.
+Log lines name the site, URL, MAC addresses and IDs of a request, so treat them as identifying your network. They
+never include the values you set (names, notes, settings, payloads), what the controller returned, or the
+controller's error text:
+that detail stays on the exception, for your code to inspect.
+
+<Aside type="caution" title="Older releases logged more">
+  Releases up to 0.4.0 logged request payloads for event queries and user-group edits at `INFO`, the controller's
+  error text with failed requests, and the whole record when one couldn't be mapped, including a Wi-Fi network's
+  passphrase. Releases up to 0.3.2 also logged sign-in responses at `DEBUG`. Check the version you run before
+  sending its logs anywhere shared.
 </Aside>

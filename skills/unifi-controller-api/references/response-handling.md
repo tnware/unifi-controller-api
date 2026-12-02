@@ -39,8 +39,10 @@ dictionaries. Within typed rows:
   profiles, events and alarms merge `_extra_fields` back in; sites keep it as a
   nested `_extra_fields` key; WLANs, networks, rogue APs and health data omit it.
   Use raw rows when every controller field must survive conversion or export.
-- A row that fails to map is skipped and logged at ERROR **with the complete input
-  record**. For WLANs that record includes `x_passphrase`. Keep those logs private.
+- A row that fails to map is skipped and logged at ERROR. Up to 0.4.0 that log line
+  holds **the complete input record**, including a WLAN's `x_passphrase`; later
+  releases log only the model and missing field names. Check the installed version
+  and keep those logs private.
 - `UnifiWlanConf.to_dict()` masks `x_passphrase`; the attribute and raw rows do not.
 - Attribute names replace hyphens: `tx_bytes-r` becomes `tx_bytes_r`. Raw rows keep
   the controller's spelling.
