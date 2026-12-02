@@ -7,6 +7,25 @@ A Python client library for interacting with Ubiquiti UniFi Network Controllers.
 
 > **Warning:** This package is under active development and is subject to breaking changes, incomplete or incorrect documentation, etc.
 
+## Relationship to the official UniFi API
+
+Ubiquiti provides an [official UniFi API reference](https://developer.ui.com/),
+including the [UniFi Network API](https://developer.ui.com/network).
+There is substantial overlap with this library; consult the official documentation
+when choosing an API for a new integration.
+
+This project is an **unofficial local-controller client**, not Ubiquiti's official
+SDK. It currently authenticates with a local username/password and uses the
+controller's private APIs, rather than the official API-key authentication flow.
+It provides convenience methods, optional typed models, and access to additional
+controller endpoints that are not necessarily covered by the official API.
+Availability and behavior depend on the controller and Network application version.
+
+Existing methods retain their private-API behavior: an overlapping official endpoint
+does not mean that a method uses it or silently switches to it. Do not assume that
+legacy settings describe every modern policy; these may be separate resources on
+newer controllers.
+
 ## Core Features
 
 *   **Structured Data Models:** Optionally parses API responses into typed Python objects (e.g., `UnifiDevice`, `UnifiSite`, `UnifiClient`, `LLDPEntry`, `UnifiWlanConf`).

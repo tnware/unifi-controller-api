@@ -36,10 +36,18 @@ dev = [
     "pytest-cov>=2.12",
     "pytest-mock>=3.10.0",
     "python-dotenv>=1.0.0",
-    "ruff>=0.1.1",
+    "ruff==0.17.6",
 ]
 docs = [
     "sphinx>=8.2.0; python_version >= '3.11'",
     "sphinx-rtd-theme>=3.0.2; python_version >= '3.11'",
     "sphinx-autodoc-typehints>=3.1.0; python_version >= '3.11'",
 ]
+
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+# Keep the existing baseline explicit as Ruff's defaults evolve. Broader rule
+# adoption should be deliberate, not an incidental development-tool upgrade.
+select = ["E4", "E7", "E9", "F"]
