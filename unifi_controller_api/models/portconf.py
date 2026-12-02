@@ -57,3 +57,21 @@ class UnifiPortConf:
 
     # Extra fields not explicitly defined
     _extra_fields: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """
+        Convert the port profile to a dictionary.
+
+        Returns:
+            Dictionary of the profile's fields, leaving out fields that are None,
+            with any extra fields from the API response merged in.
+        """
+        data = {
+            k: v
+            for k, v in self.__dict__.items()
+            if not k.startswith("_") and v is not None
+        }
+        if self._id is not None:
+            data["_id"] = self._id
+        data.update(self._extra_fields)
+        return data
