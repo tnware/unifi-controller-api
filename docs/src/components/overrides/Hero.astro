@@ -5,9 +5,12 @@
  * and each device comes online as its row prints (skipped under reduced
  * motion). Other pages with a `hero` get Starlight's default.
  */
-import { LinkButton } from '@astrojs/starlight/components';
+import { LinkButton, TabItem, Tabs } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/Hero.astro';
 
+import { agentPrompt } from '../../lib/agent-prompt';
+
+const base = import.meta.env.BASE_URL;
 const route = Astro.locals.starlightRoute;
 const isHome = route.id === '';
 const { title = route.entry.data.title, tagline, actions = [] } = route.entry.data.hero ?? {};
@@ -38,14 +41,33 @@ const pad = (s: string, n: number) => s.padEnd(n, ' ');
             ))}
           </div>
         )}
-        <div class="install">
-          <code>
-            <span class="prompt" aria-hidden="true">$</span> pip install unifi-controller-api
-          </code>
-          <button type="button" data-copy="pip install unifi-controller-api">
-            <span class="label">Copy</span>
-          </button>
-          <span class="sr-only" role="status" aria-live="polite" />
+        <div class="start">
+          <Tabs>
+            <TabItem label="Install">
+              <div class="snippet">
+                <code>
+                  <span class="prompt" aria-hidden="true">$</span> pip install unifi-controller-api
+                </code>
+                <button type="button" data-copy="pip install unifi-controller-api" data-copied="Install command copied">
+                  <span class="label">Copy</span>
+                </button>
+              </div>
+            </TabItem>
+            <TabItem label="Use with an AI agent">
+              <div class="snippet snippet--prompt">
+                <pre>{agentPrompt}</pre>
+                <button type="button" data-copy={agentPrompt} data-copied="Agent prompt copied">
+                  <span class="label">Copy</span>
+                </button>
+              </div>
+              <p class="agent-links">
+                <a href={`${base}getting-started/ai-agents/`}>How it works</a>
+                <a href={`${base}llms.txt`}><code>llms.txt</code></a>
+                <a href={`${base}llms-full.txt`}><code>llms-full.txt</code></a>
+              </p>
+            </TabItem>
+          </Tabs>
+          <span class="sr-only" role="status" aria-live="polite"></span>
         </div>
       </div>
 
@@ -101,14 +123,14 @@ const pad = (s: string, n: number) => s.padEnd(n, ' ');
 }
 
 <script>
+  const status = document.querySelector('.uc-hero [role="status"]');
   for (const button of document.querySelectorAll<HTMLButtonElement>('.uc-hero [data-copy]')) {
-    const status = button.parentElement?.querySelector('[role="status"]');
     const label = button.querySelector('.label');
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copy ?? '');
         if (label) label.textContent = 'Copied';
-        if (status) status.textContent = 'Install command copied to clipboard';
+        if (status) status.textContent = button.dataset.copied ?? 'Copied to clipboard';
         setTimeout(() => {
           if (label) label.textContent = 'Copy';
           if (status) status.textContent = '';
@@ -125,7 +147,8 @@ const pad = (s: string, n: number) => s.padEnd(n, ' ');
     display: grid;
     gap: 2.5rem;
     padding-block: 2rem 1rem;
-    align-items: center;
+    /* Top-aligned so switching the install/agent tabs doesn't move the console */
+    align-items: start;
   }
   @media (min-width: 62rem) {
     .uc-hero {
@@ -159,11 +182,21 @@ const pad = (s: string, n: number) => s.padEnd(n, ' ');
     gap: 0.75rem;
     margin-top: 1.75rem;
   }
-  .install {
+  /* Install / agent toggle: Starlight Tabs, sized for the hero column */
+  .start {
     position: relative;
-    margin-top: 1.25rem;
-    display: inline-flex;
-    align-items: center;
+    margin-top: 1.5rem;
+    max-width: 34rem;
+  }
+  .start :global([role='tablist']) {
+    margin: 0;
+  }
+  .start :global([role='tabpanel']) {
+    margin-top: 0.75rem;
+  }
+  .snippet {
+    display: flex;
+    align-items: stretch;
     max-width: 100%;
     border: 1px solid var(--sl-color-hairline-light);
     border-radius: var(--uc-radius);
@@ -171,18 +204,32 @@ const pad = (s: string, n: number) => s.padEnd(n, ' ');
     font-family: var(--__sl-font-mono);
     font-size: 0.85rem;
   }
-  .install code {
+  .snippet code {
+    flex: 1;
     padding: 0.5rem 0.8rem;
     color: var(--sl-color-gray-1);
     white-space: nowrap;
     overflow-x: auto;
   }
-  .install .prompt {
+  .snippet--prompt pre {
+    flex: 1;
+    margin: 0;
+    padding: 0.65rem 0.8rem;
+    font: inherit;
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-1);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: none;
+    border: 0;
+  }
+  .snippet .prompt {
     color: var(--sl-color-gray-4);
     user-select: none;
   }
-  .install button {
-    align-self: stretch;
+  .snippet button {
+    flex: none;
     padding: 0 0.8rem;
     border: 0;
     border-inline-start: 1px solid var(--sl-color-hairline-light);
@@ -192,9 +239,35 @@ const pad = (s: string, n: number) => s.padEnd(n, ' ');
     font-size: 0.75rem;
     cursor: pointer;
   }
-  .install button:hover {
+  .snippet--prompt button {
+    align-self: flex-start;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+    border-inline-start: 1px solid var(--sl-color-hairline-light);
+    border-end-start-radius: var(--uc-radius);
+  }
+  .snippet button:hover {
     color: var(--sl-color-white);
     background: var(--uc-panel-raised);
+  }
+  .agent-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin-top: 0.6rem;
+    font-size: var(--sl-text-sm);
+  }
+  .agent-links a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+  .agent-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .agent-links code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.85em;
   }
 
   /* ---- console ---- */

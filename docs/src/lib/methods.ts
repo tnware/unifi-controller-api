@@ -246,6 +246,9 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
 /** Methods that act on the client object or local files, not on the controller. */
 const LOCAL = new Set(['normalize_mac', 'load_device_models', 'generate_device_report']);
 
+/** Methods other methods call along the way without delegating their work to them. */
+const HELPERS = new Set(['normalize_mac', 'authenticate']);
+
 /** Calls that reach the controller without changing its configuration. */
 const READ_EXTRA = new Set(['authenticate', 'devices_report']);
 
@@ -339,7 +342,8 @@ async function buildCatalog(): Promise<MethodGroup[]> {
             calls.endpoints.length > 0
               ? []
               : [...new Set([...body.matchAll(/\bself\.([a-z]\w*)\(/g)].map((m) => m[1]))]
-                  .filter((callee) => callee !== name && methods.has(callee) && callee !== 'normalize_mac')
+                  // normalize_mac() is a helper and authenticate() only renews the session.
+                  .filter((callee) => callee !== name && methods.has(callee) && !HELPERS.has(callee))
                   .map((callee) => ({ name: callee, href: hrefForPath(scope, methods.get(callee)!.path) ?? '' }));
           return {
             name,

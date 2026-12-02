@@ -5,10 +5,10 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import codeblocks, { linksValidatorExclude } from 'starlight-codeblocks';
 import starlightLinksValidator from 'starlight-links-validator';
+import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightPydocs, { pydocsSidebarGroup } from 'starlight-pydocs';
 
-const REPO = 'tnware/unifi-controller-api';
-const BASE = '/unifi-controller-api';
+import { BASE, REPO, SITE, llmsDetails, llmsOptionalLinks } from './src/lib/agent-resources.mjs';
 
 /** Code themes shared by prose code blocks (Expressive Code) and API signatures (Shiki). */
 const loadTheme = (name) => JSON.parse(readFileSync(new URL(`./src/themes/${name}.json`, import.meta.url), 'utf8'));
@@ -16,12 +16,12 @@ const darkCode = loadTheme('console-dark');
 const lightCode = loadTheme('console-light');
 
 export default defineConfig({
-  site: 'https://tnware.github.io',
+  site: SITE,
   base: BASE,
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   vite: {
-    // The changelog page reads ../CHANGELOG.md from the repository root.
+    // The changelog page, agent prompt and footer read files from the repository root.
     server: { fs: { allow: ['..'] } },
   },
   markdown: {
@@ -100,11 +100,43 @@ export default defineConfig({
             SourceLink: './src/components/pydocs/SourceLink.astro',
           },
         }),
+        // llms.txt, llms-small.txt and llms-full.txt for LLMs and agents. The guidance in
+        // llms.txt is the agent skill's operating contract, read from SKILL.md.
+        starlightLlmsTxt({
+          projectName: 'unifi-controller-api',
+          description:
+            'Unofficial Python client for local UniFi Network controllers (UniFi OS consoles and self-hosted ' +
+            "Network applications). It signs in with a local account and calls the controller's private API to " +
+            'read sites, devices, clients, statistics and configuration, and to send device and client commands.',
+          details: llmsDetails(),
+          optionalLinks: llmsOptionalLinks,
+          customSets: [
+            {
+              label: 'Guides',
+              paths: ['getting-started/**', 'guides/**'],
+              description: 'Installing, connecting, typed models and task guides.',
+            },
+            {
+              label: 'Method index',
+              paths: ['reference/methods'],
+              description: 'Every UnifiController method with the HTTP verb and private endpoint it calls.',
+            },
+          ],
+          promote: ['index*', 'getting-started/**'],
+          demote: ['project/**', '404'],
+          exclude: ['project/changelog', 'project/contributing', '404'],
+          // Keep headings and lists on their own lines, and drop Starlight's
+          // "Section titled …" heading anchors from every output.
+          minify: { whitespace: false },
+          customSelectors: { all: ['.sl-anchor-link'] },
+        }),
         starlightLinksValidator({
           errorOnInvalidHashes: true,
-          // Generated API pages are injected routes the validator cannot see; links
-          // into them are written with <Api>, which fails the build on unknown names.
-          exclude: ({ link }) => linksValidatorExclude({ link }) || link.startsWith(`${BASE}/api/`),
+          // Generated API pages and llms*.txt files are injected routes the validator
+          // cannot see. Links to API symbols are written with <Api>, which fails the
+          // build on unknown names.
+          exclude: ({ link }) =>
+            linksValidatorExclude({ link }) || link.startsWith(`${BASE}/api/`) || /\/(_?llms)/.test(link),
         }),
       ],
       sidebar: [
@@ -114,6 +146,7 @@ export default defineConfig({
             { slug: 'getting-started/installation' },
             { slug: 'getting-started/quick-start' },
             { slug: 'getting-started/connecting' },
+            { slug: 'getting-started/ai-agents' },
           ],
         },
         {

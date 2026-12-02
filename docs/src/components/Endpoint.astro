@@ -17,7 +17,7 @@ const parts = path.split(/(\[?\/?\{[^}]+\}\]?)/g).filter(Boolean);
 ---
 
 <span class="endpoint not-content" data-verb={verb}>
-  <span class="verb">{verb}</span><code class="path"
+  <span class="verb">{verb}</span>{' '}<code class="path"
     >{parts.map((part) => (part.includes('{') ? <span class="param">{part}</span> : part))}</code
   >
 </span>
