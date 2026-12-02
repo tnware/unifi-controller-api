@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+  <title id="title">unifi-controller-api</title>
+  <desc id="desc">An unofficial Python client for local UniFi Network controllers</desc>
+  <rect x="0.5" y="0.5" width="959" height="239" rx="14" fill="#17181b" stroke="#30333a"/>
+  <g transform="translate(448 30) scale(2)" fill="none">
+    <rect x="10" y="2.5" width="12" height="8.5" rx="2" fill="#006FFF"/>
+    <path d="M16 11v4.5M7 20.5V15.5h18v5" stroke="#006FFF" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="2" y="20.5" width="10" height="8.5" rx="2" stroke="#006FFF" stroke-width="2"/>
+    <rect x="20" y="20.5" width="10" height="8.5" rx="2" stroke="#006FFF" stroke-width="2"/>
+  </g>
+  <text x="480" y="148" text-anchor="middle" fill="#f6f7f9" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="40" font-weight="600">unifi-controller-api</text>
+  <text x="480" y="182" text-anchor="middle" fill="#a9aeb6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19">An unofficial Python client for local UniFi Network controllers</text>
+</svg>
