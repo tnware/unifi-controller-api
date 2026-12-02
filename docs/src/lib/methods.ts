@@ -191,6 +191,14 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'get_static_routes',
       'get_dynamic_dns_config',
       'get_content_filtering_policies_v2',
+      'get_acl_rules_v2',
+      'get_nat_rules_v2',
+      'get_static_dns_records_v2',
+      'get_wlan_defaults_v2',
+      'get_port_profile_defaults_v2',
+      'get_wlan_capabilities_v2',
+      'get_wan_defaults_v2',
+      'get_wan_load_balancing_config_v2',
       'get_traffic_rules_v2',
       'get_traffic_routes_v2',
       'get_qos_rules_v2',
@@ -238,6 +246,7 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'get_gateway_stats_monthly',
       'get_speedtest_results',
       'get_speedtest_history_v2',
+      'get_wan_load_balancing_status_v2',
       'get_dpi_stats',
       'get_dpi_stats_filtered',
       'get_port_forward_stats',
@@ -289,7 +298,7 @@ function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   const endpoints = new Set<string>();
   // The additive V2 helpers pass literal resource names into a shared path
   // builder. Read those arguments from source instead of keeping a second URL map.
-  for (const m of body.matchAll(/_(?:get_site_collection|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"]/g)) {
+  for (const m of body.matchAll(/_(?:get_site_collection|get_site_object|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"]/g)) {
     verbs.add('GET');
     endpoints.add(`/v2/api/site/{site_name}/${m[1]}`);
   }

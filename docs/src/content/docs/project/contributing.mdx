@@ -88,6 +88,11 @@ find one, and keep credentials, cookies and response bodies out of anything you 
 Then add tests with synthetic responses that keep unknown fields and cover failures and the exact path, and add the
 method to a group in `docs/src/lib/methods.ts`.
 
+On a UniFi OS console, the app list at `/api/apps` names the exact Network UI version and where its files are
+served from. Read those files, not the console's own JavaScript or guessed file names, and don't run them. Keep a
+private note of the version and file hashes you looked at, and don't publish the app list: it needs a signed-in
+session.
+
 ## Working on the docs
 
 The site is [Astro Starlight](https://starlight.astro.build/). The API reference is generated at build time by

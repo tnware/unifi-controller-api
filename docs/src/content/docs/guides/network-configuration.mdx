@@ -72,6 +72,46 @@ An empty firewall rule list or static route list doesn't mean none of these poli
 read; the client can't change these policies yet. They were checked against Network 11.0.104, and other versions
 may not have every resource.
 
+## Switch ACLs, NAT and static DNS
+
+| Records            | Method                                                     |
+| ------------------ | ---------------------------------------------------------- |
+| Switch ACL rules   | <Api name="UnifiController.get_acl_rules_v2" />            |
+| Custom NAT rules   | <Api name="UnifiController.get_nat_rules_v2" />            |
+| Static DNS records | <Api name="UnifiController.get_static_dns_records_v2" />   |
+
+Each returns the controller's records as dicts, unknown fields included, and an empty list when there are none.
+Switch ACL rules are separate from the gateway's [firewall rules](/unifi-controller-api/guides/firewall-rules/). The NAT
+list holds the rules you added, not the translations the gateway sets up on its own, and the DNS records are the ones
+the UniFi gateway serves, not those of another DNS server on your network.
+
+## Defaults and Wi-Fi capabilities
+
+The controller keeps defaults that it fills in when you create a Wi-Fi network, port profile or WAN. Reading them
+changes nothing, and they aren't your current settings: those come from `get_unifi_site_wlanconf()`,
+`get_unifi_site_portconf()` and the WAN networks in `get_unifi_site_networkconf()`.
+
+| What                                   | Method                                                       | Returns |
+| -------------------------------------- | ------------------------------------------------------------ | ------- |
+| Wi-Fi network defaults, one per variant | <Api name="UnifiController.get_wlan_defaults_v2" />          | list    |
+| Port profile defaults                  | <Api name="UnifiController.get_port_profile_defaults_v2" />  | dict    |
+| WAN defaults                           | <Api name="UnifiController.get_wan_defaults_v2" />           | dict    |
+| What the site's Wi-Fi supports         | <Api name="UnifiController.get_wlan_capabilities_v2" />      | dict    |
+
+```python
+capabilities = controller.get_wlan_capabilities_v2("default")
+print(capabilities.get("wpa3_supported"))
+```
+
+## WAN load balancing
+
+<Api name="UnifiController.get_wan_load_balancing_config_v2" /> reads how load balancing is set up: the mode and each
+WAN's settings. <Api name="UnifiController.get_wan_load_balancing_status_v2" /> reads the status the controller
+reports right now. Neither runs a test, so a healthy status doesn't prove that failover works; test that separately.
+
+The readers in the last three sections were checked against Network 11.0.104, and other versions may not have every
+resource.
+
 ## Other configuration
 
 Each of these returns the controller's dicts for one area of the settings UI:
