@@ -25,14 +25,16 @@ controller you can reach from your machine and permission to create a local acco
 
 3. **Put the connection details in the environment.**
 
-   Keeping the password out of the script means you can commit the script. These names match the repository's
-   `.env.example`:
+   Keeping the password out of the script means you can commit the script. The first four names match the
+   repository's `.env.example`; add the last one if your controller's certificate comes from a private CA. Keep
+   this file out of version control.
 
    ```sh title=".env"
-   UNIFI_CONTROLLER_URL=https://192.168.1.1
+   UNIFI_CONTROLLER_URL=https://unifi.home.example
    UNIFI_USERNAME=api-reader
    UNIFI_PASSWORD=change-me
    UNIFI_IS_UDM_PRO=true
+   UNIFI_CA_BUNDLE=/path/to/your-ca.pem
    ```
 
 4. **Connect.**
@@ -50,12 +52,15 @@ controller you can reach from your machine and permission to create a local acco
        username=os.environ["UNIFI_USERNAME"],
        password=os.environ["UNIFI_PASSWORD"],
        is_udm_pro=os.environ["UNIFI_IS_UDM_PRO"] == "true",
-       verify_ssl=False,  # self-signed console certificate
+       verify_ssl=os.environ.get("UNIFI_CA_BUNDLE", True),
        request_timeout=30,
    )
    ```
 
-   [Connecting to a controller](/unifi-controller-api/getting-started/connecting/) explains each of these settings.
+   [Connecting to a controller](/unifi-controller-api/getting-started/connecting/) explains each of these settings,
+   including what to do about a console's self-signed certificate. `request_timeout` is newer than the 0.3.2
+   release; on an older install, leave it out and see
+   [Timeouts](/unifi-controller-api/getting-started/connecting/#timeouts).
 
 5. **List your sites.**
 

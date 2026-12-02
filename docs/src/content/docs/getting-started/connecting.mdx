@@ -67,16 +67,18 @@ The client sends a username and password and nothing else, so it needs an accoun
 
 `verify_ssl` is passed to `requests` as-is:
 
-| Value                     | Use it when                                                        |
-| ------------------------- | ------------------------------------------------------------------ |
-| `True` (default)          | The controller has a certificate from a public CA.                 |
-| `"/path/to/ca-bundle.pem"` | You signed the controller's certificate with your own CA.         |
-| `False`                   | The console still has its factory self-signed certificate.         |
+| Value                      | Use it when                                                                                   |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| `True` (default)           | The controller's certificate comes from a publicly trusted CA.                                |
+| `"/path/to/ca-bundle.pem"` | The certificate comes from your own CA, or is the console's own certificate that you trust.   |
 
-<Aside type="caution">
-  `False` turns off certificate checks for the whole session and silences urllib3's warning about it; the client
-  logs one warning of its own instead. Anyone on the path to the controller can then read the password. Prefer
-  pointing `verify_ssl` at a CA bundle.
+Connect with a hostname that the certificate names. A certificate issued to `unifi.home.example` fails verification
+when you connect to `https://192.168.1.1`.
+
+<Aside type="caution" title="Don't turn verification off to get connected">
+  `verify_ssl=False` disables certificate checks for the whole session and silences urllib3's warning about it.
+  Anyone on the path to the controller can then read the password and every response. It isn't a setup default:
+  fix the hostname or trust the right CA instead.
 </Aside>
 
 ## Session renewal
@@ -120,6 +122,12 @@ print(response.json()["data"])
 
 On a UniFi OS console, `controller.controller_url` already ends in `/proxy/network`, so the same line works on both
 kinds of controller.
+
+<Aside title="Check your installed version">
+  `request_timeout` and the per-call `timeout` are newer than the 0.3.2 release on PyPI. Before relying on an
+  argument, check the version you have installed, for example with `inspect.signature(UnifiController)`. Passing an
+  argument your version doesn't accept raises `TypeError`.
+</Aside>
 
 ## Device model names
 

@@ -96,19 +96,18 @@ Codes it doesn't know are copied through unchanged, so `model_name` is never emp
 
 ## Devices across every site
 
-Loop over the sites and tag each device with the site it came from:
+<Api name="UnifiController.devices_report" /> fetches the detailed device list of each site you pass and returns
+them as one list, each device's `site_name` set to the site it came from:
 
 ```python
-inventory = []
-for site in controller.get_unifi_site(include_health=False, raw=False):
-    for device in controller.get_unifi_site_device(site.name, detailed=True, raw=False):
-        inventory.append(device)  # device.site_name is already set to site.name
-
+sites = controller.get_unifi_site(include_health=False, raw=False)
+inventory = controller.devices_report(sites)
 print(f"{len(inventory)} devices on {len({d.site_name for d in inventory})} sites")
 ```
 
-Hand the result to <Api name="export.export_csv" /> to get a spreadsheet; see
-[Exporting data](/unifi-controller-api/guides/exporting/).
+A site that fails is logged and skipped rather than stopping the report, so compare the site count if you need every
+site. To go straight to a CSV file, use
+[`generate_device_report()`](/unifi-controller-api/guides/exporting/#a-multi-site-device-report).
 
 ## Events and alarms
 

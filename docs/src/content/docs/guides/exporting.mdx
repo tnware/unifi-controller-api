@@ -3,7 +3,6 @@ title: Exporting data
 description: Write devices, sites and other controller data to CSV or JSON, flatten nested fields, and pick columns.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
 import Api from '../../../components/Api.astro';
 
 The `unifi_controller_api.export` module turns lists of models or dicts into files. It uses only the standard
@@ -36,11 +35,9 @@ values stay nested, and anything JSON can't represent is written as its string f
 export_csv(devices, "devices-flat.csv", flatten_nested=True)
 ```
 
-<Aside type="caution" title="Some models are skipped">
-  The export helpers convert items with their `to_dict()` method. <Api name="UnifiClient" /> and
-  <Api name="UnifiPortConf" /> don't have one, so lists of them are written out empty. Fetch clients and port
-  profiles with `raw=True` to export them.
-</Aside>
+Items are converted with their `to_dict()` method; dicts pass through and other dataclasses are converted field by
+field. Anything else is left out, with a warning on the `unifi_controller_api` logger, so check the logs if a file
+comes out shorter than expected.
 
 ## Dicts for your own pipeline
 
@@ -59,18 +56,18 @@ what they include: devices merge `_extra_fields` into the result, while WLANs le
 
 ## A multi-site device report
 
-Combine the [multi-site loop](/unifi-controller-api/guides/sites-and-devices/#devices-across-every-site) with
-`export_csv` to get one spreadsheet for the whole controller:
+<Api name="UnifiController.generate_device_report" /> writes one CSV row per device across the sites you pass. Its
+default columns are <Api name="api_client.DEFAULT_REPORT_FIELDS" />; pass `fields` to choose your own:
 
 ```python
-inventory = [
-    device
-    for site in controller.get_unifi_site(include_health=False, raw=False)
-    for device in controller.get_unifi_site_device(site.name, detailed=True, raw=False)
-]
-export_csv(
-    inventory,
+sites = controller.get_unifi_site(include_health=False, raw=False)
+controller.generate_device_report(
+    sites,
     "inventory.csv",
     fields=["site_name", "name", "model_name", "version", "ip", "mac", "model_in_eol", "uptime"],
 )
 ```
+
+To work with the devices before writing them, call
+[`devices_report()`](/unifi-controller-api/guides/sites-and-devices/#devices-across-every-site) and pass its result
+to `export_csv`.

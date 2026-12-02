@@ -29,11 +29,11 @@ application; self-hosted Network applications use the older `/api/login` on port
 from unifi_controller_api import UnifiController
 
 controller = UnifiController(
-    controller_url="https://192.168.1.1",  # the console's address, port 443
-    username="api-reader",                 # a local account, not a UI.com login
-    password="...",
-    is_udm_pro=True,                       # any UniFi OS console: UDM, UCG, UDR, CK Gen2+
-    verify_ssl=False,                      # self-signed certificate on the console
+    controller_url="https://unifi.home.example",  # a name on the console's certificate
+    username="api-reader",                        # a local account, not a UI.com login
+    password=password,
+    is_udm_pro=True,                              # UDM, UCG, UDR, Cloud Key Gen2+ …
+    verify_ssl="/path/to/your-ca.pem",            # or True for a publicly trusted cert
 )
 ```
 
@@ -46,9 +46,9 @@ from unifi_controller_api import UnifiController
 controller = UnifiController(
     controller_url="https://unifi.example.com:8443",
     username="api-reader",
-    password="...",
+    password=password,
     is_udm_pro=False,
-    verify_ssl="/etc/ssl/certs/internal-ca.pem",  # or True for a public certificate
+    verify_ssl=True,  # or the path to your private CA bundle
 )
 ```
 

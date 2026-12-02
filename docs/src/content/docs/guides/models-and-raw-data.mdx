@@ -65,12 +65,6 @@ and `user_num_sta`. The dicts keep the controller's spelling.
 
 ## Converting back to dicts
 
-Most models have `to_dict()`, and <Api name="export.to_dict_list" /> converts a list of them. The
-[export helpers](/unifi-controller-api/guides/exporting/) accept those models and plain dicts alike.
-
-<Aside type="caution" title="Clients and port profiles">
-  <Api name="UnifiClient" /> and <Api name="UnifiPortConf" /> have no `to_dict()`. `to_dict_list()` and the export
-  helpers skip objects they can't convert without an error, so exporting a list of them writes an empty file. Fetch
-  clients and port profiles with `raw=True` when you plan to export them, or convert them yourself with
-  `dataclasses.asdict()`.
-</Aside>
+Every model returned with `raw=False` has `to_dict()`, and <Api name="export.to_dict_list" /> converts a list of
+models, dicts or any other dataclasses. The [export helpers](/unifi-controller-api/guides/exporting/) use it, so
+they accept all of these.

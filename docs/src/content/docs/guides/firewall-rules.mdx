@@ -81,8 +81,9 @@ from unifi_controller_api import UnifiAPIError
 try:
     controller.create_unifi_site_firewallrule("default", name="Bad rule", ruleset="WAN_OUT", action="drop")
 except UnifiAPIError as err:
-    print(err.status_code)    # 400
-    print(err.response_json)  # {'meta': {'rc': 'error', 'msg': 'api.err.…'}, 'data': [...]}
+    print(err.status_code)                       # 400
+    print(err.response_json["meta"].get("msg"))  # 'api.err.…', the controller's reason code
 ```
 
+The full `response_json` can echo the rule you sent, so inspect it where your configuration is allowed to appear.
 [Errors and logging](/unifi-controller-api/guides/errors-and-logging/) lists everything the exception carries.

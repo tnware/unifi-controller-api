@@ -42,13 +42,12 @@ to fetch one network. The `_id` values here are what other calls take as `networ
 Port profiles bundle a native network, tagged networks and PoE settings that switch ports can use:
 
 ```python
-profiles = controller.get_unifi_site_portconf("default")  # dicts; see note below
-for p in profiles:
-    print(p.get("name"), p.get("forward"), p.get("poe_mode"))
+for profile in controller.get_unifi_site_portconf("default", raw=False):
+    print(profile.name, profile.forward, profile.poe_mode)
 ```
 
-<Api name="UnifiPortConf" /> exists, but it has no `to_dict()`, so fetch dicts if you plan to
-[export](/unifi-controller-api/guides/exporting/) the profiles.
+Each <Api name="UnifiPortConf" /> keeps the controller's other fields in `_extra_fields`, and its `to_dict()` merges
+them back in, so an [exported](/unifi-controller-api/guides/exporting/) profile is complete.
 
 ## Other configuration
 
