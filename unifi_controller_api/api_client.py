@@ -918,8 +918,6 @@ class UnifiController:
     def get_wireless_links_v2(self, site_name: str) -> List[Dict[str, Any]]:
         """Read wireless uplink and downlink relationships for site devices.
 
-        This reads the controller's view without starting a scan.
-
         Args:
             site_name: The site's internal name, such as ``default``.
 
@@ -933,15 +931,16 @@ class UnifiController:
 
         Args:
             site_name: The site's internal name, such as ``default``.
-            device_mac: The device's colon-separated MAC address, as returned by
-                the controller. Other formats aren't normalized.
+            device_mac: The device's MAC address, with colons, hyphens, dots or
+                no separators. It's normalized like the other methods' MAC arguments.
 
         Returns:
             The controller's complete device link object, including unknown fields.
         """
-        if not isinstance(device_mac, str) or not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', device_mac):
-            raise ValueError("Expected a colon-separated device MAC address")
-        device_mac = quote(device_mac, safe='')
+        normalized = self.normalize_mac(device_mac) if isinstance(device_mac, str) else ''
+        if not re.fullmatch(r'(?:[0-9a-f]{2}:){5}[0-9a-f]{2}', normalized):
+            raise ValueError("Expected a device MAC address")
+        device_mac = quote(normalized, safe='')
         return self._get_site_object_v2(site_name, f'device/{device_mac}/wireless-links')
 
     @staticmethod

@@ -9,9 +9,9 @@ from test_network_diagnostics_v2 import QUERY
 
 
 @pytest.mark.parametrize('mac', [None, True, 123, '', ' 00:00:5e:00:53:01', '00:00:5e:00:53:01 ',
-                                '00005e005301', '00-00-5e-00-53-01', '00:00:5e:00:53:01/other',
-                                '00%3A00%3A5e%3A00%3A53%3A01', '00:00:5g:00:53:01'])
-def test_device_link_target_requires_a_literal_colon_separated_mac(mac):
+                                '00:00:5e:00:53:01/other', '00%3A00%3A5e%3A00%3A53%3A01',
+                                '00:00:5g:00:53:01', '00:00:5e:00:53', '00:00:5e:00:53:01:02'])
+def test_device_link_target_rejects_anything_but_a_mac(mac):
     client = controller([])
     with pytest.raises(ValueError):
         client.get_device_wireless_links_v2('default', mac)
@@ -19,14 +19,14 @@ def test_device_link_target_requires_a_literal_colon_separated_mac(mac):
 
 
 @pytest.mark.parametrize('is_os', [False, True])
-def test_device_mac_case_is_preserved_and_only_url_encoding_is_applied(is_os):
-    client = controller([response({'device_mac': '00:00:5E:00:53:AB', 'future': [None, False]})], os=is_os)
-    before = '00:00:5E:00:53:AB'
-    result = client.get_device_wireless_links_v2('selected-site', before)
+@pytest.mark.parametrize('mac', ['00:00:5E:00:53:AB', '00-00-5e-00-53-ab', '00005E0053AB', '0000.5e00.53ab'])
+def test_device_mac_is_normalized_like_other_mac_arguments(is_os, mac):
+    body = {'device_mac': '00:00:5e:00:53:ab', 'future': [None, False]}
+    client = controller([response(body)], os=is_os)
+    result = client.get_device_wireless_links_v2('selected-site', mac)
     session = cast(RecordingSession, client.session)
-    assert session.calls[0][1].endswith('/device/00%3A00%3A5E%3A00%3A53%3AAB/wireless-links')
-    assert result == {'device_mac': before, 'future': [None, False]}
-    assert before == '00:00:5E:00:53:AB'
+    assert session.calls[0][1].endswith('/device/00%3A00%3A5e%3A00%3A53%3Aab/wireless-links')
+    assert result == body
 
 
 def test_explicit_next_page_passes_the_cursor_and_does_not_invent_page_number():

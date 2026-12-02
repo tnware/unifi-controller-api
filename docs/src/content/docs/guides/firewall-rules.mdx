@@ -35,8 +35,8 @@ you compare policies to spot configuration changes.
 ## Application blocks
 
 <Api name="UnifiController.get_firewall_application_blocks_v2" /> reads the separate application-blocking
-collection. It returns complete dicts, unknown fields included, or an empty list. It doesn't merge these entries
-with zone-based policies or legacy rules, and reading them doesn't change blocking behavior.
+collection. It returns complete dicts, unknown fields included, or an empty list, and keeps these entries separate
+from zone-based policies and firewall rules.
 
 ## Firewall rules
 

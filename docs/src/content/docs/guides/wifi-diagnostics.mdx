@@ -73,10 +73,10 @@ print(f"{len(page.get('data', []))} events on this page")
 rather than assuming the page contains the whole time window; the client doesn't hide pagination or manage the
 cursor for you. Event records can describe successful roaming, failed roaming or failed connections.
 
-The response can omit `page_number`; use the `pageNumber` you requested rather than requiring an echo. For the
-next page, keep the same time window and filters, increment `pageNumber`, and pass the returned `last_event_cursor`
-as **`lastEventCursor`** in the request. Keep the cursor as given; don't convert it to a timestamp or assume it
-stays the same across pages.
+Use the `pageNumber` you sent; the response doesn't always include `page_number`. For the next page, keep the
+same time window and filters, increment `pageNumber`, and pass the returned `last_event_cursor` as
+**`lastEventCursor`** in the request. Keep the cursor as given; don't convert it to a timestamp or assume it stays
+the same across pages.
 
 For example, read at most four pages without logging their contents:
 
@@ -123,7 +123,7 @@ and doesn't initiate a roam.
 
 <Api name="UnifiController.get_wireless_links_v2" /> returns a list of device link records.
 <Api name="UnifiController.get_device_wireless_links_v2" /> returns the link object for one device, selected by its
-colon-separated MAC address. Both keep wireless uplink/downlink fields and unknown fields as returned:
+MAC address. Both keep wireless uplink/downlink fields and unknown fields as returned:
 
 ```python
 links = controller.get_wireless_links_v2("default")
@@ -132,8 +132,8 @@ if links:
 print(f"{len(links)} device link records")
 ```
 
-These are reported wireless relationships, not a physical switch/cable map. They don't start a scan or change the
-uplink. Results can contain device identifiers; avoid logging complete records.
+These are reported wireless relationships, not a physical switch/cable map. Results can contain device
+identifiers; avoid logging complete records.
 
 ## Methods
 
