@@ -47,7 +47,11 @@ const guideHref = group.guide ? `${import.meta.env.BASE_URL}${group.guide}` : un
                 </span>
               ) : (
                 <span class="none">
-                  {m.name === 'invoke_get_rest_api_call' ? 'GET to any URL you pass' : 'no controller call'}
+                  {m.name === 'invoke_get_rest_api_call'
+                    ? 'GET to any URL you pass'
+                    : m.name === 'request'
+                      ? 'any verb and path you pass'
+                      : 'no controller call'}
                 </span>
               )}
             </div>
@@ -57,7 +61,7 @@ const guideHref = group.guide ? `${import.meta.env.BASE_URL}${group.guide}` : un
             {m.effect === 'write' && (
               <>
                 {' '}
-                <span class="effect">Changes controller state</span>
+                <span class="effect">{['request', 'request_json'].includes(m.name) ? 'Can change controller state' : 'Changes controller state'}</span>
               </>
             )}
             {m.effect === 'local' && (

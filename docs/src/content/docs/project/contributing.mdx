@@ -78,6 +78,16 @@ New public methods on <Api name="UnifiController" /> must be added to a group in
 method index is built from that grouping, and the docs build stops with the method's name if it's missing, so CI
 will tell you.
 
+## Adding an endpoint
+
+Base a new method on what a controller actually does. Watch the requests the controller's own UI makes for the
+feature, and note the Network version, method, path and response shape, both empty and with data. A path quoted in the
+UI's JavaScript is only a lead until you see it used. Don't guess paths or try write methods against a controller to
+find one, and keep credentials, cookies and response bodies out of anything you share.
+
+Then add tests with synthetic responses that keep unknown fields and cover failures and the exact path, and add the
+method to a group in `docs/src/lib/methods.ts`.
+
 ## Working on the docs
 
 The site is [Astro Starlight](https://starlight.astro.build/). The API reference is generated at build time by

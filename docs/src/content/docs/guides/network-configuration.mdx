@@ -49,6 +49,29 @@ for profile in controller.get_unifi_site_portconf("default", raw=False):
 Each <Api name="UnifiPortConf" /> keeps the controller's other fields in `_extra_fields`, and its `to_dict()` merges
 them back in, so an [exported](/unifi-controller-api/guides/exporting/) profile is complete.
 
+## Traffic rules, routes, QoS and content filtering
+
+These policies are stored as their own resources, separate from
+[firewall rules](/unifi-controller-api/guides/firewall-rules/), static routes and the content-filtering switches in the
+site settings. Read them with their own methods; each returns the controller's records as dicts, unknown fields
+included, and an empty list when none are set up.
+
+| Policies                                | Method                                                            |
+| --------------------------------------- | ----------------------------------------------------------------- |
+| Traffic rules                           | <Api name="UnifiController.get_traffic_rules_v2" />               |
+| Traffic routes (policy-based routing)   | <Api name="UnifiController.get_traffic_routes_v2" />              |
+| QoS rules                               | <Api name="UnifiController.get_qos_rules_v2" />                   |
+| Content filtering                       | <Api name="UnifiController.get_content_filtering_policies_v2" />  |
+
+```python
+routes = controller.get_traffic_routes_v2("default")
+print(f"{len(routes)} traffic routes")
+```
+
+An empty firewall rule list or static route list doesn't mean none of these policies exist. These methods only
+read; the client can't change these policies yet. They were checked against Network 11.0.104, and other versions
+may not have every resource.
+
 ## Other configuration
 
 Each of these returns the controller's dicts for one area of the settings UI:

@@ -70,9 +70,13 @@ laptop = controller.get_client_stats_daily("default", mac="a4:83:e7:12:34:56")
 | What                                                   | Call                                                      |
 | ------------------------------------------------------ | --------------------------------------------------------- |
 | Gateway speed test results in a window                 | <Api name="UnifiController.get_speedtest_results" />      |
+| WAN speed-test history                                 | <Api name="UnifiController.get_speedtest_history_v2" />   |
 | Traffic by application category (DPI)                  | <Api name="UnifiController.get_dpi_stats" />              |
 | DPI grouped `by_cat` or `by_app`, optionally filtered  | <Api name="UnifiController.get_dpi_stats_filtered" />     |
 | Hit counts for port forwarding rules                   | <Api name="UnifiController.get_port_forward_stats" />     |
 | The numbers on the controller's dashboard              | <Api name="UnifiController.get_dashboard_metrics" />      |
+
+`get_speedtest_history_v2()` returns the controller's whole response object, with the results under `data`. It only
+reads history; it never starts a speed test.
 
 DPI data only exists if traffic identification is turned on for the site.
