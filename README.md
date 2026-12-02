@@ -44,7 +44,51 @@ pip install unifi-controller-api
 
 ---
 
+## Use with an AI agent
+
+This repository includes an [Agent Skills](https://agentskills.io/)-compatible
+[UniFi Controller API skill](skills/unifi-controller-api/SKILL.md), references and
+a tested, guarded read-only example. It works as plain instructions too; no
+particular agent or secret manager is required. Review the skill and scripts
+before running them, and keep all resources at the same repository revision.
+
+**Copy this prompt into your agent to set up the package or use an existing install.**
+For a tag, commit or PR preview, replace `main` in the URL with that reviewed ref.
+
+```text
+Help me set up or use tnware/unifi-controller-api for my UniFi controller.
+
+Read https://github.com/tnware/unifi-controller-api/blob/main/skills/unifi-controller-api/SKILL.md
+and its referenced setup, response-handling, change-safety and troubleshooting
+files from the same repository revision. If you support skills, install the whole
+skill folder using your normal reviewed installation mechanism; otherwise follow
+those instructions directly. Inspect supplied code before executing it.
+
+Use my existing project environment, or create an isolated one. Confirm my HTTPS
+controller URL, UniFi OS versus legacy mode, site scope and certificate trust.
+Obtain credentials only through my approved secret manager or a local hidden
+prompt—never ask me to paste passwords into chat or put them in command arguments.
+Keep TLS verification enabled. Check the installed package version, source and
+supported arguments before connecting; do not silently install Git main.
+
+Start with the skill's bounded, guarded read-only inventory example. Do not change
+configuration, permissions, firmware, devices or services without separate approval.
+Report the checks actually run and a sanitized summary, not full responses, client
+identities, credentials or raw exceptions. Stop and explain missing access or
+unsupported behavior rather than guessing or claiming success.
+```
+
+The skill's [setup guide](skills/unifi-controller-api/references/setup.md) covers
+normal pip/uv installation and approved noninteractive credential handoffs. Skill
+installation alone neither installs the Python dependency nor grants network access.
+
+---
+
 ## Quick Start
+
+The example below matches this source checkout. Older published artifacts may
+lack newer arguments such as `request_timeout`; inspect the installed interface
+or use the skill's guarded compatibility example before connecting.
 
 ```python
 from unifi_controller_api import UnifiController
@@ -55,7 +99,7 @@ controller = UnifiController(
     username="<LOCAL_ADMIN_USER>",
     password="<PASSWORD>",
     is_udm_pro=True, # Set True for UniFi OS devices (UDM, Cloud Key Gen2+), False for legacy software/hardware controllers
-    verify_ssl=False, # Or path to your CA bundle, set True if using a valid public certificate
+    verify_ssl=True, # Recommended; use a trusted CA bundle path for private certificates
     auto_model_mapping=True, # Optional: Attempt to map device model codes to friendly names
     model_db_path=None, # Optional: Path to a custom model database file
     auth_retry_enabled=True, # Optional: Enable automatic retries on authentication failure
@@ -75,8 +119,9 @@ try:
         if device.lldp_info:
             print(f"  LLDP: {len(device.lldp_info)} neighbors")
 
-except Exception as e:
-    print(f"Error fetching devices for site '{site_name}': {e}")
+except Exception:
+    # Exception strings can include controller-reflected data and private URLs.
+    print("Device discovery failed; inspect only approved, sanitized diagnostics.")
 
 # Other available methods:
 # sites = controller.get_unifi_site(include_health=False)
@@ -107,7 +152,7 @@ except Exception as e:
 *   Uses **HTTPS port 8443** by default for legacy controllers (Software, Cloud Key Gen1).
 *   Requires a **local controller account**, not a UniFi Cloud/SSO account.
 *   Set `is_udm_pro=True` when connecting to UniFi OS based controllers (like UDM Pro, UDM SE, Cloud Key Gen2 Plus running UniFi OS). Set to `False` for software-based controllers or older Cloud Keys not running UniFi OS.
-*   For `verify_ssl`: set to `False` for self-signed certificates (common in local deployments), `True` if your controller has a valid, publicly trusted SSL certificate, or provide a path to your CA bundle file.
+*   For `verify_ssl`, keep `True` for a normally trusted certificate, or provide an approved CA bundle path for a private CA. `False` disables certificate verification and is not a safe setup default.
 *   `auto_model_mapping` (default `True`) automatically translates device model codes (e.g., "U7PG2") to human-readable names (e.g., "UniFi AC Pro AP").
 *   `auth_retry_enabled` (default `True`) allows the client to automatically retry authentication on failure, useful for temporary network issues.
 
@@ -167,14 +212,19 @@ Use standard object attribute access (e.g., `device.ip`, `site.desc`) to work wi
 
 ## Logging
 
-Uses standard Python `logging`. Configure the `unifi_controller_api` logger:
+Uses standard Python `logging`. Start with ordinary informational logging:
 
 ```python
 import logging
-logging.getLogger("unifi_controller_api").setLevel(logging.DEBUG)
-# Ensure you have a handler configured (e.g., via logging.basicConfig)
-logging.basicConfig(level=logging.INFO) # Example: Show INFO level and above
+logging.basicConfig(level=logging.INFO)
+logging.getLogger("unifi_controller_api").setLevel(logging.INFO)
 ```
+
+Review the installed version's logging before enabling DEBUG: older releases can
+log authentication payloads, and error messages can include controller responses
+or private URLs. Even INFO output can identify sites/devices. For agent setup,
+prefer the skill's guarded example, which suppresses SDK logs while credentials
+and responses are in scope and emits only an allowlisted summary.
 
 ---
 
