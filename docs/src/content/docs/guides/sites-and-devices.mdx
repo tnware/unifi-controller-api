@@ -91,7 +91,7 @@ for d in controller.get_unifi_site_device("default", detailed=True, raw=False):
 ### Model names
 
 Devices report a model code such as `U7PRO`. With `raw=False` and the default `auto_model_mapping=True`, the client
-looks it up in the device database bundled with the package and fills in `model_name` ("Access Point WiFi 7 Pro").
+looks it up in the device database bundled with the package and fills in `model_name` ("Access Point U7 Pro").
 Codes it doesn't know are copied through unchanged, so `model_name` is never empty when `model` is set.
 
 ## Devices across every site

@@ -97,7 +97,7 @@ for c in controller.get_unifi_site_client("default", raw=False):
     print(c.hostname or c.mac, c.ip, "wired" if c.is_wired else "wireless")
 ```
 
-`model_name` turns model codes into product names (`U7PRO` is "Access Point WiFi 7 Pro").
+`model_name` turns model codes into product names (`U7PRO` is "Access Point U7 Pro").
 Guides: [Sites and devices](https://tnware.github.io/unifi-controller-api/guides/sites-and-devices/) ·
 [Clients](https://tnware.github.io/unifi-controller-api/guides/clients/)
 
@@ -178,6 +178,10 @@ available depends on your controller version.
 [Official UniFi API](https://tnware.github.io/unifi-controller-api/project/official-api/) explains when to use which.
 
 ## Documentation
+
+Maintainers: [Refreshing the bundled device catalogue](tools/device-models/README.md) describes the
+primary-source generator, offline checks, pending identities and review-only refresh workflow.
+The SDK itself reads bundled JSON; it never downloads catalogue sources at runtime.
 
 | Page | What's there |
 | --- | --- |

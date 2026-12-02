@@ -55,7 +55,7 @@ def test_devices_report_returns_typed_devices_from_every_site():
     assert [type(device) for device in report] == [UnifiDevice, UnifiDevice]
     assert [device.site_name for device in report] == ["default", "branch"]
     assert [device.model_name for device in report] == [
-        "Access Point WiFi 7 Pro",
+        "Access Point U7 Pro",
         "Switch Pro Max 24 PoE",
     ]
     assert all(url.endswith("/stat/device") for url in session.get_calls)
@@ -80,6 +80,6 @@ def test_generate_device_report_writes_a_row_per_device(tmp_path):
     with open(output, newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     assert rows == [
-        {"site_name": "default", "name": "office-ap", "model_name": "Access Point WiFi 7 Pro"},
+        {"site_name": "default", "name": "office-ap", "model_name": "Access Point U7 Pro"},
         {"site_name": "branch", "name": "branch-sw", "model_name": "Switch Pro Max 24 PoE"},
     ]

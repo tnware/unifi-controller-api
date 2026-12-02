@@ -1,0 +1,1954 @@
+[
+    {
+        "abbreviation": "ENVR",
+        "id": "e97640c1-e4fc-49cf-a537-682843ce96e9",
+        "model": "ENVR",
+        "name": "Enterprise Network Video Recorder",
+        "sku": "ENVR",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "ENVR Core",
+        "id": "85a45409-3154-4bd2-931c-49bf4da0117c",
+        "model": "ENVR-Core",
+        "name": "Enterprise Network Video Recorder Core",
+        "sku": "ENVR-Core",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "G6 Edge Bullet",
+        "id": "5006fb4f-78b4-4c63-932c-55ba441443a0",
+        "model": "G6EDGEBULLET",
+        "name": "Camera G6 Edge Bullet",
+        "sku": "UVC-G6-Edge-Bullet",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "G6 Edge Dome",
+        "id": "3cabd907-3329-477b-900a-53c6e6c6f60a",
+        "model": "G6EDGEDOME",
+        "name": "Camera G6 Edge Dome",
+        "sku": "UVC-G6-Edge-Dome",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "G6 Edge Turret",
+        "id": "483295b7-2dbd-4cb5-a000-c8e5e5a50763",
+        "model": "G6EDGETURRET",
+        "name": "Camera G6 Edge Turret",
+        "sku": "UVC-G6-Edge-Turret",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "UAP Outdoor+",
+        "id": "b3ff0a59-22d0-4176-8d55-60cd6a5aacfb",
+        "model": "U2HSR",
+        "name": "Access Point Outdoor+",
+        "sku": "UAP-Outdoor+",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP IW",
+        "id": "bcc0a8ac-d44b-43e8-8a92-57388da6df8a",
+        "model": "U2IW",
+        "name": "Access Point In-Wall",
+        "sku": "UAP-IW",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP LR",
+        "id": "7ded8c1e-1969-4661-ba79-88874d2ba476",
+        "model": "U2L48",
+        "name": "Access Point Long-Range",
+        "sku": "UAP-LR",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP LR",
+        "id": "53607bcb-2775-4bb3-91c3-2ca22c06c82c",
+        "model": "U2Lv2",
+        "name": "Access Point Long-Range",
+        "sku": "UAP-LRv2",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP Outdoor",
+        "id": "80482989-83b6-40cd-a54c-bc305addd9d9",
+        "model": "U2O",
+        "name": "Access Point Outdoor",
+        "sku": "UAP-Outdoor",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP",
+        "id": "ed103a3b-4dce-4330-9313-af30688e5a40",
+        "model": "U2S48",
+        "name": "Access Point",
+        "sku": "UAP",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP",
+        "id": "c38fdc61-f3de-4aa2-ba96-3fe8ba9b741c",
+        "model": "U2Sv2",
+        "name": "Access Point",
+        "sku": "UAPv2",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP Outdoor 5",
+        "id": "d0c96929-e831-4bac-a624-caf1a9c308b3",
+        "model": "U5O",
+        "name": "Access Point Outdoor 5",
+        "sku": "UAP-Outdoor-5",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 Enterprise",
+        "id": "6b036438-7ceb-464b-97e7-d681054e41bb",
+        "model": "U6ENT",
+        "name": "Access Point U6 Enterprise",
+        "sku": "U6-Enterprise",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 Enterprise IW",
+        "id": "34d4210e-10e0-43c2-8854-4f023c6303ab",
+        "model": "U6ENTIW",
+        "name": "Access Point U6 Enterprise In-Wall",
+        "sku": "U6-Enterprise-IW",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 Extender",
+        "id": "5aabd026-2372-4964-9769-418af0559db7",
+        "model": "U6EXT",
+        "name": "Access Point U6 Extender",
+        "sku": "U6-Extender",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 IW",
+        "id": "a02124c0-8fc0-47e1-a1eb-be945d0d73f4",
+        "model": "U6IW",
+        "name": "Access Point U6 In-Wall",
+        "sku": "U6-IW",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 Mesh",
+        "id": "791d524b-11dc-4221-bbed-b7f1fd4effaf",
+        "model": "U6M",
+        "name": "Access Point U6 Mesh",
+        "sku": "U6-Mesh",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 Mesh Pro",
+        "id": "eda1fb32-0c81-4620-8d7f-d84535ad90c4",
+        "model": "U6MP",
+        "name": "Access Point U6 Mesh Pro",
+        "sku": "U6-Mesh-Pro",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC EDU",
+        "id": "13ddabd6-7a68-4f23-8edd-1e83db8dbbb4",
+        "model": "U7EDU",
+        "name": "Access Point AC EDU",
+        "sku": "UAP-AC-EDU",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP AC",
+        "id": "acabff5f-85c1-46ee-8d04-17cd1adc9cc8",
+        "model": "U7Ev2",
+        "name": "Access Point AC",
+        "sku": "UAP-AC",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC HD",
+        "id": "bc0e1444-3b03-4b10-9997-4f200cdf3709",
+        "model": "U7HD",
+        "name": "Access Point AC HD",
+        "sku": "UAP-AC-HD",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC IW",
+        "id": "0ff522c9-cfd1-492b-87ed-effc6d3c9fe6",
+        "model": "U7IW",
+        "name": "Access Point AC In-Wall",
+        "sku": "UAP-AC-IW",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC IW Pro",
+        "id": "7a1db3e5-2a52-4bfa-9d30-1f0acbd97cc9",
+        "model": "U7IWP",
+        "name": "Access Point AC In-Wall Pro",
+        "sku": "UAP-AC-IW-Pro",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC LR",
+        "id": "e47c4f7c-19a7-4a7a-9f25-d0fea75861b1",
+        "model": "U7LR",
+        "name": "Access Point AC Long-Range",
+        "sku": "UAP-AC-LR",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC Lite",
+        "id": "181ce560-876b-4619-bee6-5f4e20fb2f93",
+        "model": "U7LT",
+        "name": "Access Point AC Lite",
+        "sku": "UAP-AC-LITE",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC Mesh Pro",
+        "id": "4fe04b74-3564-43eb-8060-07b3d60cb79b",
+        "model": "U7MP",
+        "name": "Access Point AC Mesh Pro",
+        "sku": "UAP-AC-M-PRO",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC Mesh",
+        "id": "d21c5e6d-4929-4320-8166-1fd29f6c90c5",
+        "model": "U7MSH",
+        "name": "Access Point AC Mesh",
+        "sku": "UAP-AC-M",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "Nano HD",
+        "id": "847aa05f-7155-411c-82ea-47cc8f1eb3e3",
+        "model": "U7NHD",
+        "name": "Access Point Nano HD",
+        "sku": "UAP-nanoHD",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP AC Outdoor",
+        "id": "d5ac5867-f79c-4127-af41-cd696b116b2b",
+        "model": "U7O",
+        "name": "Access Point AC Outdoor",
+        "sku": "UAP-AC-Outdoor",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAP Pro",
+        "id": "4bb12a25-ca20-479c-831a-0e098e62806c",
+        "model": "U7P",
+        "name": "Access Point Pro",
+        "sku": "UAP-Pro",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC Pro",
+        "id": "39b470a0-67da-430f-9433-683a8e714425",
+        "model": "U7PG2",
+        "name": "Access Point AC Pro",
+        "sku": "UAP-AC-Pro",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro Wall",
+        "id": "a159c513-0c08-4b89-9cfe-db7f373b44af",
+        "model": "U7PIW",
+        "name": "Access Point U7 Pro Wall",
+        "sku": "U7-Pro-Wall",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro",
+        "id": "fa3e6687-7eba-46ea-9539-51486184b584",
+        "model": "U7PRO",
+        "name": "Access Point U7 Pro",
+        "sku": "U7-Pro",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro Max",
+        "id": "70d54c57-af63-4ab2-9042-fc2217e8c160",
+        "model": "U7PROMAX",
+        "name": "Access Point U7 Pro Max",
+        "sku": "U7-Pro-Max",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AC SHD",
+        "id": "1e6b3848-a078-43ab-be80-5878ea795f57",
+        "model": "U7SHD",
+        "name": "Access Point AC SHD",
+        "sku": "UAP-AC-SHD",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UK Ultra",
+        "id": "b106f982-1b57-4e8f-89b0-bb811d086fa4",
+        "model": "U7UKU",
+        "name": "Swiss Army Knife",
+        "sku": "UK-Ultra",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UDB IoT",
+        "id": "9ec8f657-e89a-4a8a-8dc0-c34ec7b7b544",
+        "model": "UACCEA03",
+        "name": "Device Bridge IoT",
+        "sku": "UDB-IoT",
+        "type": "uacc"
+    },
+    {
+        "abbreviation": "UDB",
+        "id": "d1106e2b-feef-4658-885c-fbef12b3c9bf",
+        "model": "UACCMPOEAF",
+        "name": "Device Bridge",
+        "sku": "UDB",
+        "type": "uacc"
+    },
+    {
+        "abbreviation": "U6 Extender",
+        "id": "320b3bea-628c-439e-8850-f7a10679e432",
+        "model": "UAE6",
+        "name": "Access Point U6 Extender",
+        "sku": "U6-Extender",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 IW",
+        "id": "43d58997-a220-4056-9d6a-44e561e001f0",
+        "model": "UAIW6",
+        "name": "Access Point U6 In-Wall",
+        "sku": "U6-IW",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 Lite",
+        "id": "3aee50f4-7a04-4b00-a466-791803131293",
+        "model": "UAL6",
+        "name": "Access Point U6 Lite",
+        "sku": "U6-Lite",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 LR",
+        "id": "38c08a41-c27a-eb94-466b-5cceec6205e4",
+        "model": "UALR6",
+        "name": "Access Point U6 Long-Range",
+        "sku": "U6-LR-EA",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 LR",
+        "id": "85d305d0-b2ec-8084-4b03-a93e8e3859e9",
+        "model": "UALR6v2",
+        "name": "Access Point U6 Long-Range",
+        "sku": "U6-LR",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 LR",
+        "id": "5e57b05c-c870-47b7-897e-0c081a0fbb72",
+        "model": "UALR6v3",
+        "name": "Access Point U6 Long-Range",
+        "sku": "U6-LR",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 LR+",
+        "id": "fa66c9b2-ba69-4f34-b346-051753cda2e9",
+        "model": "UALRPL6",
+        "name": "Access Point U6 Long-Range+",
+        "sku": "U6-PLUS-LR",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 Mesh",
+        "id": "3deebb13-d28c-4178-b99a-22f382716ed7",
+        "model": "UAM6",
+        "name": "Access Point U6 Mesh",
+        "sku": "U6-Mesh",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U6 Pro",
+        "id": "c8d6f561-10a2-42bb-a4a5-ef97bdff55d5",
+        "model": "UAP6MP",
+        "name": "Access Point U6 Pro",
+        "sku": "U6-Pro",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Lite",
+        "id": "1278cff4-08ec-97b4-b83b-f1bdedc1a145",
+        "model": "UAPA693",
+        "name": "Access Point U7 Lite",
+        "sku": "U7-Lite",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "E7",
+        "id": "5368bc8c-bee8-19b4-31a3-73ccacab12c7",
+        "model": "UAPA697",
+        "name": "Access Point E7",
+        "sku": "E7",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "E7 Campus",
+        "id": "0bffc510-1b93-c2b4-e7cb-1d2f9ea63a82",
+        "model": "UAPA698",
+        "name": "Access Point E7 Campus",
+        "sku": "E7-Campus",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "E7 Audience",
+        "id": "cb059c48-7ecd-cb44-8abb-fb9788aaf9d7",
+        "model": "UAPA699",
+        "name": "Access Point E7 Audience",
+        "sku": "E7-Audience",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Mesh",
+        "id": "cef90428-d0e4-42b9-a880-6295af157a3b",
+        "model": "UAPA69E",
+        "name": "Access Point U7 Mesh",
+        "sku": "U7-Mesh",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro XGS",
+        "id": "e5868c5e-578a-dd54-d00b-cacde75cb54a",
+        "model": "UAPA6A4",
+        "name": "Access Point U7 Pro XGS",
+        "sku": "U7-Pro-XGS",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 In-Wall",
+        "id": "40b122e5-dd20-4604-f663-d3b45f6930e8",
+        "model": "UAPA6A5",
+        "name": "Access Point U7 In Wall",
+        "sku": "U7-IW",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro Outdoor",
+        "id": "28b9fb3e-4351-3314-70a3-1db9b6865333",
+        "model": "UAPA6A6",
+        "name": "Access Point U7 Pro Outdoor",
+        "sku": "U7-Pro-Outdoor",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro XG",
+        "id": "88237e91-7020-be74-ca43-7c6aa48feab9",
+        "model": "UAPA6A9",
+        "name": "Access Point U7 Pro XG",
+        "sku": "U7-Pro-XG",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "E7 Audience",
+        "id": "0226f4eb-9c8a-7594-779b-c59bb9b22b7a",
+        "model": "UAPA6AB",
+        "name": "Access Point E7 Audience",
+        "sku": "E7-Audience-EU",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro XGS",
+        "id": "e31bdf35-5d67-4ccf-b1cb-337c658bce95",
+        "model": "UAPA6AC",
+        "name": "Access Point U7 Pro XGS",
+        "sku": "U7-Pro-XGS-B",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro XG",
+        "id": "6f5cefaf-6810-4525-aafd-ea704c1f50b9",
+        "model": "UAPA6AE",
+        "name": "Access Point U7 Pro XG",
+        "sku": "U7-Pro-XG-B",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "E7 Audience Indoor",
+        "id": "58d2e5e3-873c-47e6-9a7b-cf20f22ddc9c",
+        "model": "UAPA6AF",
+        "name": "Access Point E7 Audience Indoor",
+        "sku": "E7-Audience-Indoor",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro Outdoor",
+        "id": "6a08c01f-6ac1-2264-d20b-813a3223d34b",
+        "model": "UAPA6B0",
+        "name": "Access Point U7 Pro Outdoor",
+        "sku": "U7-Pro-Outdoor-EU",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "E7 Campus",
+        "id": "7d71a15d-596b-4df0-a169-c24ad96dc2fc",
+        "model": "UAPA6B1",
+        "name": "Access Point E7 Campus",
+        "sku": "E7-Campus-EU",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Long-Range",
+        "id": "bcf24383-3c7c-45ae-9e63-1897dfd01044",
+        "model": "UAPA6B3",
+        "name": "Access Point U7 Long-Range",
+        "sku": "U7-LR",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Pro XG Wall",
+        "id": "5d00a4db-3477-48e2-b005-7473957c0d62",
+        "model": "UAPA6BA",
+        "name": "Access Point U7 Pro XG Wall",
+        "sku": "U7-Pro-XG-Wall",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "E7 Campus Indoor",
+        "id": "986873ae-a013-4d24-84eb-676942049db1",
+        "model": "UAPA6BC",
+        "name": "Access Point E7 Campus Indoor",
+        "sku": "E7-Campus-Indoor",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Industrial",
+        "id": "5c631750-12f1-40dd-8622-16269a86610d",
+        "model": "UAPA6BE",
+        "name": "Access Point U7 Industrial",
+        "sku": "U7-Industrial",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Mesh Wall",
+        "id": "1652a474-d671-41e9-9108-be1c39bdccc0",
+        "model": "UAPA6BF",
+        "name": "Access Point U7 Mesh Wall",
+        "sku": "U7-Mesh-Wall",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "AirWire",
+        "id": "f5fb6c74-9a9d-4a64-9168-344171310029",
+        "model": "UAPEA07",
+        "name": "AirWire",
+        "sku": "U-AirWire",
+        "type": "uacc"
+    },
+    {
+        "abbreviation": "U6+",
+        "id": "12923dc3-eb18-481c-9194-02528b34b425",
+        "model": "UAPL6",
+        "name": "Access Point U6+",
+        "sku": "U6+",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UAS XG",
+        "id": "c558246f-bfd7-4dc5-b077-659675d691dc",
+        "model": "UASXG",
+        "name": "Application Server XG",
+        "sku": "UAS-XG",
+        "type": "uas"
+    },
+    {
+        "abbreviation": "EAV Bridge",
+        "id": "6d55d4ac-aebe-46af-b843-30966293fdca",
+        "model": "UAVAA06",
+        "name": "EAV Bridge",
+        "sku": "EAVBRIDGE",
+        "type": "uav"
+    },
+    {
+        "abbreviation": "UBB",
+        "id": "0a849b7d-cdef-464b-8693-bfff25f96c15",
+        "model": "UBB",
+        "name": "Building Bridge",
+        "sku": "UBB",
+        "type": "ubb"
+    },
+    {
+        "abbreviation": "UBB XG",
+        "id": "97ea9c85-da1b-4ff6-9a89-0de727a527f2",
+        "model": "UBBXG",
+        "name": "Building Bridge XG",
+        "sku": "UBB-XG",
+        "type": "ubb"
+    },
+    {
+        "abbreviation": "UCG Max",
+        "id": "1801931d-1cb0-499c-9333-525d4986f596",
+        "model": "UCGMAX",
+        "name": "Cloud Gateway Max",
+        "sku": "UCG-Max",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UCI",
+        "id": "f0290a73-4c78-420a-b659-4928db8a1fad",
+        "model": "UCI",
+        "name": "Cable Internet",
+        "sku": "UCI",
+        "type": "uci"
+    },
+    {
+        "abbreviation": "UCK",
+        "id": "3fadd594-e932-43f6-9f85-37fa624c262e",
+        "model": "UCK-v3",
+        "name": "CloudKey",
+        "sku": "UCK",
+        "type": "uck"
+    },
+    {
+        "abbreviation": "UCK Enterprise",
+        "id": "8dc148ad-2825-450c-af1b-b10888bc1260",
+        "model": "UCKENT",
+        "name": "CloudKey Enterprise",
+        "sku": "CK-Enterprise",
+        "type": "uck"
+    },
+    {
+        "abbreviation": "UCK G2",
+        "id": "180a4f60-1030-4935-b2df-6499e308524f",
+        "model": "UCKG2",
+        "name": "CloudKey",
+        "sku": "UCK-G2",
+        "type": "uck"
+    },
+    {
+        "abbreviation": "UCK G2 Plus",
+        "id": "ed67d43e-2d5c-4928-ace8-edf984baeff1",
+        "model": "UCKP",
+        "name": "CloudKey+",
+        "sku": "UCK-G2-PLUS",
+        "type": "uck"
+    },
+    {
+        "abbreviation": "UAP XG",
+        "id": "70b77741-d7a5-4d02-a8e9-e54f465a12af",
+        "model": "UCXG",
+        "name": "Access Point XG",
+        "sku": "UAP-XG",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UDB Pro",
+        "id": "bd858860-6b62-4628-af7c-ced03e2b43b5",
+        "model": "UDB",
+        "name": "Device Bridge Pro",
+        "sku": "UDB-Pro",
+        "type": "udb"
+    },
+    {
+        "abbreviation": "UDB Switch",
+        "id": "fd73cc37-62bc-4c12-80af-0c006382c264",
+        "model": "UDBA69F",
+        "name": "Device Bridge Switch",
+        "sku": "UDB-Switch",
+        "type": "udb"
+    },
+    {
+        "abbreviation": "UDB Pro Sector",
+        "id": "7e5ece13-1d0f-9104-57eb-0e2fce086c46",
+        "model": "UDBE802",
+        "name": "Device Bridge Pro Sector",
+        "sku": "UDB-Pro-Sector",
+        "type": "udb"
+    },
+    {
+        "abbreviation": "USW Leaf",
+        "id": "5e7dc81c-38f3-4ac3-9bc7-bc806e94a309",
+        "model": "UDC48X6",
+        "name": "Switch Leaf",
+        "sku": "USW-Leaf",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "UDM",
+        "id": "142cd194-8164-46a1-ba48-bef078757393",
+        "model": "UDM",
+        "name": "Dream Machine",
+        "sku": "UDM",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UDR7",
+        "id": "e06fdc4f-c73f-2124-775b-6ab68813fae6",
+        "model": "UDMA67A",
+        "name": "Dream Router 7",
+        "sku": "UDR7",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "Express 7",
+        "id": "642916c5-9089-4c8d-b108-28216594d7c8",
+        "model": "UDMA69B",
+        "name": "Express 7",
+        "sku": "UX7",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UCG Fiber",
+        "id": "12f7ca2c-dd71-f9f4-929b-293d5fb35cb7",
+        "model": "UDMA6A8",
+        "name": "Cloud Gateway Fiber",
+        "sku": "UCG-Fiber",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UCG Industrial",
+        "id": "02ac6569-dd8d-468b-89eb-ae916a8236a1",
+        "model": "UDMA6AD",
+        "name": "Cloud Gateway Industrial",
+        "sku": "UCG-Industrial",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UDR 5G Max",
+        "id": "af587f48-a53c-4a39-8eec-1ef3cc840e8d",
+        "model": "UDMA6B9",
+        "name": "Dream Router 5G Max",
+        "sku": "UDR-5G-Max",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "Beacon HD",
+        "id": "345e7d69-4b52-4a69-9acd-9948ef5cbabc",
+        "model": "UDMB",
+        "name": "Access Point BeaconHD",
+        "sku": "UAP-BeaconHD",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "EF Core",
+        "id": "49ac41a0-ba78-430b-9e58-4a5bb5ee7345",
+        "model": "UDMEA4B",
+        "name": "Enterprise Firewall Core",
+        "sku": "EF-Core",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UDM Beast",
+        "id": "28263ecb-d479-4054-968e-03f2dd698047",
+        "model": "UDMEA4C",
+        "name": "Dream Machine Beast",
+        "sku": "UDM-Beast",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "EFG",
+        "id": "8c4c9229-c7d3-43ba-bd41-2b6061e8add2",
+        "model": "UDMENT",
+        "name": "Enterprise Firewall",
+        "sku": "EFG",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UDM Pro",
+        "id": "1812513c-f8a1-41c1-a698-86ac70b8bd87",
+        "model": "UDMPRO",
+        "name": "Dream Machine Pro",
+        "sku": "UDM-Pro",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UDM Pro Max",
+        "id": "40ae7055-11f8-4c8e-9a58-a4c6eead2055",
+        "model": "UDMPROMAX",
+        "name": "Dream Machine Pro Max",
+        "sku": "UDM-Pro-Max",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UDM SE",
+        "id": "e85485da-54c3-4906-8f19-3cef4116ff02",
+        "model": "UDMPROSE",
+        "name": "Dream Machine Special Edition",
+        "sku": "UDM-SE",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UDR",
+        "id": "93503494-17ff-4738-a820-312ad9911f36",
+        "model": "UDR",
+        "name": "Dream Router",
+        "sku": "UDR",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UCG Ultra",
+        "id": "d15a9f5a-ed82-4124-a603-a4be273c5556",
+        "model": "UDRULT",
+        "name": "Cloud Gateway Ultra",
+        "sku": "UCG-Ultra",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UDW",
+        "id": "3904d899-2536-40db-b437-055eb0bd61df",
+        "model": "UDW",
+        "name": "Dream Wall",
+        "sku": "UDW",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "FlexHD",
+        "id": "f84319ea-3df6-429e-a0b5-36587271d094",
+        "model": "UFLHD",
+        "name": "Access Point FlexHD",
+        "sku": "UAP-FlexHD",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "USG 3P",
+        "id": "aca62980-de77-42e3-abf4-19b8e3cabcf7",
+        "model": "UGW3",
+        "name": "Security Gateway 3P",
+        "sku": "USG-3P",
+        "type": "ugw"
+    },
+    {
+        "abbreviation": "USG Pro",
+        "id": "f5e4600c-e9fd-4261-b998-b4867beeb29f",
+        "model": "UGW4",
+        "name": "Security Gateway Pro",
+        "sku": "USG-PRO-4",
+        "type": "ugw"
+    },
+    {
+        "abbreviation": "USG Pro",
+        "id": "5418881a-6fb6-409f-86bc-7c845ca66366",
+        "model": "UGW8",
+        "name": "USG Pro",
+        "sku": "UGW8",
+        "type": "ugw"
+    },
+    {
+        "abbreviation": "USG",
+        "id": "f3c83eb7-1972-4b08-8e7d-9652ece3fd52",
+        "model": "UGWHD4",
+        "name": "Security Gateway",
+        "sku": "USG",
+        "type": "ugw"
+    },
+    {
+        "abbreviation": "USG XG 8",
+        "id": "43973cc0-7687-4bee-a33d-5af315ca9c0b",
+        "model": "UGWXG",
+        "name": "Security Gateway XG 8",
+        "sku": "USG-XG-8",
+        "type": "ugw"
+    },
+    {
+        "abbreviation": "IW HD",
+        "id": "f4ad7798-a1f2-49ae-bc00-73d0361a4009",
+        "model": "UHDIW",
+        "name": "Access Point In-Wall HD",
+        "sku": "UAP-IW-HD",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U7 Outdoor",
+        "id": "b78acf89-f1fc-4059-93e4-1789ab7c6d8d",
+        "model": "UKPW",
+        "name": "Access Point U7 Outdoor",
+        "sku": "U7-Outdoor",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "LTE",
+        "id": "0155dcf2-e153-4fa8-91de-03fe5052b069",
+        "model": "ULTE",
+        "name": "LTE Backup",
+        "sku": "U-LTE",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "LTE Pro",
+        "id": "5dc0d4df-cdaa-44dc-ac4f-d430260700c6",
+        "model": "ULTEPEU",
+        "name": "LTE Backup Pro",
+        "sku": "U-LTE-Backup Pro",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "LTE Pro",
+        "id": "089999e2-2756-4382-ac3e-ef7dbfa6c290",
+        "model": "ULTEPUS",
+        "name": "LTE Backup Pro",
+        "sku": "U-LTE-Backup Pro",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "U5G Max",
+        "id": "77ce1d39-d79f-4e02-9e63-258f639462f2",
+        "model": "UMBBE630",
+        "name": "U5G Max",
+        "sku": "U5G-Max",
+        "type": "umbb"
+    },
+    {
+        "abbreviation": "U5G Max Outdoor",
+        "id": "2c51d3ae-060a-470c-a295-e74689ece89a",
+        "model": "UMBBE631",
+        "name": "U5G Max Outdoor",
+        "sku": "U5G-Max-Outdoor",
+        "type": "umbb"
+    },
+    {
+        "abbreviation": "U5G Backup",
+        "id": "e6e7188e-9a52-493e-b1c7-e6482074ccbb",
+        "model": "UMBBE633",
+        "name": "U5G Backup",
+        "sku": "U5G-US",
+        "type": "umbb"
+    },
+    {
+        "abbreviation": "U5G Backup",
+        "id": "64935368-65ae-4d35-b0a3-038b7919b030",
+        "model": "UMBBE634",
+        "name": "U5G Backup",
+        "sku": "U5G-EU",
+        "type": "umbb"
+    },
+    {
+        "abbreviation": "UNAS 2",
+        "id": "6784d49d-f106-44ff-ba70-5fd2a020d65d",
+        "model": "UNAS2B",
+        "name": "UNAS 2",
+        "sku": "UNAS-2-B",
+        "type": "unas"
+    },
+    {
+        "abbreviation": "UNAS 2",
+        "id": "44ec01d7-d93b-4b06-b139-367db7d8cc5c",
+        "model": "UNAS2W",
+        "name": "UNAS 2",
+        "sku": "UNAS-2-W",
+        "type": "unas"
+    },
+    {
+        "abbreviation": "UNAS Pro 8",
+        "id": "e556b288-fdfa-4909-9278-a3af2a02be7f",
+        "model": "UNASEA63",
+        "name": "UNAS Pro 8",
+        "sku": "UNAS-Pro-8",
+        "type": "unas"
+    },
+    {
+        "abbreviation": "ENAS",
+        "id": "84a8ef25-a11f-46b2-a9fb-a8b97d061808",
+        "model": "UNASEA64",
+        "name": "Enterprise NAS",
+        "sku": "ENAS",
+        "type": "unas"
+    },
+    {
+        "abbreviation": "UNAS 4",
+        "id": "7af9965e-9d87-4c2f-8eee-c71c7c520aeb",
+        "model": "UNASEA65",
+        "name": "UNAS 4",
+        "sku": "UNAS-4-W",
+        "type": "unas"
+    },
+    {
+        "abbreviation": "UNAS 4",
+        "id": "3526d6c3-0781-44d9-a405-88aac8d81fa6",
+        "model": "UNASEA66",
+        "name": "UNAS 4",
+        "sku": "UNAS-4-B",
+        "type": "unas"
+    },
+    {
+        "abbreviation": "UNAS Pro 4",
+        "id": "9e887346-b086-4e48-955d-154cdfbb50c8",
+        "model": "UNASEA67",
+        "name": "UNAS Pro 4",
+        "sku": "UNAS-Pro-4",
+        "type": "unas"
+    },
+    {
+        "abbreviation": "UNAS Pro",
+        "id": "894e86f4-579e-42cd-9bf0-6bd4d1d3f3a0",
+        "model": "UNASPRO",
+        "name": "UNAS Pro",
+        "sku": "UNAS-Pro",
+        "type": "unas"
+    },
+    {
+        "abbreviation": "UNVR",
+        "id": "f0eeb243-1e33-435d-9c83-0ab0e856aa6f",
+        "model": "UNVR4",
+        "name": "Network Video Recorder",
+        "sku": "UNVR",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "UNVR G2",
+        "id": "dc389978-4c49-4e30-ba22-802b3f4844cb",
+        "model": "UNVREA68",
+        "name": "Network Video Recorder Gen 2",
+        "sku": "UNVR-G2",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "UNVR G2 Pro",
+        "id": "0c9f9d04-9fd0-4062-8758-ef7c74e3d73e",
+        "model": "UNVREA69",
+        "name": "Network Video Recorder Gen 2 Pro",
+        "sku": "UNVR-G2-Pro",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "UNVR Instant",
+        "id": "832c8ef2-1936-4ac9-a776-3e3ca1dfd846",
+        "model": "UNVRINS",
+        "name": "Network Video Recorder Instant",
+        "sku": "UNVR-Instant",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "UNVR Pro",
+        "id": "73a1d73d-f16f-4c19-9c13-8a62bb2da9d6",
+        "model": "UNVRPRO",
+        "name": "Network Video Recorder Pro",
+        "sku": "UNVR-Pro",
+        "type": "unvr"
+    },
+    {
+        "abbreviation": "USP Plug",
+        "id": "4aa601aa-4c2b-4e0c-886a-41ebf8c731f8",
+        "model": "UP1",
+        "name": "SmartPower Plug",
+        "sku": "USP-Plug",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UT Phone X",
+        "id": "3becafbc-f312-4b3d-a9ea-2c4416798d97",
+        "model": "UP4",
+        "name": "Talk Phone X",
+        "sku": "UVP-X",
+        "type": "uph"
+    },
+    {
+        "abbreviation": "UT Phone",
+        "id": "26f4c920-3bce-480d-b9cb-78542ffdca42",
+        "model": "UP5c",
+        "name": "Talk Phone",
+        "sku": "UVP",
+        "type": "uph"
+    },
+    {
+        "abbreviation": "UTP Pro",
+        "id": "069cb01b-f6c2-40db-96a7-9120e9f61f7f",
+        "model": "UP5tc",
+        "name": "Phone Professional",
+        "sku": "UVP-Pro",
+        "type": "uph"
+    },
+    {
+        "abbreviation": "USP Strip",
+        "id": "fb410453-da92-403b-bbec-74f8ff0bf0b0",
+        "model": "UP6",
+        "name": "SmartPower Strip",
+        "sku": "USP-Strip",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UTP Executive",
+        "id": "ea3363e5-9bc4-42e9-b306-0313121e524c",
+        "model": "UP7c",
+        "name": "Phone Executive",
+        "sku": "UVP-Executive",
+        "type": "uph"
+    },
+    {
+        "abbreviation": "US 16 PoE 150W",
+        "id": "34cb6371-02d6-461f-a318-0e6568528aee",
+        "model": "US16P150",
+        "name": "Switch 16 PoE 150W",
+        "sku": "US-16-150W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 24",
+        "id": "b4a5f4be-f2f4-4246-be40-b797988bcc53",
+        "model": "US24",
+        "name": "Switch 24",
+        "sku": "US-24-G1",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 24 PoE 250W",
+        "id": "fc91bf40-ed01-4f12-bfe6-d9c5f86f7504",
+        "model": "US24P250",
+        "name": "Switch 24 PoE 250W",
+        "sku": "US-24-250W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 24 PoE 500W",
+        "id": "a789749d-91a1-45ae-a0f9-1d79d3127947",
+        "model": "US24P500",
+        "name": "Switch 24 PoE 500W",
+        "sku": "US-24-500W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US L2 24 PoE",
+        "id": "9b793384-296d-413d-9d55-bf59a76147bb",
+        "model": "US24PL2",
+        "name": "Switch L2 24 PoE",
+        "sku": "US-L2-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro 24",
+        "id": "b9cd00b8-4048-4b1b-af66-9f781e6494d6",
+        "model": "US24PRO2",
+        "name": "Switch Pro 24",
+        "sku": "USW-Pro-24",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 48",
+        "id": "123b7f0d-83eb-48c1-b8c4-8e7f90b2eb1a",
+        "model": "US48",
+        "name": "Switch 48",
+        "sku": "US-48-G1",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 48 PoE 500W",
+        "id": "77d2e3c4-822a-4c8c-b896-7e69c5a5981e",
+        "model": "US48P500",
+        "name": "Switch 48 PoE 500W",
+        "sku": "US-48-500W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 48 PoE 750W",
+        "id": "b2046642-47a5-4044-a8b1-9d0cc5b51c55",
+        "model": "US48P750",
+        "name": "Switch 48 PoE 750W",
+        "sku": "US-48-750W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US L2 48 PoE",
+        "id": "1e69003c-37b5-401d-95a2-95f79ae4a248",
+        "model": "US48PL2",
+        "name": "Switch L2 48 PoE",
+        "sku": "US-L2-48-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro 48",
+        "id": "11a0b2e2-7f95-4a29-a511-602914420534",
+        "model": "US48PRO2",
+        "name": "Switch Pro 48",
+        "sku": "USW-Pro-48",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Enterprise 24 PoE",
+        "id": "d7458d4f-14ca-4899-8720-312026211295",
+        "model": "US624P",
+        "name": "Switch Enterprise 24 PoE",
+        "sku": "USW-Enterprise-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Enterprise 48 PoE",
+        "id": "377cb41b-571a-49ec-837b-51ed7bd0a958",
+        "model": "US648P",
+        "name": "Switch Enterprise 48 PoE",
+        "sku": "USW-Enterprise-48-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Enterprise 8 PoE",
+        "id": "5931f835-5029-42da-8676-c4e57003b2cd",
+        "model": "US68P",
+        "name": "Switch Enterprise 8 PoE",
+        "sku": "USW-Enterprise-8-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US XG 6 PoE",
+        "id": "3c396908-57d8-4f48-b34b-81ec0ed33dff",
+        "model": "US6XG150",
+        "name": "Switch XG 6 PoE",
+        "sku": "US-XG-6PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 8",
+        "id": "4b36fcb3-dc1f-4343-b011-9a54b0675960",
+        "model": "US8",
+        "name": "Switch 8",
+        "sku": "US-8",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro Aggregation",
+        "id": "ea344ef8-6fcf-417c-a5f0-2e0821f1b888",
+        "model": "USAGGPRO",
+        "name": "Switch Pro Aggregation",
+        "sku": "USW-Pro-Aggregation",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 8",
+        "id": "c0741279-2498-4e18-ad71-0ef0ce947e2b",
+        "model": "USC8",
+        "name": "Switch 8",
+        "sku": "US-8",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 8 PoE 150W",
+        "id": "b1b2fbb6-90fe-4cbb-90d7-cb8d8406c99f",
+        "model": "USC8P150",
+        "name": "Switch 8 PoE 150W",
+        "sku": "US-8-150W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Industrial",
+        "id": "1a99c881-4948-4ba6-9864-0eef7372335d",
+        "model": "USC8P450",
+        "name": "Switch Industrial",
+        "sku": "USW-Industrial",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US 8 60W",
+        "id": "362d2d31-470f-4d63-8e06-9e9230adedb8",
+        "model": "USC8P60",
+        "name": "Switch 8 60W",
+        "sku": "US-8-60W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Flex",
+        "id": "1725ba05-79e0-43d1-9551-be834f7fe536",
+        "model": "USF5P",
+        "name": "Switch Flex",
+        "sku": "USW-Flex",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "SFP Wizard",
+        "id": "893ab2e1-3ee6-43f2-a609-8509e2e30574",
+        "model": "USFPW",
+        "name": "SFP Wizard",
+        "sku": "UACC-SFP-Wizard",
+        "type": "usfp"
+    },
+    {
+        "abbreviation": "USW Flex XG",
+        "id": "13071604-6ab0-42c2-9c95-65aff66e89b4",
+        "model": "USFXG",
+        "name": "Switch Flex XG",
+        "sku": "USW-Flex-XG",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Lite 16 PoE",
+        "id": "8d084b12-98d6-4b10-9168-cf319e170cef",
+        "model": "USL16LP",
+        "name": "Switch Lite 16 PoE",
+        "sku": "USW-Lite-16-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Lite 16 PoE",
+        "id": "33606a89-370f-4930-b7b5-05376950f90b",
+        "model": "USL16LPB",
+        "name": "Switch Lite 16 PoE",
+        "sku": "USW-Lite-16-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 16 PoE",
+        "id": "d953ec3e-765c-469b-a229-88b676e6155a",
+        "model": "USL16P",
+        "name": "Switch 16 PoE",
+        "sku": "USW-16-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 16 PoE",
+        "id": "04b22422-15d0-4288-9c47-1cfe232af98e",
+        "model": "USL16PB",
+        "name": "Switch 16 PoE",
+        "sku": "USW-16-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 24",
+        "id": "f8988ed4-6ebf-432d-be99-ffca32acba7e",
+        "model": "USL24",
+        "name": "Switch 24",
+        "sku": "USW-24",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 24",
+        "id": "2444596d-37ea-4399-88b6-500464bcb987",
+        "model": "USL24B",
+        "name": "Switch 24",
+        "sku": "USW-24",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 24 PoE",
+        "id": "6c244018-abdf-4185-a77b-9f496052971d",
+        "model": "USL24P",
+        "name": "Switch 24 PoE",
+        "sku": "USW-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 24 PoE",
+        "id": "981eeb6e-08dd-4fe2-916b-7b0cdd8583c0",
+        "model": "USL24PB",
+        "name": "Switch 24 PoE",
+        "sku": "USW-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 48",
+        "id": "1d98afcd-27e3-4b13-850b-33197fea8f9a",
+        "model": "USL48",
+        "name": "Switch 48",
+        "sku": "USW-48",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 48",
+        "id": "304ff3f6-a5c0-46ba-be07-aaf9a537dee1",
+        "model": "USL48B",
+        "name": "Switch 48",
+        "sku": "USW-48",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 48 PoE",
+        "id": "27447c8b-5c26-44cf-b25f-f58b5cce0ce5",
+        "model": "USL48P",
+        "name": "Switch 48 PoE",
+        "sku": "USW-48-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 48 PoE",
+        "id": "51bc007d-c9a0-48d2-87a9-9f36336cc023",
+        "model": "USL48PB",
+        "name": "Switch 48 PoE",
+        "sku": "USW-48-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Aggregation",
+        "id": "d1a8d7d9-533b-4269-b3a8-9c4602ac74d5",
+        "model": "USL8A",
+        "name": "Switch Aggregation",
+        "sku": "USW-Aggregation",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Lite 8 PoE",
+        "id": "b6a7f692-39e2-4942-989e-874e5166ef3b",
+        "model": "USL8LP",
+        "name": "Switch Lite 8 PoE",
+        "sku": "USW-Lite-8-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Lite 8 PoE",
+        "id": "7a776f5a-b03b-4530-ad49-688f8c19342a",
+        "model": "USL8LPB",
+        "name": "Switch Lite 8 PoE",
+        "sku": "USW-Lite-8-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Mission Critical",
+        "id": "da39c065-41f2-46c5-8463-fc08c948240c",
+        "model": "USL8MP",
+        "name": "Switch Mission Critical",
+        "sku": "USW-Mission-Critical",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro 24 PoE",
+        "id": "95b82866-f941-4cb0-aa79-58392dbcb7f6",
+        "model": "USLP24P",
+        "name": "Switch Pro 24 PoE",
+        "sku": "USW-Pro-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro 48 PoE",
+        "id": "4dd6c574-8137-4acc-9b1a-64f15aac54a6",
+        "model": "USLP48P",
+        "name": "Switch Pro 48 PoE",
+        "sku": "USW-Pro-48-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro 8 PoE",
+        "id": "b5a1a302-35fe-4605-92ef-6a4f66222097",
+        "model": "USLP8P",
+        "name": "Switch Pro 8 PoE",
+        "sku": "USW-Pro-8-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Ultra",
+        "id": "7be33fc1-0a8f-4243-89aa-ae34c916a165",
+        "model": "USM8P",
+        "name": "Switch Ultra",
+        "sku": "USW-Ultra",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Ultra 210W",
+        "id": "738ad5ea-9620-46ac-ab0d-53df36fb26e6",
+        "model": "USM8P210",
+        "name": "Switch Ultra 210W",
+        "sku": "USW-Ultra-210W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Ultra 60W",
+        "id": "e90c8ce3-1726-4794-a1cc-a6ee69e46b8e",
+        "model": "USM8P60",
+        "name": "Switch Ultra 60W",
+        "sku": "USW-Ultra-60W",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Flex Mini",
+        "id": "b13610ef-7e73-4a14-985a-53bb75a62401",
+        "model": "USMINI",
+        "name": "Switch Flex Mini",
+        "sku": "USW-Flex-Mini",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Flex Mini",
+        "id": "e52b69d3-9477-4f57-a373-b8795550cf8f",
+        "model": "USMINI2",
+        "name": "Switch Flex Mini",
+        "sku": "USW-Flex-Mini",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "UPS 2U Pro",
+        "id": "0d4330d4-78b0-488f-b7a2-6ca718640043",
+        "model": "USPDA2B",
+        "name": "UPS 2U Pro",
+        "sku": "UPS-2U-Pro-US",
+        "type": "usp"
+    },
+    {
+        "abbreviation": "UPS 2U Pro",
+        "id": "c65cf5e1-c884-475c-91d4-d49af72f4cc5",
+        "model": "USPDA2C",
+        "name": "UPS 2U Pro",
+        "sku": "UPS-2U-Pro-EU",
+        "type": "usp"
+    },
+    {
+        "abbreviation": "USP PDU Pro",
+        "id": "8b97efdb-b74a-45b3-b090-27e83c4b8bbb",
+        "model": "USPED18",
+        "name": "Power Distribution Pro",
+        "sku": "USP-PDU-Pro-EU",
+        "type": "usp"
+    },
+    {
+        "abbreviation": "USW Pro Max 16",
+        "id": "f5a6cec3-272a-4e9d-8a03-b8b3eb28e741",
+        "model": "USPM16",
+        "name": "Switch Pro Max 16",
+        "sku": "USW-Pro-Max-16",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro Max 16 PoE",
+        "id": "0e0b18c7-ddb8-4089-93f4-7d0da59a55c6",
+        "model": "USPM16P",
+        "name": "Switch Pro Max 16 PoE",
+        "sku": "USW-Pro-Max-16-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro Max 24",
+        "id": "103f79fc-234d-4104-a1a6-2e557988ee7b",
+        "model": "USPM24",
+        "name": "Switch Pro Max 24",
+        "sku": "USW-Pro-Max-24",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro Max 24 PoE",
+        "id": "c460c6a3-bc23-43c5-8bae-80257b15d6f6",
+        "model": "USPM24P",
+        "name": "Switch Pro Max 24 PoE",
+        "sku": "USW-Pro-Max-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro Max 48",
+        "id": "e037e69e-8323-4d6a-b8dc-ea2c0923c329",
+        "model": "USPM48",
+        "name": "Switch Pro Max 48",
+        "sku": "USW-Pro-Max-48",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro Max 48 PoE",
+        "id": "6a66abd4-b102-4998-8934-adadb38a4b0d",
+        "model": "USPM48P",
+        "name": "Switch Pro Max 48 PoE",
+        "sku": "USW-Pro-Max-48-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USP PDU HD",
+        "id": "3d59ef70-bc5e-4536-92cd-37ff842250aa",
+        "model": "USPPDUHD",
+        "name": "Power Distribution Hi-Density",
+        "sku": "USP-PDU-HD",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USP PDU Pro",
+        "id": "79e1c24d-7fca-462a-b1d7-3abc78181c4f",
+        "model": "USPPDUP",
+        "name": "Power Distribution Pro",
+        "sku": "USP-PDU-Pro",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USP RPS",
+        "id": "1d905584-35b7-4ad1-9e48-0c1c4822629d",
+        "model": "USPRPS",
+        "name": "Power Backup",
+        "sku": "USP-RPS",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USP RPS Pro",
+        "id": "c1e64a8b-9524-47e7-aed8-ea235c16a46b",
+        "model": "USPRPSP",
+        "name": "Power Backup Pro",
+        "sku": "USP-RPS-Pro",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "UPS Tower",
+        "id": "328099cb-f1ad-4b47-ad81-2f4ac20170c9",
+        "model": "USWDA23",
+        "name": "UPS Tower",
+        "sku": "UPS-Tower-US",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "UPS Tower",
+        "id": "a7cb6248-8b64-45b9-a0ad-2a1ad672597f",
+        "model": "USWDA24",
+        "name": "UPS Tower",
+        "sku": "UPS-Tower-EU",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "UPS 2U",
+        "id": "8c892836-041f-42b6-ad12-65ad2ebfc187",
+        "model": "USWDA25",
+        "name": "UPS 2U",
+        "sku": "UPS-2U-US",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "UPS 2U",
+        "id": "b5c0849b-0157-43db-9fc9-625c4485f81d",
+        "model": "USWDA26",
+        "name": "UPS 2U",
+        "sku": "UPS-2U-EU",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Industrial",
+        "id": "5e1f6779-2d48-0c14-e82b-1835c0519010",
+        "model": "USWED05",
+        "name": "Switch Industrial",
+        "sku": "USW-Industrial",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Lite 16 PoE",
+        "id": "e8ce157d-75e2-4a21-93eb-eda7fc48eb2d",
+        "model": "USWED06",
+        "name": "Switch Lite 16 PoE",
+        "sku": "USW-Lite-16-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW 24 PoE",
+        "id": "bb72409f-4cd5-4e86-9296-e8e578faf8b4",
+        "model": "USWED08",
+        "name": "Switch 24 PoE",
+        "sku": "USW-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Flex 2.5G 5",
+        "id": "d3077372-7692-bdc4-a493-a2ffa3055250",
+        "model": "USWED35",
+        "name": "Switch Flex 2.5G 5",
+        "sku": "USW-Flex-2.5G-5",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Flex 2.5G 8",
+        "id": "20320111-927f-4854-eacb-4c7cc6320f75",
+        "model": "USWED36",
+        "name": "Switch Flex 2.5G 8",
+        "sku": "USW-Flex-2.5G-8",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Flex 2.5G 8 PoE",
+        "id": "241ff85d-4ab1-3f14-a1ab-f4ba1244499b",
+        "model": "USWED37",
+        "name": "Switch Flex 2.5G 8 PoE",
+        "sku": "USW-Flex-2.5G-8-POE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro XG 48 PoE",
+        "id": "3b55a55e-8193-460a-ace3-4e4eedc816a1",
+        "model": "USWED42",
+        "name": "Switch Pro XG 48 PoE",
+        "sku": "USW-Pro-XG-48-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro XG 48",
+        "id": "51449532-3290-49ad-a1e6-928020669c1a",
+        "model": "USWED43",
+        "name": "Switch Pro XG 48",
+        "sku": "USW-Pro-XG-48",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro XG 24 PoE",
+        "id": "7fbef028-eaf4-4fad-8fee-71ed08b8e961",
+        "model": "USWED44",
+        "name": "Switch Pro XG 24 PoE",
+        "sku": "USW-Pro-XG-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro XG 24",
+        "id": "9ef1cd6a-33b4-4b4f-bf68-ff79e938079a",
+        "model": "USWED45",
+        "name": "Switch Pro XG 24",
+        "sku": "USW-Pro-XG-24",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro HD 24 PoE",
+        "id": "6a903417-d0f2-6fd4-fd83-145a46794d15",
+        "model": "USWED72",
+        "name": "Switch Pro HD 24 PoE",
+        "sku": "USW-Pro-HD-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro HD 24",
+        "id": "36b3a33b-7a8c-ba74-510b-ec379f93ab5b",
+        "model": "USWED73",
+        "name": "Switch Pro HD 24",
+        "sku": "USW-Pro-HD-24",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW WAN",
+        "id": "b61e6f51-8ae6-44f5-ab55-af8a8001e586",
+        "model": "USWED74",
+        "name": "Switch WAN Relay SFP+",
+        "sku": "USW-WAN",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW WAN RJ45",
+        "id": "4d5292a5-8427-4ae2-8011-62a063bb595f",
+        "model": "USWED75",
+        "name": "Switch WAN Relay RJ45",
+        "sku": "USW-WAN-RJ45",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro XG 8 PoE",
+        "id": "0f2b2b54-08bf-4392-b452-d5d7863a6d66",
+        "model": "USWED76",
+        "name": "Switch Pro XG 8 PoE",
+        "sku": "USW-Pro-XG-8-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro XG 10 PoE",
+        "id": "8c58d261-879e-4426-984b-ff58bcde0e60",
+        "model": "USWED77",
+        "name": "Switch Pro XG 10 PoE",
+        "sku": "USW-Pro-XG-10-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Industrial DIN 8 PoE",
+        "id": "4371a111-5405-47fd-ab4b-a07627e18d43",
+        "model": "USWED97",
+        "name": "Switch Industrial DIN 8 PoE",
+        "sku": "USW-Industrial-DIN-8-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Industrial DIN 8",
+        "id": "ff14e8be-61af-4e1e-8c9e-f2b8b49ff0ec",
+        "model": "USWED98",
+        "name": "Switch Industrial DIN 8",
+        "sku": "USW-Industrial-DIN-8",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW LR 8 PoE",
+        "id": "510a5b8b-550f-45bd-95b0-ff3150e77c3c",
+        "model": "USWED99",
+        "name": "Switch LR 8 PoE",
+        "sku": "USW-LR-Switch-8-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Industrial DIN 2.5G 8 PoE",
+        "id": "5653a6df-c3fb-4169-a0a3-01529e1b9dca",
+        "model": "USWED9B",
+        "name": "Switch Industrial DIN 2.5G 8 PoE",
+        "sku": "USW-Industrial-DIN-2.5G-8-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "EAV XG 24 PoE",
+        "id": "0d21bf71-f894-42e8-8f5f-763b05b0c78a",
+        "model": "USWF001",
+        "name": "Switch Enterprise AV XG 24 PoE",
+        "sku": "EAV-XG-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "EAV Fiber",
+        "id": "e006afb6-1e29-4000-9c4d-311d0d11644b",
+        "model": "USWF002",
+        "name": "Switch Enterprise AV Fiber",
+        "sku": "EAV-Fiber",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW Pro XG Aggregation",
+        "id": "0beae2c1-3281-48b5-be7a-1fdd9e74d356",
+        "model": "USWF003",
+        "name": "Switch Pro XG Aggregation",
+        "sku": "USW-Pro-XG-Aggregation",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "ECS 24S PoE",
+        "id": "07b17b1d-746f-4597-a957-6a56dbf40e1c",
+        "model": "USWF004",
+        "name": "Switch Enterprise Campus 24S PoE",
+        "sku": "ECS-24S-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "ECS 24S",
+        "id": "eadbaa84-16be-43e4-96ed-e981d14005a4",
+        "model": "USWF005",
+        "name": "Switch Enterprise Campus 24S",
+        "sku": "ECS-24S",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "ECS 48S PoE",
+        "id": "0d17e9ba-5aee-4cc6-ad9e-f16250e1e615",
+        "model": "USWF006",
+        "name": "Switch Enterprise Campus 48S PoE",
+        "sku": "ECS-48S-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "ECS 48S",
+        "id": "5c2416a9-0170-46c5-8d6c-699c5a0211f0",
+        "model": "USWF007",
+        "name": "Switch Enterprise Campus 48S",
+        "sku": "ECS-48S",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "ECS Aggregation",
+        "id": "ba23322a-c416-da74-3103-85357ca33c94",
+        "model": "USWF066",
+        "name": "Switch Enterprise Campus Aggregation",
+        "sku": "ECS-Aggregation",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "ECS 24 PoE",
+        "id": "0b89137d-406a-4bf9-a0e6-ba2c0db7b842",
+        "model": "USWF067",
+        "name": "Switch Enterprise Campus 24 PoE",
+        "sku": "ECS-24-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "ECS 48 PoE",
+        "id": "a503171e-a44c-4efa-bdf2-280d6cca19a6",
+        "model": "USWF069",
+        "name": "Switch Enterprise Campus 48 PoE",
+        "sku": "ECS-48-PoE",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "ECS Core",
+        "id": "406ace50-e2ab-4582-8f9a-7bff770ceed3",
+        "model": "USWF07D",
+        "name": "Switch Enterprise Campus Core",
+        "sku": "ECS-Core",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "US XG 16",
+        "id": "c0563b69-fcc4-47c7-be11-4dbc676ec9c6",
+        "model": "USXG",
+        "name": "Switch XG 16",
+        "sku": "US-16-XG",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "USW EnterpriseXG 24",
+        "id": "572c2e1f-a8ed-40b8-a449-ac32778b0168",
+        "model": "USXG24",
+        "name": "Switch EnterpriseXG 24",
+        "sku": "USW-EnterpriseXG-24",
+        "type": "usw"
+    },
+    {
+        "abbreviation": "UTR",
+        "id": "56a6f000-a8f0-4526-b4d5-0bde388c3490",
+        "model": "UTREA06",
+        "name": "Travel Router",
+        "sku": "UTR",
+        "type": "utr"
+    },
+    {
+        "abbreviation": "UTR LR",
+        "id": "2af3140b-1cd4-4261-99ca-0ff394674437",
+        "model": "UTREA08",
+        "name": "Travel Router Long-Range",
+        "sku": "UTR-LR",
+        "type": "utr"
+    },
+    {
+        "abbreviation": "Express",
+        "id": "30140cf8-0af4-4e3d-be26-87e41b8090e1",
+        "model": "UX",
+        "name": "Express",
+        "sku": "UX",
+        "type": "udm"
+    },
+    {
+        "abbreviation": "UWB XG",
+        "id": "345a2ec1-6f7f-4077-b1ee-09ba9c59ed41",
+        "model": "UXBSDM",
+        "name": "WiFi BaseStation XG",
+        "sku": "UWB-XG-BK",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "UXG Lite",
+        "id": "06112bf7-eae4-4bf4-a55c-de007c76dc45",
+        "model": "UXG",
+        "name": "Gateway Lite",
+        "sku": "UXG-Lite",
+        "type": "uxg"
+    },
+    {
+        "abbreviation": "UXG Fiber",
+        "id": "8767809f-9c08-82e4-15f3-d189307d8ebb",
+        "model": "UXGA6AA",
+        "name": "Gateway Fiber",
+        "sku": "UXG-Fiber",
+        "type": "uxg"
+    },
+    {
+        "abbreviation": "UXG Max",
+        "id": "dac2c752-2b31-406f-96ed-36859261f293",
+        "model": "UXGB",
+        "name": "Gateway Max",
+        "sku": "UXG-Max",
+        "type": "uxg"
+    },
+    {
+        "abbreviation": "UXG Enterprise",
+        "id": "e567a449-cfbe-4cdf-9aed-975fac5256d9",
+        "model": "UXGENT",
+        "name": "Gateway Enterprise",
+        "sku": "UXG-Enterprise",
+        "type": "uxg"
+    },
+    {
+        "abbreviation": "UXG Pro",
+        "id": "c18d6e40-b775-4229-8f59-6ec875aa3825",
+        "model": "UXGPRO",
+        "name": "Gateway Pro",
+        "sku": "UXG-Pro",
+        "type": "uxg"
+    },
+    {
+        "abbreviation": "UWB XG",
+        "id": "f1b7c72f-afef-4a72-b1f2-be6dfb8ef291",
+        "model": "UXSDM",
+        "name": "WiFi BaseStation XG",
+        "sku": "UWB-XG",
+        "type": "uap"
+    },
+    {
+        "abbreviation": "PICOM2HP",
+        "id": "f52c4866-705e-4c9e-9b87-bb79c7b05aaf",
+        "model": "p2N",
+        "name": "airMAX PicoStation M2",
+        "sku": "PICOM2HP",
+        "type": "uap"
+    }
+]

@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -31,6 +32,8 @@ jobs:
         run: ruff check .
       - name: Tests
         run: pytest -q
+      - name: Check generated device catalogue (offline)
+        run: python tools/update_device_models.py --check
       - name: Build package
         run: python -m build
       - name: Check package metadata

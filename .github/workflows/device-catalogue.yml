@@ -1,0 +1,104 @@
+name: Refresh device catalogue
+
+# Maintainer initiated; never runs against a controller and never merges/releases.
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_url:
+        description: 'Optional new version-pinned Network frontend JS URL (pair with network_version)'
+        required: false
+        type: string
+      network_version:
+        description: 'Optional matching frontend version, for example 11.0.104.0'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: device-catalogue-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write # Explicitly dispatch CI for the bot-created PR's exact head.
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+      REFRESH_BRANCH: automation/device-catalogue
+      BUNDLE_URL: ${{ inputs.bundle_url }}
+      NETWORK_VERSION: ${{ inputs.network_version }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Leave an existing refresh PR for its reviewer
+        id: admission
+        shell: bash
+        run: |
+          existing=$(gh pr list --state open --base "$BASE_BRANCH" --head "$REFRESH_BRANCH" --json url --jq '.[0].url // empty')
+          if [ -n "$existing" ]; then
+            printf 'Existing refresh PR left unchanged: %s\n' "$existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$REFRESH_BRANCH" > /dev/null; then
+            printf '::error::Refresh branch exists without an open PR. Review/delete that stale branch before retrying; no force push is used.\n'
+            exit 1
+          fi
+          printf 'ready=true\n' >> "$GITHUB_OUTPUT"
+      - name: Fetch, validate and regenerate
+        if: steps.admission.outputs.ready == 'true'
+        shell: bash
+        run: |
+          args=(--refresh --report "$RUNNER_TEMP/device-catalogue-report.json")
+          if [ -n "$BUNDLE_URL" ] || [ -n "$NETWORK_VERSION" ]; then
+            args+=(--bundle-url "$BUNDLE_URL" --network-version "$NETWORK_VERSION")
+          fi
+          python tools/update_device_models.py "${args[@]}"
+          python tools/update_device_models.py --check
+          {
+            printf '### Catalogue refresh report\n```json\n'
+            cat "$RUNNER_TEMP/device-catalogue-report.json"
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Detect real tracked changes
+        if: steps.admission.outputs.ready == 'true'
+        id: changes
+        shell: bash
+        run: |
+          if git diff --quiet -- tools/device-models unifi_controller_api/device-models.json; then
+            printf 'Already up to date; no commit or PR created.\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf 'changed=true\n' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test candidate
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python -m pip install -e '.[dev]'
+          ruff check .
+          pytest -q
+      - name: Open a draft update PR and run exact-head CI
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        run: |
+          git switch -c "$REFRESH_BRANCH"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tools/device-models/hardware.json tools/device-models/products.json tools/device-models/sources.json unifi_controller_api/device-models.json
+          git commit -m 'fix(catalogue): refresh device metadata from upstream'
+          git push --set-upstream origin "$REFRESH_BRANCH"
+          url=$(gh pr create --draft --base "$BASE_BRANCH" --head "$REFRESH_BRANCH" \
+            --title 'fix(catalogue): refresh device metadata from upstream' \
+            --body "Refreshes hash-bound primary-source snapshots and generated SDK metadata. See the report in the [workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Unresolved identities stay pending; no controller calls, automatic merge or release. Review using tools/device-models/README.md.")
+          printf 'Draft PR: %s\n' "$url" >> "$GITHUB_STEP_SUMMARY"
+          # GITHUB_TOKEN PR creation does not trigger pull_request workflows.
+          # Explicit workflow_dispatch is supported and tests the pushed head.
+          gh workflow run ci.yml --ref "$REFRESH_BRANCH"

@@ -1,0 +1,15 @@
+{
+    "bundle": {
+        "sha256": "82938be4f85f9bd6c3caaa1252296e029beff1f8c1857719eade0d1b404763c8",
+        "snapshot_sha256": "deda71c153336d03bdc12c8fa30df397cb9ece7469ff10cd7121f388f6baeb91",
+        "url": "https://net-fe-static-assets.network-controller.svc.ui.com/release/11.0.104.0/unifi/react/js/swai.cb2dacd6f83ee6c03ed0.js",
+        "version": "11.0.104.0"
+    },
+    "products": {
+        "sha256": "1aad8a71c2a233e269e504bedd93a3ce5a909bcd316430ccb02e8d8a4f85a337",
+        "snapshot_sha256": "9ce61dee6e787cb1f0f7aa414f2daa04a9cda490ad0a633325df4315451f8156",
+        "url": "https://static.ui.com/fingerprint/ui/public.json",
+        "version": "7d3608d124f5f86d5918655ab67b243ae3837463"
+    },
+    "schema_version": 1
+}
