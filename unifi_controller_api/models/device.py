@@ -2,7 +2,7 @@
 Models for UniFi devices and related objects.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from typing import Any, Dict, List, Optional
 
 
@@ -23,6 +23,34 @@ class LLDPEntry:
     power_allocated: Optional[int] = None
     power_requested: Optional[int] = None
     is_wired: Optional[bool] = None
+
+    # Fields the controller sent that this model doesn't define
+    _extra_fields: Dict[str, Any] = field(default_factory=dict, repr=False)
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "LLDPEntry":
+        """
+        Build an entry from a controller LLDP record.
+
+        Keys the model doesn't define are kept in `_extra_fields` instead of
+        failing, so a newer controller field can't drop the whole device.
+        """
+        known = {f.name for f in fields(cls) if not f.name.startswith("_")}
+        entry = cls(**{k: v for k, v in data.items() if k in known})
+        entry._extra_fields = {k: v for k, v in data.items() if k not in known}
+        return entry
+
+    def to_dict(self) -> Dict[str, Any]:
+        """
+        Convert the entry to a dictionary.
+
+        Returns:
+            Every modelled field (including None values), with any extra
+            fields from the controller merged in.
+        """
+        result = {k: v for k, v in self.__dict__.items() if k != "_extra_fields"}
+        result.update(self._extra_fields)
+        return result
 
 
 @dataclass
@@ -168,19 +196,23 @@ class UnifiDevice:
         """
         # Handle lldp_table to lldp_info conversion automatically
         if self.lldp_table and not self.lldp_info:
-            self.lldp_info = [LLDPEntry(**entry) if isinstance(entry, dict) else entry
+            self.lldp_info = [LLDPEntry.from_dict(entry) if isinstance(entry, dict) else entry
                               for entry in self.lldp_table]
             self.lldp_table = []  # Clear after conversion to avoid duplication
 
         # Ensure lldp_info contains proper LLDPEntry objects
         elif self.lldp_info and isinstance(self.lldp_info, list):
             if not all(isinstance(entry, LLDPEntry) for entry in self.lldp_info):
-                self.lldp_info = [LLDPEntry(**entry) if isinstance(entry, dict) else entry
+                self.lldp_info = [LLDPEntry.from_dict(entry) if isinstance(entry, dict) else entry
                                   for entry in self.lldp_info]
 
     def to_dict(self) -> Dict[str, Any]:
         """
         Convert the UnifiDevice to a dictionary.
+
+        The device's adoption and wireless-uplink keys (`x_authkey`,
+        `x_vwirekey`) are masked; read the attributes, or use `raw=True`, if
+        you need them.
 
         Returns:
             Dictionary representation of the device with all fields.
@@ -191,10 +223,14 @@ class UnifiDevice:
 
         # Convert LLDP entries to dictionaries
         if result.get('lldp_info'):
-            result['lldp_info'] = [entry.__dict__ for entry in self.lldp_info]
+            result['lldp_info'] = [entry.to_dict() for entry in self.lldp_info]
 
         # Add any extra fields
         if hasattr(self, '_extra_fields'):
             result.update(self._extra_fields)
+
+        for key in ('x_authkey', 'x_vwirekey'):
+            if result.get(key):
+                result[key] = '********'
 
         return result

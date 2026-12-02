@@ -48,8 +48,10 @@
 
 Do not enable broad DEBUG logging or print full `UnifiAPIError` values to resolve
 these issues. SDK errors can contain controller-reflected text and older auth
-logging can expose response bodies. Even INFO output names sites and URLs, and the
-event query and user-group edit helpers log their request payloads at INFO. A
-record that fails to map is logged at ERROR in full, including WLAN passphrases. Whitelist only the necessary nonsecret fields
+logging can expose response bodies. Even INFO output names sites, URLs and MAC
+addresses. Up to 0.4.0, the event query and user-group edit helpers also log their
+request payloads at INFO, failed requests log the controller's error text, and a
+record that fails to map is logged at ERROR in full, including WLAN passphrases;
+later releases log none of those. Whitelist only the necessary nonsecret fields
 before any diagnostic output or retention. Report a blocker instead of fabricating
 success or trying unrelated network changes.

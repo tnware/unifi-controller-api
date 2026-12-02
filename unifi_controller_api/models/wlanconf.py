@@ -124,10 +124,11 @@ class UnifiWlanConf:
     _extra_fields: Dict[str, Any] = field(default_factory=dict, repr=False)
 
     def to_dict(self) -> Dict[str, Any]:
-        """Converts the dataclass instance to a dictionary, masking the passphrase."""
+        """Converts the dataclass instance to a dictionary, masking the passphrase and IAPP key."""
         data = self.__dict__.copy()
-        if data.get('x_passphrase'):
-            data['x_passphrase'] = '********'
+        for key in ('x_passphrase', 'x_iapp_key'):
+            if data.get(key):
+                data[key] = '********'
         data.pop('_extra_fields', None)
         return data
 
