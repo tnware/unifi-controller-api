@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
 
 
@@ -45,13 +45,20 @@ class UnifiClient:
     fixed_ip: Optional[str] = None
     wlanconf_id: Optional[str] = None
 
-    # _extra_fields: Dict[str, Any] = field(default_factory=dict)
+    # Fields the controller sent that this model doesn't define
+    _extra_fields: Dict[str, Any] = field(default_factory=dict, repr=False)
 
     def to_dict(self) -> Dict[str, Any]:
         """
         Convert the UnifiClient to a dictionary.
 
+        Fields the model doesn't define stay in `_extra_fields` and are not
+        included here; pass `extra_fields="merge"` to the export helpers to
+        include them.
+
         Returns:
             Dictionary of the client's fields, leaving out fields that are None.
         """
-        return {k: v for k, v in self.__dict__.items() if v is not None}
+        return {
+            k: v for k, v in self.__dict__.items() if v is not None and k != "_extra_fields"
+        }
