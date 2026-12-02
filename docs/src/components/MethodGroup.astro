@@ -54,8 +54,18 @@ const guideHref = group.guide ? `${import.meta.env.BASE_URL}${group.guide}` : un
           </div>
           <p class="summary">
             {m.summary}
-            {m.effect === 'write' && <span class="effect">Changes controller state</span>}
-            {m.effect === 'local' && <span class="effect effect--local">Runs locally</span>}
+            {m.effect === 'write' && (
+              <>
+                {' '}
+                <span class="effect">Changes controller state</span>
+              </>
+            )}
+            {m.effect === 'local' && (
+              <>
+                {' '}
+                <span class="effect effect--local">Runs locally</span>
+              </>
+            )}
           </p>
         </li>
       ))

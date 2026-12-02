@@ -1,0 +1,11 @@
+---
+/**
+ * The README's copy-paste agent prompt, rendered as a code block with a copy
+ * button. The text is read from README.md at build time (see lib/agent-prompt).
+ */
+import { Code } from '@astrojs/starlight/components';
+
+import { agentPrompt } from '../lib/agent-prompt';
+---
+
+<Code code={agentPrompt} lang="text" title="Prompt" wrap />

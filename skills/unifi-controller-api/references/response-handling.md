@@ -29,6 +29,56 @@ important, compare counts and exact identities with raw rows in memory. Do not
 print those identities just to prove agreement. Two live reads are not an atomic
 snapshot, so report a mismatch honestly and do not retry indefinitely.
 
+## Typed model details
+
+Only methods with a `raw` argument can return models; every other helper returns
+dictionaries. Within typed rows:
+
+- `UnifiClient` has no `_extra_fields`, so `raw=False` drops unknown client fields.
+- `to_dict()` handles unknown fields per model: devices, firewall rules, port
+  profiles, events and alarms merge `_extra_fields` back in; sites keep it as a
+  nested `_extra_fields` key; WLANs, networks, rogue APs and health data omit it.
+  Use raw rows when every controller field must survive conversion or export.
+- A row that fails to map is skipped and logged at ERROR **with the complete input
+  record**. For WLANs that record includes `x_passphrase`. Keep those logs private.
+- `UnifiWlanConf.to_dict()` masks `x_passphrase`; the attribute and raw rows do not.
+- Attribute names replace hyphens: `tx_bytes-r` becomes `tx_bytes_r`. Raw rows keep
+  the controller's spelling.
+- For rogue APs, `signal` is the strength in dBm; `rssi` is relative to the noise floor.
+
+## Identifiers and units
+
+- `site_name` takes a site's internal `name`. `move_device_to_site()` takes the
+  destination site's `_id` instead.
+- Client connection commands (block, unblock, reconnect, guest authorization,
+  forget) take MAC addresses. Client record edits (name, note, fixed IP, user group)
+  take the record `_id` as `client_id`, for example from `get_client_details()`.
+- Device-manager commands (adopt, restart, provision, locate, port power cycle,
+  spectrum scan) take MAC addresses. Device record edits (name, LED, disable,
+  radios, raw settings) take the device `_id` as `device_id`.
+- MAC arguments are normalised to lowercase, colon-separated form before sending.
+- Statistics, speed-test and IPS-event windows are Unix milliseconds (`start_ms`,
+  `end_ms`). Session and authorization windows are seconds (`start_s`, `end_s`).
+  Event, client-history and guest lookbacks are hours. Each report method has its own
+  default window; read it from the installed source rather than assuming one.
+- After sign-in on UniFi OS, `controller_url` already ends in `/proxy/network`. Build
+  `invoke_get_rest_api_call()` URLs from it rather than adding the prefix again.
+
+## Version-specific defects
+
+Releases up to and including 0.3.2 contain these defects. Source after PR #36
+(commit `742c823`) fixes them, but a source checkout can still declare 0.3.2, so
+inspect the installed implementation before relying on these helpers:
+
+- `devices_report()` always returns an empty list, and `generate_device_report()`
+  writes an empty CSV. Instead, read each authorized site with
+  `get_unifi_site_device(site_name=..., detailed=True, raw=False)`.
+- `get_aps_stats_daily()` requests `stat/report/hourly.user`, which is hourly client
+  data, instead of `daily.ap`. Do not report its rows as daily access-point statistics.
+- `UnifiClient` and `UnifiPortConf` have no `to_dict()`, and `to_dict_list()`,
+  `export_csv()` and `export_json()` skip them silently, writing empty output. Export
+  raw rows instead.
+
 ## HTTP is only one success layer
 
 Controllers can return HTTP 200 with `{"meta": {"rc": "error", ...}}`.

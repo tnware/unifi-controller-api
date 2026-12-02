@@ -23,6 +23,27 @@ operator workflow after approval.
   accounting for controller provisioning delay. Do not create broad backup dumps
   containing credentials or private configurations as a convenience.
 
+## Know what a call does
+
+A method name is not a safety boundary. Several `get_*` helpers send POST requests to
+report or command endpoints (statistics, events, backup listing, site-admin listing)
+and still only read; the documentation's method index marks state-changing calls
+from method names alone. Confirm the verb, endpoint and command in the installed
+source before treating any call as harmless.
+
+Some calls interrupt service at once or cannot be undone:
+
+- `forget_client()` deletes the controller's history for those clients.
+- `delete_device()` removes a device from the site until it is adopted again.
+- `reboot_cloudkey()` restarts the console that hosts the controller, ending the session.
+- `restart_device(reboot_type="hard")` and `power_cycle_switch_port()` cut PoE power to
+  whatever is attached.
+- `start_spectrum_scan()` takes an access point's radios off channel while it runs.
+- `block_client()` and `reconnect_client()` disconnect users immediately.
+
+Device commands return before the device finishes. Verify the outcome with a fresh
+read of the device rather than from the command's return value.
+
 ## Execute and verify
 
 Use the matching package mutation helper when available. Non-GET UniFi OS requests
