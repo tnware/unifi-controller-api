@@ -44,6 +44,9 @@ IDENTIFIERS: Dict[str, Any] = {
     "route_id": "5f0000000000000000000008",
     "firewall_rule_id": "5f0000000000000000000009",
     "url": ORIGIN + "/api/self",
+    # request()/request_json(): a real verb and path, so the sweep reaches the transport.
+    "method": "GET",
+    "path": "/api/self",
     "fingerprint_source": 0,
     "port_index": 1,
 }
