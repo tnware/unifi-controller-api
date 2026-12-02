@@ -27,7 +27,7 @@ for (const [name, row] of rows) {
   ), name);
   if (expected === 'read') assert(!/Changes controller state|Deletes controller data/.test(row.text), name);
 }
-const lifecycle = {
+const endpoints = {
   create_qos_rule_v2: ['POST', '/v2/api/site/{site_name}/qos-rules'],
   update_qos_rule_v2: ['PUT', '/v2/api/site/{site_name}/qos-rules/{rule_id}'],
   delete_qos_rules_v2: ['POST', '/v2/api/site/{site_name}/qos-rules/batch-delete'],
@@ -37,17 +37,34 @@ const lifecycle = {
   create_port_profile: ['POST', '/api/s/{site_name}/rest/portconf'],
   update_port_profile: ['PUT', '/api/s/{site_name}/rest/portconf/{profile_id}'],
   delete_port_profile: ['DELETE', '/api/s/{site_name}/rest/portconf/{profile_id}'],
+  get_firewall_policies_v2: ['GET', '/v2/api/site/{site_name}/firewall-policies'],
+  get_firewall_policy_defaults_v2: ['GET', '/v2/api/site/{site_name}/firewall-policies/defaults'],
+  get_firewall_zones_v2: ['GET', '/v2/api/site/{site_name}/firewall/zone'],
+  get_firewall_zone_defaults_v2: ['GET', '/v2/api/site/{site_name}/firewall/zone/defaults'],
+  get_firewall_zone_matrix_v2: ['GET', '/v2/api/site/{site_name}/firewall/zone-matrix'],
+  get_wlan_enriched_configuration_v2: ['GET', '/v2/api/site/{site_name}/wlan/enriched-configuration'],
+  get_wan_enriched_configuration_v2: ['GET', '/v2/api/site/{site_name}/wan/enriched-configuration'],
+  get_wifi_radio_statistics_v2: ['GET', '/v2/api/site/{site_name}/wifi-stats/radios'],
+  get_wifi_connectivity_statistics_v2: ['GET', '/v2/api/site/{site_name}/wifi-connectivity'],
+  get_wifi_connectivity_events_v2: ['POST', '/v2/api/site/{site_name}/wifi-connectivity/events'],
+  get_wifi_roaming_topology_v2: ['POST', '/v2/api/site/{site_name}/wifi-connectivity/roaming/topology'],
 };
-for (const [name, [verb, endpoint]] of Object.entries(lifecycle)) {
+for (const [name, [verb, endpoint]] of Object.entries(endpoints)) {
   const row = rows.get(name);
   assert(row, `Missing ${name}`);
   assert(row.text.includes(verb), `${name} verb`);
   assert(row.text.replace(/\s/g, '').includes(endpoint), `${name} endpoint`);
   assert(!row.text.includes('no controller call'), `${name} is not local`);
+  if (name.startsWith('get_')) {
+    assert.equal(row.effect, 'read', `${name} is read-only regardless of HTTP verb`);
+    if (verb === 'POST') assert(!/\bGET\b/.test(row.text), `${name} must not invent a GET`);
+  }
 }
 const home = plain(await load('../dist/index.html'));
 assert(home.includes(`${rows.size} public methods`), 'Homepage total must match rendered catalog');
 const homepageHtml = await load('../dist/index.html');
 const group = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-configuration-commands"[^>]*>([\s\S]*?)<\/a>/)?.[1];
 assert(group && plain(group).includes('6 writes') && plain(group).includes('3 deletes'), 'Lifecycle capability counts must retain destructive calls');
-console.log(`Verified ${rows.size} rendered method labels, nine lifecycle endpoints and homepage counts.`);
+const wifi = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-wifi-diagnostics"[^>]*>([\s\S]*?)<\/a>/)?.[1];
+assert(wifi && plain(wifi).includes('4 reads') && !/writes|deletes/.test(plain(wifi)), 'Wi-Fi query POSTs must count as reads');
+console.log(`Verified ${rows.size} rendered method labels, ${Object.keys(endpoints).length} endpoints and homepage counts.`);

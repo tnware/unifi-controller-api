@@ -607,8 +607,10 @@ class UnifiController:
             raise UnifiDataError("Expected a V2 speed-test history object")
         return data
 
-    def _get_site_object_v2(self, site_name: str, resource: str) -> Dict[str, Any]:
-        data = self.request_json('GET', self._site_resource_path_v2(site_name, resource))
+    def _get_site_object_v2(
+        self, site_name: str, resource: str, *, params: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        data = self.request_json('GET', self._site_resource_path_v2(site_name, resource), params=params)
         if not isinstance(data, dict):
             raise UnifiDataError("Expected a V2 resource object")
         return data
@@ -723,6 +725,177 @@ class UnifiController:
             The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wan/load-balancing/status')
+
+    def get_firewall_policies_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the site's zone-based firewall policies.
+
+        These are separate from the legacy firewall rules.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's policies as dicts, including selectors, ordering and
+            unknown fields. An empty list is valid.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall-policies')
+
+    def get_firewall_policy_defaults_v2(self, site_name: str) -> Dict[str, Any]:
+        """Read the defaults for a new zone-based firewall policy.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's defaults as a dict, unknown fields included.
+        """
+        return self._get_site_object_v2(site_name, 'firewall-policies/defaults')
+
+    def get_firewall_zones_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the site's firewall zones and their network assignments.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's zones as dicts, unknown fields included.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall/zone')
+
+    def get_firewall_zone_defaults_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the controller's default firewall zones.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            A list of zone dicts, not a single defaults object.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall/zone/defaults')
+
+    def get_firewall_zone_matrix_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read the controller's zone-to-zone policy summary.
+
+        This describes configured policies, not a test of which traffic can pass.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The matrix rows as dicts, including each row's data list and unknown
+            fields. The rows aren't flattened or keyed by zone name.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall/zone-matrix')
+
+    def get_wlan_enriched_configuration_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read Wi-Fi configuration with its statistics and other details.
+
+        Configuration can include clear-text passphrases. Don't log the full result.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's records as dicts, keeping configuration, statistics
+            and unknown fields together.
+        """
+        return self._get_site_collection_v2(site_name, 'wlan/enriched-configuration')
+
+    def get_wan_enriched_configuration_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read WAN configuration with its statistics and other details.
+
+        This doesn't change WAN settings or run a failover test.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's records as dicts, keeping configuration, statistics
+            and unknown fields together. Configuration can contain credentials.
+        """
+        return self._get_site_collection_v2(site_name, 'wan/enriched-configuration')
+
+    @staticmethod
+    def _validate_history_window(start_ms: int, end_ms: int) -> None:
+        if type(start_ms) is not int or type(end_ms) is not int or start_ms < 0 or end_ms < start_ms:
+            raise ValueError("Expected nonnegative Unix milliseconds with start_ms <= end_ms")
+
+    def get_wifi_radio_statistics_v2(self, site_name: str, start_ms: int, end_ms: int) -> Dict[str, Any]:
+        """Read radio statistics for a time window without starting a scan.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            start_ms: Window start in Unix milliseconds.
+            end_ms: Window end in Unix milliseconds, at or after start_ms.
+
+        Returns:
+            The controller's object, including radio_details and unknown fields.
+        """
+        self._validate_history_window(start_ms, end_ms)
+        return self._get_site_object_v2(site_name, 'wifi-stats/radios', params={'start': start_ms, 'end': end_ms})
+
+    def get_wifi_connectivity_statistics_v2(
+        self, site_name: str, start_ms: int, end_ms: int
+    ) -> Dict[str, Any]:
+        """Read site-wide Wi-Fi connection statistics for a time window.
+
+        Includes all access points, clients and radio bands; it doesn't run a test.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            start_ms: Window start in Unix milliseconds.
+            end_ms: Window end in Unix milliseconds, at or after start_ms.
+
+        Returns:
+            The controller's object, including attempts, latencies, event groups
+            and unknown fields.
+        """
+        self._validate_history_window(start_ms, end_ms)
+        return self._get_site_object_v2(site_name, 'wifi-connectivity', params={
+            'start': start_ms, 'end': end_ms, 'apMac': 'all', 'clientMac': 'all', 'radioBand': 'all',
+        })
+
+    def _query_site_object_v2(self, site_name: str, resource: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        if not isinstance(payload, dict):
+            raise ValueError("Expected a query object")
+        data = self.request_json('POST', self._site_resource_path_v2(site_name, resource), json_payload=payload)
+        if not isinstance(data, dict):
+            raise UnifiDataError("Expected a V2 query response object")
+        return data
+
+    def get_wifi_connectivity_events_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Read a page of Wi-Fi connectivity events with the supplied filters.
+
+        The controller queries history with a POST; this doesn't create events.
+        Results can identify clients and devices, so don't log the full response.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The query, sent as given. timestampFrom and timestampTo are
+                Unix milliseconds. pageNumber starts at zero; pageSize controls
+                the number of events requested. Other filter fields are retained.
+
+        Returns:
+            The whole response, including data, page counts, the event cursor and
+            unknown fields. Only the requested page is read.
+        """
+        return self._query_site_object_v2(site_name, 'wifi-connectivity/events', payload)
+
+    def get_wifi_roaming_topology_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Read the Wi-Fi roaming graph for a history query.
+
+        This queries history with a POST. It doesn't start roaming or describe the
+        physical network topology. Results can identify clients and devices.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The query, sent as given. timestampFrom and timestampTo are
+                Unix milliseconds; the other connectivity filters are retained.
+
+        Returns:
+            The controller's object with edges, vertices and unknown fields.
+        """
+        return self._query_site_object_v2(site_name, 'wifi-connectivity/roaming/topology', payload)
 
     @staticmethod
     def _validate_resource_id(resource_id: str) -> None:

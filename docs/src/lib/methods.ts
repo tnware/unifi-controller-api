@@ -185,6 +185,8 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
     names: [
       'get_unifi_site_wlanconf',
       'get_unifi_site_networkconf',
+      'get_wlan_enriched_configuration_v2',
+      'get_wan_enriched_configuration_v2',
       'get_unifi_site_portconf',
       'get_wlan_groups',
       'get_port_forwarding_rules',
@@ -234,6 +236,22 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'delete_unifi_site_firewallrule',
       'get_firewall_rules',
       'get_firewall_groups',
+      'get_firewall_policies_v2',
+      'get_firewall_policy_defaults_v2',
+      'get_firewall_zones_v2',
+      'get_firewall_zone_defaults_v2',
+      'get_firewall_zone_matrix_v2',
+    ],
+  },
+  {
+    id: 'wifi-diagnostics',
+    label: 'Wi-Fi diagnostics',
+    guide: 'guides/wifi-diagnostics/',
+    names: [
+      'get_wifi_radio_statistics_v2',
+      'get_wifi_connectivity_statistics_v2',
+      'get_wifi_connectivity_events_v2',
+      'get_wifi_roaming_topology_v2',
     ],
   },
   {
@@ -315,8 +333,9 @@ function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   const endpoints = new Set<string>();
   // The additive V2 helpers pass literal resource names into a shared path
   // builder. Read those arguments from source instead of keeping a second URL map.
-  for (const m of body.matchAll(/_(get_site_collection|get_site_object|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"]\s*\)(?:\s*\+\s*f['"]([^'"]*)['"])?/g)) {
-    if (m[1] !== 'site_resource_path') verbs.add('GET');
+  for (const m of body.matchAll(/_(get_site_collection|get_site_object|query_site_object|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"](?:\s*\)(?:\s*\+\s*f['"]([^'"]*)['"])?|(?=\s*,))/g)) {
+    if (m[1] === 'query_site_object') verbs.add('POST');
+    else if (m[1] !== 'site_resource_path') verbs.add('GET');
     endpoints.add(`/v2/api/site/{site_name}/${m[2]}${m[3] ?? ''}`);
   }
   // Paths built inline as `path = f'/api/...'`; other f-strings (URL rewrites and the like) aren't endpoints.

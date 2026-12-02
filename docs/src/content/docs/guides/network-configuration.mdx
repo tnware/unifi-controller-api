@@ -26,6 +26,23 @@ Pass `wlan_id` to fetch one network by its `_id`.
   exporting raw dicts or logging a dict does not.
 </Aside>
 
+## Configuration with statistics
+
+<Api name="UnifiController.get_wlan_enriched_configuration_v2" /> and
+<Api name="UnifiController.get_wan_enriched_configuration_v2" /> return lists of dicts that keep each network's
+`configuration`, `statistics` and other fields together. They read the controller's current view; neither changes
+settings or runs a test.
+
+```python
+wlans = controller.get_wlan_enriched_configuration_v2("default")
+for wlan in wlans:
+    print(wlan["configuration"]["name"])
+```
+
+The configuration is returned as given, including fields the client doesn't know. It can contain credentials such
+as a WLAN's `x_passphrase`, so select the fields you need rather than logging or exporting the whole result.
+For radio and connection history, see [Wi-Fi diagnostics](/unifi-controller-api/guides/wifi-diagnostics/).
+
 ## Networks and VLANs
 
 ```python
