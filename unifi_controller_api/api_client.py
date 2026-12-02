@@ -217,7 +217,8 @@ class UnifiController:
             else:
                 error_msg = "Failed to connect: Unknown authentication response format."
                 logger.warning(error_msg)
-                logger.debug(f"Authentication response: {response_data}")
+                # Unrecognized authentication bodies may contain passwords or
+                # session tokens; do not include them in diagnostics.
                 raise UnifiAuthenticationError(error_msg)
         except requests.exceptions.RequestException as e:
             error_msg = f"Authentication failed: {e}"
@@ -472,6 +473,25 @@ class UnifiController:
                 ) from e
             raise
 
+    def _raise_for_api_error(
+        self, raw_data: Any, response: requests.Response, uri: str, method: str = "GET"
+    ) -> None:
+        """Recognize application errors without changing successful JSON shapes."""
+        if not isinstance(raw_data, dict):
+            return
+        meta = raw_data.get("meta")
+        if not isinstance(meta, dict) or meta.get("rc") != "error":
+            return
+        error_msg = str(meta.get("msg") or f"API request to {uri} failed")
+        logger.warning(f"UniFi API error for {uri}: {error_msg}")
+        raise UnifiAPIError(
+            error_msg,
+            method=method,
+            url=uri,
+            response=response,
+            response_json=raw_data,
+        )
+
     def _process_api_response(
         self, response: Optional[requests.Response], uri: str, method: str = "GET"
     ) -> List[Dict[str, Any]]:
@@ -496,16 +516,9 @@ class UnifiController:
         try:
             raw_data = response.json()
             meta = raw_data.get("meta", {})
-            if meta.get("rc") == "error":
-                error_msg = meta.get("msg") or f"API request to {uri} failed"
-                logger.warning(f"UniFi API error for {uri}: {error_msg}")
-                raise UnifiAPIError(
-                    error_msg,
-                    method=method,
-                    url=uri,
-                    response=response,
-                    response_json=raw_data,
-                )
+            if not isinstance(meta, dict):
+                raise UnifiDataError(f"Invalid API response metadata for {uri}")
+            self._raise_for_api_error(raw_data, response, uri, method)
 
             raw_results = raw_data.get("data", [])
             if "data" not in raw_data:
@@ -3245,6 +3258,7 @@ class UnifiController:
             # V2 might return data directly, not nested under 'data'
             # Check common direct list or object returns
             raw_results = response.json()
+            self._raise_for_api_error(raw_results, response, full_uri)
             if not isinstance(raw_results, list):
                 # If it's a dict, maybe the list is inside? Or it's a single obj?
                 # For now, wrap dicts in a list for consistency if not a list.
@@ -3290,6 +3304,7 @@ class UnifiController:
 
         try:
             raw_results = response.json()
+            self._raise_for_api_error(raw_results, response, full_uri)
             if not isinstance(raw_results, list):
                 raw_results = [raw_results]
         except (ValueError, AttributeError) as e:
@@ -3546,6 +3561,7 @@ class UnifiController:
         try:
             # Assuming V2 returns data directly
             raw_results = response.json()
+            self._raise_for_api_error(raw_results, response, uri)
             if not isinstance(raw_results, list):
                 raw_results = [raw_results]
         except (ValueError, AttributeError) as e:
