@@ -42,7 +42,9 @@ dictionaries. Within typed rows:
 - A row that fails to map is skipped and logged at ERROR. Up to 0.4.0 that log line
   holds **the complete input record**, including a WLAN's `x_passphrase`; later
   releases log only the model and missing field names. Check the installed version
-  and keep those logs private.
+  and keep those logs private. Where completeness matters, releases that offer it
+  accept `strict_mapping=True` on the constructor, which raises `UnifiDataError`
+  (model and missing field names) instead of skipping the row.
 - `UnifiWlanConf.to_dict()` masks `x_passphrase`; the attribute and raw rows do not.
 - Attribute names replace hyphens: `tx_bytes-r` becomes `tx_bytes_r`. Raw rows keep
   the controller's spelling.

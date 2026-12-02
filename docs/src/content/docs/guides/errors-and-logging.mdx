@@ -18,7 +18,7 @@ Invalid arguments are the exception to that: they raise `ValueError` before anyt
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | <Api name="exceptions.UnifiAuthenticationError" /> | Sign-in fails, the sign-in response isn't one the client recognises, or a session can't be renewed after a `401`. |
 | <Api name="exceptions.UnifiAPIError" />            | A request fails: connection errors, timeouts, HTTP errors, and responses the controller marks as errors.        |
-| <Api name="exceptions.UnifiDataError" />           | The response isn't JSON, or lacks the `data` field every Network API response carries.                          |
+| <Api name="exceptions.UnifiDataError" />           | The response isn't JSON, or lacks the `data` field every Network API response carries. With `strict_mapping=True`, also when a typed read can't map a record. |
 | <Api name="exceptions.UnifiModelError" />          | The device model database can't be read while filling in `model_name`.                                         |
 
 A typical script handles authentication separately, because no retry will fix a wrong password:

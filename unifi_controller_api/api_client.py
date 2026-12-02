@@ -48,13 +48,8 @@ def _error_kind(error: BaseException) -> str:
     return f"{name}, HTTP {status}" if status is not None else name
 
 
-def _log_unmapped_record(model: type, record: Any, error: BaseException) -> None:
-    """Log a controller record that couldn't be mapped to a model, without its values.
-
-    Records can hold secrets (a WLAN's passphrase, for example), so only the
-    model, the exception class and the names of missing required fields reach
-    ERROR; the field names received go to DEBUG.
-    """
+def _missing_fields_detail(model: type, record: Any) -> str:
+    """Name the required model fields a controller record lacks (names only, never values)."""
     missing: List[str] = []
     if isinstance(record, dict) and dataclasses.is_dataclass(model):
         mapped, _ = map_api_data_to_model(record, model)
@@ -65,10 +60,19 @@ def _log_unmapped_record(model: type, record: Any, error: BaseException) -> None
             and f.default_factory is dataclasses.MISSING
             and f.name not in mapped
         ]
-    detail = f"; missing required fields: {', '.join(missing)}" if missing else ""
+    return f"; missing required fields: {', '.join(missing)}" if missing else ""
+
+
+def _log_unmapped_record(model: type, record: Any, error: BaseException) -> None:
+    """Log a controller record that couldn't be mapped to a model, without its values.
+
+    Records can hold secrets (a WLAN's passphrase, for example), so only the
+    model, the exception class and the names of missing required fields reach
+    ERROR; the field names received go to DEBUG.
+    """
     logger.error(
         f"Skipped a record that could not be mapped to {model.__name__} "
-        f"({_error_kind(error)}){detail}"
+        f"({_error_kind(error)}){_missing_fields_detail(model, record)}"
     )
     if isinstance(record, dict):
         logger.debug(
@@ -123,6 +127,7 @@ class UnifiController:
         auth_retry_count=3,
         auth_retry_delay=1,
         request_timeout=None,
+        strict_mapping=False,
     ):
         """
         Initialize the Unifi Controller client and authenticate.
@@ -151,6 +156,10 @@ class UnifiController:
             request_timeout: Optional timeout in seconds to apply to controller
                            HTTP requests. Defaults to None to preserve the
                            requests library behavior of waiting indefinitely.
+            strict_mapping: When True, typed reads (``raw=False``) raise
+                           ``UnifiDataError`` for a record they can't map to its
+                           model instead of skipping it and logging an error.
+                           Defaults to False.
         """
         if auth_retry_count < 1 or auth_retry_count > 10:
             raise ValueError("auth_retry_count must be between 1 and 10")
@@ -171,6 +180,7 @@ class UnifiController:
         self.auth_retry_count = auth_retry_count
         self.auth_retry_delay = auth_retry_delay
         self.request_timeout = request_timeout
+        self.strict_mapping = strict_mapping
 
         if model_db_path is None:
             self.model_db_path = os.path.join(
@@ -188,6 +198,15 @@ class UnifiController:
             urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
         self.authenticate(username, password)
+
+    def _handle_unmapped_record(self, model: type, record: Any, error: BaseException) -> None:
+        """Skip and log a record that couldn't be mapped, or raise when strict_mapping is on."""
+        if getattr(self, "strict_mapping", False):
+            raise UnifiDataError(
+                f"Could not map a controller record to {model.__name__} "
+                f"({type(error).__name__}){_missing_fields_detail(model, record)}"
+            ) from error
+        _log_unmapped_record(model, record, error)
 
     def authenticate(self, username, password):
         """
@@ -632,7 +651,7 @@ class UnifiController:
                         site._extra_fields = extra_fields
                     sites.append(site)
                 except Exception as e:
-                    _log_unmapped_record(UnifiSite, site_data, e)
+                    self._handle_unmapped_record(UnifiSite, site_data, e)
             return sites
         else:
             return raw_results
@@ -718,7 +737,7 @@ class UnifiController:
                         device._extra_fields = _extra_fields
                     devices.append(device)
                 except Exception as e:
-                    _log_unmapped_record(UnifiDevice, device_data, e)
+                    self._handle_unmapped_record(UnifiDevice, device_data, e)
 
             if devices and self.auto_model_mapping:
                 logger.debug("Resolving model names for devices.")
@@ -785,9 +804,9 @@ class UnifiController:
                         client._extra_fields = _extra_fields
                     clients.append(client)
                 except TypeError as e:
-                    _log_unmapped_record(UnifiClient, client_data, e)
+                    self._handle_unmapped_record(UnifiClient, client_data, e)
                 except Exception as e:
-                    _log_unmapped_record(UnifiClient, client_data, e)
+                    self._handle_unmapped_record(UnifiClient, client_data, e)
             logger.debug(
                 f"Returning {len(clients)} mapped UnifiClient dataclass objects.")
             return clients
@@ -865,7 +884,7 @@ class UnifiController:
                         event._extra_fields = extra_fields
                     events.append(event)
                 except Exception as e:
-                    _log_unmapped_record(UnifiEvent, event_data, e)
+                    self._handle_unmapped_record(UnifiEvent, event_data, e)
             logger.debug(f"Returning {len(events)} mapped UnifiEvent objects.")
             return events
         else:
@@ -945,7 +964,7 @@ class UnifiController:
                         alarm._extra_fields = extra_fields
                     alarms.append(alarm)
                 except Exception as e:
-                    _log_unmapped_record(UnifiAlarm, alarm_data, e)
+                    self._handle_unmapped_record(UnifiAlarm, alarm_data, e)
             logger.debug(f"Returning {len(alarms)} mapped UnifiAlarm objects.")
             return alarms
         else:
@@ -1008,7 +1027,7 @@ class UnifiController:
                         conf._extra_fields = extra_fields
                     wlanconfs.append(conf)
                 except Exception as e:
-                    _log_unmapped_record(UnifiWlanConf, conf_data, e)
+                    self._handle_unmapped_record(UnifiWlanConf, conf_data, e)
             logger.debug(
                 f"Returning {len(wlanconfs)} mapped UnifiWlanConf objects.")
             return wlanconfs
@@ -1073,7 +1092,7 @@ class UnifiController:
                         ap._extra_fields = extra_fields
                     rogueaps.append(ap)
                 except Exception as e:
-                    _log_unmapped_record(UnifiRogueAp, ap_data, e)
+                    self._handle_unmapped_record(UnifiRogueAp, ap_data, e)
             logger.debug(
                 f"Returning {len(rogueaps)} mapped UnifiRogueAp objects.")
             return rogueaps
@@ -1137,7 +1156,7 @@ class UnifiController:
                         conf._extra_fields = extra_fields
                     networkconfs.append(conf)
                 except Exception as e:
-                    _log_unmapped_record(UnifiNetworkConf, conf_data, e)
+                    self._handle_unmapped_record(UnifiNetworkConf, conf_data, e)
             logger.debug(
                 f"Returning {len(networkconfs)} mapped UnifiNetworkConf objects."
             )
@@ -1163,7 +1182,7 @@ class UnifiController:
                 rule._extra_fields = extra_fields
                 firewall_rules.append(rule)
             except Exception as e:
-                _log_unmapped_record(UnifiFirewallRule, rule_data, e)
+                self._handle_unmapped_record(UnifiFirewallRule, rule_data, e)
         logger.debug(
             f"Returning {len(firewall_rules)} mapped UnifiFirewallRule objects."
         )
@@ -1412,6 +1431,8 @@ class UnifiController:
                 report_data.extend(valid_devices)
 
             except (UnifiAPIError, UnifiDataError) as e:
+                if isinstance(e, UnifiDataError) and getattr(self, "strict_mapping", False):
+                    raise
                 logger.error(
                     f"Error getting devices for site {site_name} ({_error_kind(e)})")
 
@@ -1470,6 +1491,8 @@ class UnifiController:
 
             for subsystem_data in raw_results:
                 if 'subsystem' not in subsystem_data:
+                    if getattr(self, "strict_mapping", False):
+                        raise UnifiDataError("A health entry has no 'subsystem' key")
                     logger.warning("Skipping a health entry without a 'subsystem' key")
                     continue
 
@@ -1485,7 +1508,7 @@ class UnifiController:
                         subsystem._extra_fields = extra_fields
                     health.subsystems[subsystem_name] = subsystem
                 except Exception as e:
-                    _log_unmapped_record(UnifiSubsystemHealth, subsystem_data, e)
+                    self._handle_unmapped_record(UnifiSubsystemHealth, subsystem_data, e)
             return health
         else:
             logger.debug("Returning raw health data.")
@@ -1541,7 +1564,7 @@ class UnifiController:
                         conf._extra_fields = extra_fields
                     port_confs.append(conf)
                 except Exception as e:
-                    _log_unmapped_record(UnifiPortConf, conf_data, e)
+                    self._handle_unmapped_record(UnifiPortConf, conf_data, e)
             logger.debug(
                 f"Returning {len(port_confs)} mapped UnifiPortConf objects.")
             return port_confs

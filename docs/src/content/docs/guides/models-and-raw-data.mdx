@@ -49,6 +49,8 @@ changes between Network application versions. Three things follow from that:
 - **Records that don't fit are skipped.** If a record lacks a field the model requires, the client logs an error and
   leaves that record out of the list rather than raising. When counts matter, compare against a `raw=True` call or
   watch the `unifi_controller_api` logger.
+  To fail instead, create the client with `strict_mapping=True`: typed reads then raise
+  <Api name="exceptions.UnifiDataError" />, naming the model and the missing fields.
 
 ```python
 device = controller.get_unifi_site_device("default", detailed=True, raw=False)[0]
