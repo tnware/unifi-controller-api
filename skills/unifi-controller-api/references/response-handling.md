@@ -34,13 +34,19 @@ snapshot, so report a mismatch honestly and do not retry indefinitely.
 Only methods with a `raw` argument can return models; every other helper returns
 dictionaries. Within typed rows:
 
-- `UnifiClient` has no `_extra_fields`, so `raw=False` drops unknown client fields.
+- Up to 0.4.0, `UnifiClient` has no `_extra_fields`, so `raw=False` drops unknown
+  client fields. Later releases keep them, and their `to_dict_list()`/export helpers
+  take `extra_fields="merge"` or `"omit"` to treat every model alike.
 - `to_dict()` handles unknown fields per model: devices, firewall rules, port
   profiles, events and alarms merge `_extra_fields` back in; sites keep it as a
   nested `_extra_fields` key; WLANs, networks, rogue APs and health data omit it.
   Use raw rows when every controller field must survive conversion or export.
-- A row that fails to map is skipped and logged at ERROR **with the complete input
-  record**. For WLANs that record includes `x_passphrase`. Keep those logs private.
+- A row that fails to map is skipped and logged at ERROR. Up to 0.4.0 that log line
+  holds **the complete input record**, including a WLAN's `x_passphrase`; later
+  releases log only the model and missing field names. Check the installed version
+  and keep those logs private. Where completeness matters, releases that offer it
+  accept `strict_mapping=True` on the constructor, which raises `UnifiDataError`
+  (model and missing field names) instead of skipping the row.
 - `UnifiWlanConf.to_dict()` masks `x_passphrase`; the attribute and raw rows do not.
 - Attribute names replace hyphens: `tx_bytes-r` becomes `tx_bytes_r`. Raw rows keep
   the controller's spelling.
@@ -78,6 +84,12 @@ inspect the installed implementation before relying on these helpers:
 - `UnifiClient` and `UnifiPortConf` have no `to_dict()`, and `to_dict_list()`,
   `export_csv()` and `export_json()` skip them silently, writing empty output. Export
   raw rows instead.
+
+Releases up to and including 0.4.0 also skip a whole device in typed reads
+(`raw=False`) when its LLDP table holds a field the model doesn't define; the skip
+is logged at ERROR. Where every device must appear, read with `raw=True`. Their
+`to_dict()` and exports also include devices' `x_authkey` and `x_vwirekey` and
+WLANs' `x_iapp_key` in clear text; later releases mask them.
 
 ## HTTP is only one success layer
 

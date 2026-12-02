@@ -18,6 +18,62 @@ logger = get_logger(__name__)
 
 T = TypeVar("T", UnifiDevice, UnifiSite)
 
+#: Ways to treat fields a model doesn't define (its ``_extra_fields``) on export.
+#: ``"model"`` keeps each model's own ``to_dict()`` output; ``"merge"`` adds every
+#: unknown field at the top level, masking unknown ``x_`` fields (UniFi's prefix
+#: for secrets); ``"omit"`` keeps only the fields the model defines.
+EXTRA_FIELD_MODES = ("model", "merge", "omit")
+
+_MASK = "********"
+
+
+def _apply_extra_fields(item: Any, data: Dict[str, Any], mode: str) -> Dict[str, Any]:
+    """Apply an ``extra_fields`` mode to one converted model (see ``to_dict_list``)."""
+    if mode == "model" or not dataclasses.is_dataclass(item) or isinstance(item, type):
+        return data
+
+    # Containers: apply the mode to each nested model (UnifiHealth subsystems).
+    subsystems = getattr(item, "subsystems", None)
+    if isinstance(subsystems, dict):
+        return {
+            key: _apply_extra_fields(subsystems[key], value, mode)
+            if key in subsystems and isinstance(value, dict) else value
+            for key, value in data.items()
+        }
+
+    model_fields = {f.name for f in dataclasses.fields(item)}
+    extras = getattr(item, "_extra_fields", None) or {}
+    result = {k: v for k, v in data.items() if k != "_extra_fields"}
+
+    # Nested lists of models, such as a device's LLDP entries.
+    for f in dataclasses.fields(item):
+        nested = getattr(item, f.name, None)
+        converted = result.get(f.name)
+        if (
+            isinstance(nested, list) and nested and isinstance(converted, list)
+            and len(nested) == len(converted)
+            and all(dataclasses.is_dataclass(entry) for entry in nested)
+        ):
+            result[f.name] = [
+                _apply_extra_fields(entry, value, mode) if isinstance(value, dict) else value
+                for entry, value in zip(nested, converted)
+            ]
+
+    if mode == "omit":
+        return {k: v for k, v in result.items() if k in model_fields}
+    for key, value in extras.items():
+        if key in model_fields:
+            continue
+        result[key] = _MASK if key.startswith("x_") and value not in (None, "") else value
+    return result
+
+
+def _check_mode(extra_fields: str) -> None:
+    if extra_fields not in EXTRA_FIELD_MODES:
+        raise ValueError(
+            f"extra_fields must be one of {', '.join(EXTRA_FIELD_MODES)}; got {extra_fields!r}"
+        )
+
 
 class UnifiEncoder(json.JSONEncoder):
     def default(self, obj):
@@ -29,7 +85,7 @@ class UnifiEncoder(json.JSONEncoder):
             return str(obj)
 
 
-def to_dict_list(items: List[T]) -> List[Dict[str, Any]]:
+def to_dict_list(items: List[T], *, extra_fields: str = "model") -> List[Dict[str, Any]]:
     """
     Convert a list of UniFi model objects to a list of dictionaries.
 
@@ -38,21 +94,30 @@ def to_dict_list(items: List[T]) -> List[Dict[str, Any]]:
     through. Other dataclasses fall back to ``dataclasses.asdict()``; anything
     else is skipped with a warning.
 
+    Models disagree on what ``to_dict()`` does with fields they don't define:
+    some merge them, sites nest them under ``_extra_fields``, others leave them
+    out. ``extra_fields`` makes that uniform when you need it. Dictionaries from
+    ``raw=True`` calls are never changed.
+
     Args:
         items: List of UniFi model objects (UnifiDevice or UnifiSite)
+        extra_fields: ``"model"`` (default) keeps each model's own output;
+            ``"merge"`` adds every unknown field at the top level, with unknown
+            ``x_`` fields masked; ``"omit"`` keeps only the fields the model defines.
 
     Returns:
         List of dictionaries with standardized structure
     """
+    _check_mode(extra_fields)
     result = []
 
     for item in items:
         if hasattr(item, "to_dict") and callable(getattr(item, "to_dict")):
-            result.append(item.to_dict())
+            result.append(_apply_extra_fields(item, item.to_dict(), extra_fields))
         elif isinstance(item, dict):
             result.append(item)
         elif dataclasses.is_dataclass(item) and not isinstance(item, type):
-            result.append(dataclasses.asdict(item))
+            result.append(_apply_extra_fields(item, dataclasses.asdict(item), extra_fields))
         else:
             logger.warning(
                 f"Skipping {type(item).__name__} in export: it has no to_dict() "
@@ -98,6 +163,8 @@ def export_csv(
     path: str,
     fields: Optional[List[str]] = None,
     flatten_nested: bool = False,
+    *,
+    extra_fields: str = "model",
 ) -> None:
     """
     Export UniFi objects to a CSV file.
@@ -109,8 +176,9 @@ def export_csv(
                 If not provided, all fields will be exported.
         flatten_nested: Whether to flatten nested structures using dot notation (default: False)
                         For example, uplink.type becomes uplink_type
+        extra_fields: How to treat fields a model doesn't define; see ``to_dict_list``.
     """
-    item_dicts = to_dict_list(items)
+    item_dicts = to_dict_list(items, extra_fields=extra_fields)
 
     if not item_dicts:
         with open(path, "w", newline="", encoding="utf-8") as csvfile:
@@ -137,7 +205,9 @@ def export_csv(
         writer.writerows(item_dicts)
 
 
-def export_json(items: List[T], path: str, indent: int = 2) -> None:
+def export_json(
+    items: List[T], path: str, indent: int = 2, *, extra_fields: str = "model"
+) -> None:
     """
     Export UniFi objects to a JSON file.
 
@@ -145,8 +215,9 @@ def export_json(items: List[T], path: str, indent: int = 2) -> None:
         items: List of UniFi model objects (UnifiDevice or UnifiSite)
         path: Path where the JSON file will be saved
         indent: Number of spaces for indentation in the JSON file (default: 2)
+        extra_fields: How to treat fields a model doesn't define; see ``to_dict_list``.
     """
-    item_dicts = to_dict_list(items)
+    item_dicts = to_dict_list(items, extra_fields=extra_fields)
 
     with open(path, "w", encoding="utf-8") as jsonfile:
         json.dump(item_dicts, jsonfile, indent=indent, cls=UnifiEncoder)
