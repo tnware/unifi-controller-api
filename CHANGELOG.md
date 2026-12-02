@@ -12,7 +12,6 @@
 ### Bug Fixes
 
 * device reports, daily AP stats, and exporting clients and port profiles ([#36](https://github.com/tnware/unifi-controller-api/issues/36)) ([742c823](https://github.com/tnware/unifi-controller-api/commit/742c8232babba5adab95f9d3cb2f8e90a37ccb5e))
-* preserve V2 errors and omit unknown auth payload logs ([5747ce3](https://github.com/tnware/unifi-controller-api/commit/5747ce3093bdefda12bce4675af1718f3f76d77c))
 * preserve V2 errors and omit unknown auth payload logs ([c2ac435](https://github.com/tnware/unifi-controller-api/commit/c2ac4358affcb16de0ef997a643eddb680ddb3fe))
 * redact invalid JWT cookie log ([#25](https://github.com/tnware/unifi-controller-api/issues/25)) ([b7d6021](https://github.com/tnware/unifi-controller-api/commit/b7d6021149565bbe627f25c5e45e625d579db745))
 * surface UniFi API error payloads ([#21](https://github.com/tnware/unifi-controller-api/issues/21)) ([0ba396f](https://github.com/tnware/unifi-controller-api/commit/0ba396fadc7a2cfc465cb176d3f3d4262692db7a))

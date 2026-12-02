@@ -1,34 +1,55 @@
 name: Publish to PyPI
 
 on:
-  release:
-    types: [published]
+  # Called by the Release Please workflow with the tag it just created.
+  workflow_call:
+    inputs:
+      ref:
+        description: Release tag to build and publish, such as v0.4.0.
+        type: string
+        required: true
+  # Manual runs, for example to publish a release whose automatic run failed.
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Release tag to build and publish, such as v0.4.0.
+        type: string
+        required: true
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
+  publish:
+    name: Build and upload
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Install UV
-        uses: astral-sh/setup-uv@v5
+      - name: Check out the release tag
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          version: "latest"
-          python-version: "3.12"
-          enable-cache: true
+          ref: ${{ inputs.ref }}
 
-      - name: Create venv and install build tools
+      - name: Set up uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+
+      - name: Check that the tag matches the package version
+        env:
+          REF: ${{ inputs.ref }}
         run: |
-          uv venv
-          uv pip install build twine
+          version="$(python3 -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")"
+          if [ "$REF" != "v$version" ]; then
+            echo "::error::Ref $REF does not match pyproject.toml version $version (expected v$version)."
+            exit 1
+          fi
 
-      - name: Build Package
-        run: uv run python -m build
+      - name: Build the sdist and wheel
+        run: uv build
 
-      - name: Publish to TestPyPI
-        run: |
-          twine upload dist/* --verbose
+      - name: Check package metadata
+        run: uvx twine check dist/*
+
+      - name: Upload to PyPI
+        run: uvx twine upload dist/*
         env:
           TWINE_USERNAME: ${{ secrets.TWINE_USERNAME }}
           TWINE_PASSWORD: ${{ secrets.TWINE_PASSWORD }}
