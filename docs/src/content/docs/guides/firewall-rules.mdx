@@ -32,6 +32,12 @@ These methods only read, and the firewall rule methods below don't change zone-b
 Policies also carry usage counters, `hits` and `last_hit`, that change as traffic matches them. Leave those out when
 you compare policies to spot configuration changes.
 
+## Application blocks
+
+<Api name="UnifiController.get_firewall_application_blocks_v2" /> reads the separate application-blocking
+collection. It returns complete dicts, unknown fields included, or an empty list. It doesn't merge these entries
+with zone-based policies or legacy rules, and reading them doesn't change blocking behavior.
+
 ## Firewall rules
 
 The firewall rule methods work on the controller's rule collection at

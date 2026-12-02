@@ -17,8 +17,15 @@ COLLECTIONS = [
     ('get_firewall_zone_matrix_v2', 'firewall/zone-matrix'),
     ('get_wlan_enriched_configuration_v2', 'wlan/enriched-configuration'),
     ('get_wan_enriched_configuration_v2', 'wan/enriched-configuration'),
+    ('get_static_dns_devices_v2', 'static-dns/devices'),
+    ('get_mdns_services_v2', 'lan/mdns'),
+    ('get_firewall_application_blocks_v2', 'firewall-app-blocks'),
+    ('get_wireless_links_v2', 'device/wireless-links'),
 ]
-OBJECTS = [('get_firewall_policy_defaults_v2', 'firewall-policies/defaults')]
+OBJECTS = [
+    ('get_firewall_policy_defaults_v2', 'firewall-policies/defaults'),
+    ('get_device_wireless_links_v2', 'device/00%3A00%3A5e%3A00%3A53%3A01/wireless-links'),
+]
 STATISTICS = [
     ('get_wifi_radio_statistics_v2', 'wifi-stats/radios'),
     ('get_wifi_connectivity_statistics_v2', 'wifi-connectivity'),
@@ -34,7 +41,8 @@ QUERY = {'timestampFrom': 0, 'timestampTo': 1_000, 'pageNumber': 0, 'pageSize': 
 
 def invoke(client, case, site='selected-site'):
     name, _ = case
-    args = (0, 1_000) if case in STATISTICS else (copy.deepcopy(QUERY),) if case in QUERIES else ()
+    args = ((0, 1_000) if case in STATISTICS else (copy.deepcopy(QUERY),) if case in QUERIES
+            else ('00:00:5e:00:53:01',) if name == 'get_device_wireless_links_v2' else ())
     return getattr(client, name)(site, *args)
 
 

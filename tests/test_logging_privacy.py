@@ -33,6 +33,7 @@ IDENTIFIERS: Dict[str, Any] = {
     "target_site_id": "5f0000000000000000000001",
     "mac": "f4:e2:c6:00:00:01",
     "ap_mac": "f4:e2:c6:00:00:02",
+    "device_mac": "00:00:5e:00:53:01",
     "switch_mac": "f4:e2:c6:00:00:03",
     "macs": ["f4:e2:c6:00:00:01"],
     "client_id": "5f0000000000000000000002",

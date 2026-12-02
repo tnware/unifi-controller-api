@@ -73,6 +73,34 @@ print(f"{len(page.get('data', []))} events on this page")
 rather than assuming the page contains the whole time window; the client doesn't hide pagination or manage the
 cursor for you. Event records can describe successful roaming, failed roaming or failed connections.
 
+The response can omit `page_number`; use the `pageNumber` you requested rather than requiring an echo. For the
+next page, keep the same time window and filters, increment `pageNumber`, and pass the returned `last_event_cursor`
+as **`lastEventCursor`** in the request. Keep the cursor as given; don't convert it to a timestamp or assume it
+stays the same across pages.
+
+For example, read at most four pages without logging their contents:
+
+```python
+query = {**query, "pageNumber": 0}
+query.pop("lastEventCursor", None)
+events = []
+for page_number in range(4):
+    query["pageNumber"] = page_number
+    page = controller.get_wifi_connectivity_events_v2("default", query)
+    rows = page.get("data", [])
+    events.extend(rows)
+    if not rows or page_number + 1 >= page.get("total_page_count", 0):
+        break
+    if "last_event_cursor" in page:
+        query["lastEventCursor"] = page["last_event_cursor"]
+    else:
+        query.pop("lastEventCursor", None)
+print(f"{len(events)} events read")
+```
+
+`clientMacs` selects clients; `sourceRadioBands` and `destinationRadioBands` select the controller's band values.
+When changing filters or the time window, start a new query at page zero without the previous cursor.
+
 ## Roaming graph
 
 <Api name="UnifiController.get_wifi_roaming_topology_v2" /> takes the same connectivity-filter dict and returns the
@@ -90,6 +118,22 @@ and doesn't initiate a roam.
   Events and graph vertices can contain client names, addresses and device identifiers. Select the fields you need
   rather than printing or logging whole results. Like other raw readers, these methods keep unknown fields.
 </Aside>
+
+## Wireless links
+
+<Api name="UnifiController.get_wireless_links_v2" /> returns a list of device link records.
+<Api name="UnifiController.get_device_wireless_links_v2" /> returns the link object for one device, selected by its
+colon-separated MAC address. Both keep wireless uplink/downlink fields and unknown fields as returned:
+
+```python
+links = controller.get_wireless_links_v2("default")
+if links:
+    device_links = controller.get_device_wireless_links_v2("default", links[0]["device_mac"])
+print(f"{len(links)} device link records")
+```
+
+These are reported wireless relationships, not a physical switch/cable map. They don't start a scan or change the
+uplink. Results can contain device identifiers; avoid logging complete records.
 
 ## Methods
 

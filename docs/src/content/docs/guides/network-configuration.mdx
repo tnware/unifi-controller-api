@@ -111,6 +111,15 @@ directly.
 To create, replace or delete a record, see
 [Static DNS records](/unifi-controller-api/guides/configuration-changes/#static-dns-records).
 
+<Api name="UnifiController.get_static_dns_devices_v2" /> reads device DNS entries from a separate collection.
+It doesn't list the custom records above, perform DNS lookups or discover clients. An empty list is a valid result.
+
+## mDNS service definitions
+
+<Api name="UnifiController.get_mdns_services_v2" /> returns the controller's mDNS service catalogue as a list of
+dicts, including service codes, names and unknown fields. These are definitions used by the settings UI, not a scan
+for devices offering those services. Reading them doesn't enable an mDNS proxy or change forwarding settings.
+
 ## Defaults and Wi-Fi capabilities
 
 The controller keeps defaults that it fills in when you create a Wi-Fi network, port profile or WAN. Reading them
