@@ -39,6 +39,25 @@ Items are converted with their `to_dict()` method; dicts pass through and other 
 field. Anything else is left out, with a warning on the `unifi_controller_api` logger, so check the logs if a file
 comes out shorter than expected.
 
+## Unknown fields
+
+Models disagree on what to do with fields they don't define: some add them to the output, sites nest them under
+`_extra_fields`, and others leave them out. Pass `extra_fields` to `export_csv`, `export_json` or `to_dict_list` to
+treat every model the same way:
+
+| `extra_fields`      | Result                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `"model"` (default) | Each model's own `to_dict()` output, unchanged.                                              |
+| `"merge"`           | Every unknown field added at the top level. Unknown `x_` fields, UniFi's prefix for secrets, are masked. |
+| `"omit"`            | Only the fields the model defines.                                                           |
+
+```python
+export_json(devices + clients, "inventory.json", extra_fields="merge")
+```
+
+Dicts from `raw=True` calls always pass through untouched, and masking a model already does (a Wi-Fi network's
+`x_passphrase`) applies in every mode.
+
 ## Dicts for your own pipeline
 
 <Api name="export.to_dict_list" /> does the conversion step on its own, for when the data goes to a database, a
@@ -51,8 +70,8 @@ from unifi_controller_api import to_dict_list
 frame = pd.DataFrame(to_dict_list(devices))
 ```
 
-Model objects are converted with their own `to_dict()`, and dicts pass through unchanged. Models differ slightly in
-what they include: devices merge `_extra_fields` into the result, while WLANs leave them out.
+Model objects are converted with their own `to_dict()`, and dicts pass through unchanged. `extra_fields` works here
+too, as described in [Unknown fields](#unknown-fields).
 
 ## A multi-site device report
 

@@ -34,7 +34,9 @@ snapshot, so report a mismatch honestly and do not retry indefinitely.
 Only methods with a `raw` argument can return models; every other helper returns
 dictionaries. Within typed rows:
 
-- `UnifiClient` has no `_extra_fields`, so `raw=False` drops unknown client fields.
+- Up to 0.4.0, `UnifiClient` has no `_extra_fields`, so `raw=False` drops unknown
+  client fields. Later releases keep them, and their `to_dict_list()`/export helpers
+  take `extra_fields="merge"` or `"omit"` to treat every model alike.
 - `to_dict()` handles unknown fields per model: devices, firewall rules, port
   profiles, events and alarms merge `_extra_fields` back in; sites keep it as a
   nested `_extra_fields` key; WLANs, networks, rogue APs and health data omit it.
@@ -78,6 +80,10 @@ inspect the installed implementation before relying on these helpers:
 - `UnifiClient` and `UnifiPortConf` have no `to_dict()`, and `to_dict_list()`,
   `export_csv()` and `export_json()` skip them silently, writing empty output. Export
   raw rows instead.
+
+Releases up to and including 0.4.0 also skip a whole device in typed reads
+(`raw=False`) when its LLDP table holds a field the model doesn't define; the skip
+is logged at ERROR. Where every device must appear, read with `raw=True`.
 
 ## HTTP is only one success layer
 

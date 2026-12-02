@@ -43,9 +43,10 @@ changes between Network application versions. Three things follow from that:
   Check before you format or compare.
 - **Unknown fields go to `_extra_fields`.** Anything the model doesn't define is kept in a dict on the instance.
   What `to_dict()` does with it depends on the model: devices, firewall rules, port profiles, events and alarms
-  merge it back in; sites keep it as a nested `_extra_fields` key; WLANs, networks, rogue APs and health data leave
-  it out. <Api name="UnifiClient" /> has no `_extra_fields` at all, so unknown client fields are dropped. Use
-  `raw=True` whenever every field the controller sent must survive conversion or export.
+  merge it back in; sites keep it as a nested `_extra_fields` key; WLANs, networks, rogue APs, clients and health
+  data leave it out. To treat every model the same way when exporting, pass `extra_fields="merge"` or
+  `extra_fields="omit"` to the [export helpers](/unifi-controller-api/guides/exporting/#unknown-fields). Use
+  `raw=True` whenever every field must survive exactly as the controller sent it.
 - **Records that don't fit are skipped.** If a record lacks a field the model requires, the client logs an error and
   leaves that record out of the list rather than raising. When counts matter, compare against a `raw=True` call or
   watch the `unifi_controller_api` logger.
