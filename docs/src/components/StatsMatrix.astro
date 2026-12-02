@@ -1,0 +1,155 @@
+---
+/**
+ * Which time-series reports exist for which scope, with the look-back each
+ * uses when no start time is passed. Built from the method names and bodies.
+ * Method names combine the row and column keys: get_<scope>_stats_<interval>.
+ */
+import { getMethodCatalog } from '../lib/methods';
+
+const catalog = await getMethodCatalog();
+const stats = catalog.find((g) => g.id === 'statistics')?.methods ?? [];
+
+const scopes = [
+  { key: 'site', label: 'Site' },
+  { key: 'aps', label: 'Access points' },
+  { key: 'client', label: 'Clients' },
+  { key: 'gateway', label: 'Gateway' },
+];
+const intervals = [
+  { key: '5minutes', label: '5 minutes' },
+  { key: 'hourly', label: 'Hourly' },
+  { key: 'daily', label: 'Daily' },
+  { key: 'monthly', label: 'Monthly' },
+];
+const cell = (scope: string, interval: string) => stats.find((m) => m.name === `get_${scope}_stats_${interval}`);
+---
+
+<div class="stats-matrix not-content">
+  <table>
+    <caption>
+      Each cell links to <code>get_&lt;scope&gt;_stats_&lt;interval&gt;</code> and shows the look-back it uses when{' '}
+      <code>start_ms</code> is omitted.
+    </caption>
+    <thead>
+      <tr>
+        <td></td>
+        {
+          intervals.map((i) => (
+            <th scope="col">
+              {i.label}
+              <code>{i.key}</code>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        scopes.map((s) => (
+          <tr>
+            <th scope="row">
+              {s.label}
+              <code>{s.key}</code>
+            </th>
+            {intervals.map((i) => {
+              const m = cell(s.key, i.key);
+              return m ? (
+                <td>
+                  <a href={m.href} title={`${m.name}()`}>
+                    <span class="sr-only">{m.name}(), </span>last {m.defaultWindow ?? 'period'}
+                  </a>
+                </td>
+              ) : (
+                <td class="empty">
+                  <span aria-hidden="true">—</span>
+                  <span class="sr-only">No {i.label.toLowerCase()} report for this scope</span>
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .stats-matrix {
+    /* contains the absolutely positioned screen-reader text inside the scroller */
+    position: relative;
+    margin-block: 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  caption {
+    caption-side: bottom;
+    text-align: start;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--sl-color-gray-3);
+  }
+  caption code {
+    font-size: 0.95em;
+  }
+  thead :is(th, td) {
+    background: var(--uc-panel);
+  }
+  th code {
+    display: block;
+    margin-top: 0.1rem;
+  }
+  thead th {
+    text-align: start;
+    font-weight: 600;
+    font-stretch: 90%;
+    color: var(--sl-color-gray-1);
+    font-size: 0.8125rem;
+  }
+  :is(th, td) {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    vertical-align: top;
+  }
+  tbody th {
+    text-align: start;
+    font-weight: 600;
+    color: var(--sl-color-gray-1);
+    white-space: nowrap;
+  }
+  tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  td a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  td a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .empty {
+    color: var(--sl-color-gray-4);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

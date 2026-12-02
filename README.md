@@ -5,6 +5,9 @@ A Python client library for interacting with Ubiquiti UniFi Network Controllers.
 [![PyPI - Downloads](https://img.shields.io/pypi/dw/unifi-controller-api)](https://pypi.org/project/unifi-controller-api/)
 [![PyPI - Version](https://img.shields.io/pypi/v/unifi-controller-api)](https://pypi.org/project/unifi-controller-api/)
 
+**Documentation:** <https://tnware.github.io/unifi-controller-api/>: guides, a method index with the controller
+endpoint each method calls, and the generated Python API reference.
+
 > **Warning:** This package is under active development and is subject to breaking changes, incomplete or incorrect documentation, etc.
 
 ## Relationship to the official UniFi API

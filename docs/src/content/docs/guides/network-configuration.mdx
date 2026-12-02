@@ -1,0 +1,68 @@
+---
+title: Network configuration
+description: Read Wi-Fi networks, LAN and VLAN networks, switch port profiles, routes, port forwards and RADIUS settings.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+
+These methods read a site's configuration. They don't change anything. Most return the controller's stored objects,
+so the same fields you would edit in the UI are here, with the controller's names.
+
+## Wi-Fi networks
+
+```python
+for wlan in controller.get_unifi_site_wlanconf("default", raw=False):
+    state = "on" if wlan.enabled else "off"
+    print(f"{wlan.name:<24} {state:<4} {wlan.security}/{wlan.wpa_mode}  hidden={wlan.hide_ssid}")
+```
+
+Pass `wlan_id` to fetch one network by its `_id`.
+
+<Aside type="caution" title="Passphrases come back in clear text">
+  Each <Api name="UnifiWlanConf" /> holds the network's password in `x_passphrase`, and the raw dicts do too.
+  The model's `to_dict()` masks it, and so do the export helpers when you give them models. Printing the object,
+  exporting raw dicts or logging a dict does not.
+</Aside>
+
+## Networks and VLANs
+
+```python
+for net in controller.get_unifi_site_networkconf("default", raw=False):
+    vlan = net.vlan if net.vlan_enabled else "untagged"
+    print(f"{net.name:<20} {net.purpose:<14} {net.ip_subnet or '-':<18} VLAN {vlan}")
+```
+
+`purpose` tells LANs (`corporate`), guest networks (`guest`), WAN uplinks (`wan`) and VPNs apart. Pass `network_id`
+to fetch one network. The `_id` values here are what other calls take as `network_id`, for example
+[reserving a client's IP address](/unifi-controller-api/guides/clients/#changing-clients).
+
+## Switch port profiles
+
+Port profiles bundle a native network, tagged networks and PoE settings that switch ports can use:
+
+```python
+for profile in controller.get_unifi_site_portconf("default", raw=False):
+    print(profile.name, profile.forward, profile.poe_mode)
+```
+
+Each <Api name="UnifiPortConf" /> keeps the controller's other fields in `_extra_fields`, and its `to_dict()` merges
+them back in, so an [exported](/unifi-controller-api/guides/exporting/) profile is complete.
+
+## Other configuration
+
+Each of these returns the controller's dicts for one area of the settings UI:
+
+| Settings area                       | Method                                                    |
+| ----------------------------------- | --------------------------------------------------------- |
+| WLAN groups                         | <Api name="UnifiController.get_wlan_groups" />            |
+| Port forwarding rules               | <Api name="UnifiController.get_port_forwarding_rules" />  |
+| Static routes                       | <Api name="UnifiController.get_static_routes" />          |
+| Dynamic DNS                         | <Api name="UnifiController.get_dynamic_dns_config" />     |
+| RADIUS profiles                     | <Api name="UnifiController.get_radius_profiles" />        |
+| RADIUS user accounts                | <Api name="UnifiController.get_radius_accounts" />        |
+| VoIP extensions                     | <Api name="UnifiController.get_voip_extensions" />        |
+| Site-wide settings, one per section | <Api name="UnifiController.get_site_settings" />          |
+
+Firewall rules and groups have [their own guide](/unifi-controller-api/guides/firewall-rules/), since you can also
+change them.

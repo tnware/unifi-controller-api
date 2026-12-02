@@ -1,0 +1,328 @@
+/*
+ * "Controller console" theme.
+ *
+ * Graphite chrome around a slightly lighter content area, one blue accent taken
+ * from the UniFi controller UI, and status colours (online / pending / offline)
+ * used only where they carry meaning. Archivo's width axis gives headings the
+ * narrow, engraved look of the labels on rack hardware; body text stays at
+ * normal width.
+ */
+
+/*
+ * Layer order, per Starlight's CSS guide: Starlight first, then the API
+ * reference plugin, then this theme. Component-scoped <style> blocks are
+ * unlayered and still win over all of these.
+ */
+@layer starlight, starlight-pydocs, uc.tokens, uc.base, uc.components, uc.api;
+
+@layer uc.tokens {
+  :root {
+    /* Brand + status, mode-independent */
+    --uc-blue: #006fff;
+    --uc-blue-strong: #0058cc;
+
+    /* Type */
+    --sl-font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+    --sl-font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+    --uc-stretch-heading: 84%;
+    --uc-stretch-display: 74%;
+
+    --sl-text-h1: 2.5rem;
+    --sl-text-h2: 1.75rem;
+    --sl-text-h3: 1.3125rem;
+    --sl-text-h4: 1.125rem;
+    --sl-line-height: 1.7;
+    --sl-line-height-headings: 1.15;
+
+    --sl-content-width: 46rem;
+    --sl-sidebar-width: 17.5rem;
+    --sl-nav-height: 3.75rem;
+
+    --uc-radius-sm: 4px;
+    --uc-radius: 6px;
+    --uc-radius-lg: 10px;
+
+    /* ---- Dark (default) ---- */
+    --sl-color-white: #f6f7f9;
+    --sl-color-gray-1: #e3e5e9;
+    --sl-color-gray-2: #c3c7ce;
+    --sl-color-gray-3: #8e939c;
+    --sl-color-gray-4: #5b5f67;
+    --sl-color-gray-5: #2c2f34;
+    --sl-color-gray-6: #1d1f23;
+    --sl-color-gray-7: #191a1e;
+    --sl-color-black: #17181b;
+
+    --sl-color-accent-low: #0c2550;
+    --sl-color-accent: #006fff;
+    --sl-color-accent-high: #7cb1ff;
+
+    --sl-color-text-accent: #6aa6ff;
+    --sl-color-bg-nav: #111214;
+    --sl-color-bg-sidebar: #111214;
+    --sl-color-bg-inline-code: #23262b;
+    --sl-color-hairline: #25272c;
+    --sl-color-hairline-light: #30333a;
+    --sl-color-hairline-shade: #0c0d0e;
+
+    --sl-color-green-low: #10301c;
+    --sl-color-green: #3fcf73;
+    --sl-color-green-high: #9be8b6;
+    --sl-color-orange-low: #3a2a0d;
+    --sl-color-orange: #f5b13d;
+    --sl-color-orange-high: #fbd897;
+    --sl-color-red-low: #3d1519;
+    --sl-color-red: #ff5c63;
+    --sl-color-red-high: #ffb3b6;
+    --sl-color-blue-low: #0c2550;
+    --sl-color-blue: #3d8bff;
+    --sl-color-blue-high: #a9cbff;
+    --sl-color-purple-low: #261f42;
+    --sl-color-purple: #a98bff;
+    --sl-color-purple-high: #d5c8ff;
+
+    /* Surfaces of our own */
+    --uc-panel: #1d1f23;
+    --uc-panel-raised: #23262b;
+    --uc-online: var(--sl-color-green);
+    --uc-pending: var(--sl-color-orange);
+    --uc-offline: var(--sl-color-red);
+    --uc-wire: #3a3e46;
+    --uc-grid: rgb(255 255 255 / 0.035);
+  }
+
+  :root[data-theme='light'] {
+    --sl-color-white: #121418;
+    --sl-color-gray-1: #23262b;
+    --sl-color-gray-2: #3a3e45;
+    --sl-color-gray-3: #5c616a;
+    --sl-color-gray-4: #8a8f98;
+    --sl-color-gray-5: #d6d9de;
+    --sl-color-gray-6: #e9ebef;
+    --sl-color-gray-7: #f4f5f7;
+    --sl-color-black: #ffffff;
+
+    --sl-color-accent-low: #e3edff;
+    --sl-color-accent: #006fff;
+    --sl-color-accent-high: #0047b3;
+
+    --sl-color-text-accent: #0057d9;
+    --sl-color-bg-nav: #f4f5f7;
+    --sl-color-bg-sidebar: #f4f5f7;
+    --sl-color-bg-inline-code: #eef0f3;
+    --sl-color-hairline: #e4e6ea;
+    --sl-color-hairline-light: #dcdfe4;
+    --sl-color-hairline-shade: #d3d6dc;
+
+    --sl-color-green-low: #ddf5e5;
+    --sl-color-green: #1fa652;
+    --sl-color-green-high: #14703a;
+    --sl-color-orange-low: #fdf0d6;
+    --sl-color-orange: #e09a14;
+    --sl-color-orange-high: #8a5300;
+    --sl-color-red-low: #fde4e5;
+    --sl-color-red: #e5373f;
+    --sl-color-red-high: #b4232b;
+    --sl-color-blue-low: #e3edff;
+    --sl-color-blue: #006fff;
+    --sl-color-blue-high: #0047b3;
+    --sl-color-purple-low: #eee8ff;
+    --sl-color-purple: #7c4dff;
+    --sl-color-purple-high: #5530b0;
+
+    --uc-panel: #f6f7f9;
+    --uc-panel-raised: #ffffff;
+    --uc-wire: #c3c7ce;
+    --uc-grid: rgb(17 20 24 / 0.045);
+  }
+}
+
+@layer uc.base {
+  /* ------------------------------------------------------------------ type */
+
+  body {
+    background: var(--sl-color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sl-markdown-content :is(h1, h2, h3, h4, h5),
+  h1#_top,
+  .content-panel h1 {
+    font-stretch: var(--uc-stretch-heading);
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    color: var(--sl-color-white);
+  }
+
+  h1#_top {
+    font-size: var(--sl-text-h1);
+    font-weight: 700;
+    font-stretch: var(--uc-stretch-display);
+    letter-spacing: -0.01em;
+  }
+
+  /* Starlight wraps headings in a flex row, so the section rule goes on the wrapper */
+  .sl-markdown-content .sl-heading-wrapper.level-h2 {
+    margin-top: 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .sl-markdown-content h3 {
+    margin-top: 2rem;
+  }
+
+  .sl-markdown-content :is(p, li):not(:where(.not-content *)) {
+    max-width: 68ch;
+  }
+
+  .sl-markdown-content strong {
+    color: var(--sl-color-gray-1);
+    font-weight: 620;
+  }
+
+  .sl-markdown-content a:not(:where(.not-content *)) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+  .sl-markdown-content a:not(:where(.not-content *)):hover {
+    text-decoration-color: currentColor;
+  }
+
+  .sl-markdown-content :not(pre) > code:not(:where(.not-content *, .pyd-member *)) {
+    font-size: 0.86em;
+    padding: 0.1em 0.38em;
+    border-radius: var(--uc-radius-sm);
+    border: 1px solid var(--sl-color-hairline-light);
+    background: var(--sl-color-bg-inline-code);
+    color: var(--sl-color-gray-1);
+    overflow-wrap: anywhere;
+  }
+
+  /* Tables: hairlines, no zebra, a chrome-coloured header row */
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius);
+    overflow: hidden;
+    font-size: var(--sl-text-sm);
+  }
+  .sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+    border: 0;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    padding: 0.55rem 0.8rem;
+    background: transparent;
+  }
+  .sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
+    border-bottom: 0;
+  }
+  .sl-markdown-content th:not(:where(.not-content *)) {
+    background: var(--uc-panel);
+    color: var(--sl-color-gray-1);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  /* ------------------------------------------------------------------ chrome */
+
+  .site-title {
+    gap: 0.6rem;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--sl-color-white);
+  }
+  .site-title img {
+    height: 1.65rem;
+    width: auto;
+  }
+
+  /* Search trigger reads as an input field, not a pill */
+  site-search button[data-open-modal] {
+    border-radius: var(--uc-radius);
+    border-color: var(--sl-color-hairline-light);
+    background: var(--sl-color-black);
+  }
+
+  /* Sidebar */
+  .sidebar-pane {
+    border-inline-end: 1px solid var(--sl-color-hairline);
+  }
+
+  #starlight__sidebar .top-level > li > details > summary .group-label .large,
+  #starlight__sidebar .top-level > li > details > summary .large {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-stretch: 90%;
+    color: var(--sl-color-gray-3);
+    letter-spacing: 0.01em;
+  }
+
+  /* Nested groups (Python API, models) read as links with a disclosure, not headings */
+  #starlight__sidebar details details > summary .group-label .large,
+  #starlight__sidebar details details > summary .large {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-1);
+  }
+
+  #starlight__sidebar a {
+    border-radius: var(--uc-radius-sm);
+    font-size: 0.9rem;
+    padding-block: 0.3rem;
+    color: var(--sl-color-gray-2);
+  }
+  #starlight__sidebar a:hover {
+    color: var(--sl-color-white);
+    background: color-mix(in srgb, var(--sl-color-gray-5) 45%, transparent);
+  }
+  #starlight__sidebar a[aria-current='page'],
+  #starlight__sidebar a[aria-current='page']:hover,
+  #starlight__sidebar a[aria-current='page']:focus {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--uc-blue) 16%, transparent);
+    box-shadow: inset 2px 0 0 var(--uc-blue);
+  }
+
+  /* Right-hand table of contents */
+  starlight-toc a[aria-current='true'],
+  starlight-toc a[aria-current='true']:hover {
+    color: var(--sl-color-text-accent);
+    box-shadow: inset 2px 0 0 var(--uc-blue);
+  }
+  starlight-toc nav h2,
+  mobile-starlight-toc nav h2 {
+    font-stretch: var(--uc-stretch-heading);
+  }
+
+  /* Page title area */
+  .content-panel + .content-panel {
+    border-top-color: var(--sl-color-hairline);
+  }
+
+  /* Footer pagination */
+  .pagination-links a {
+    border-radius: var(--uc-radius);
+    border-color: var(--sl-color-hairline-light);
+    box-shadow: none;
+  }
+  .pagination-links a:hover {
+    border-color: var(--uc-blue);
+  }
+  .pagination-links .link-title {
+    font-stretch: var(--uc-stretch-heading);
+    font-weight: 650;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--uc-blue);
+    outline-offset: 2px;
+  }
+}

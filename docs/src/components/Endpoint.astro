@@ -1,0 +1,72 @@
+---
+/**
+ * A private-API endpoint as the controller sees it: verb plus path.
+ *
+ *   <Endpoint method="GET" path="/api/s/{site_name}/stat/device" />
+ *
+ * Path parameters in braces are dimmed so the fixed part reads first.
+ */
+interface Props {
+  method: string;
+  path: string;
+}
+
+const { method, path } = Astro.props;
+const verb = method.toUpperCase();
+const parts = path.split(/(\[?\/?\{[^}]+\}\]?)/g).filter(Boolean);
+---
+
+<span class="endpoint not-content" data-verb={verb}>
+  <span class="verb">{verb}</span><code class="path"
+    >{parts.map((part) => (part.includes('{') ? <span class="param">{part}</span> : part))}</code
+  >
+</span>
+
+<style>
+  .endpoint {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    vertical-align: baseline;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius-sm);
+    overflow: hidden;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    background: var(--sl-color-bg-inline-code);
+  }
+  .verb {
+    --verb: var(--sl-color-text-accent);
+    padding: 0 0.4rem;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    color: var(--verb);
+    background: color-mix(in srgb, var(--verb) 13%, transparent);
+    border-inline-end: 1px solid var(--sl-color-hairline-light);
+  }
+  [data-verb='POST'] .verb {
+    --verb: var(--sl-color-green-high);
+  }
+  [data-verb='PUT'] .verb,
+  [data-verb='PATCH'] .verb {
+    --verb: var(--sl-color-orange-high);
+  }
+  [data-verb='DELETE'] .verb {
+    --verb: var(--sl-color-red-high);
+  }
+  .path {
+    padding: 0 0.45rem;
+    background: none;
+    border: 0;
+    font-size: inherit;
+    color: var(--sl-color-gray-1);
+    overflow-wrap: anywhere;
+  }
+  .param {
+    color: var(--sl-color-gray-3);
+  }
+</style>

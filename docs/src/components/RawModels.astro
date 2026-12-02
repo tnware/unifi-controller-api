@@ -1,0 +1,84 @@
+---
+/**
+ * Every method that takes `raw`, and the model it returns with raw=False,
+ * read from the method signatures.
+ */
+import { getMethodCatalog } from '../lib/methods';
+import Api from './Api.astro';
+
+const catalog = await getMethodCatalog();
+const rows = catalog.flatMap((g) => g.methods).filter((m) => m.hasRaw);
+---
+
+<div class="raw-models not-content">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Method</th>
+        <th scope="col">With <code>raw=False</code> you get</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((m) => (
+          <tr>
+            <th scope="row">
+              <a href={m.href}>
+                <code>{m.name}()</code>
+              </a>
+            </th>
+            <td>{m.model ? <Api name={m.model} /> : <span class="none">dicts only</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .raw-models {
+    margin-block: 1.25rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius);
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sl-text-sm);
+  }
+  thead th {
+    text-align: start;
+    font-weight: 600;
+    font-stretch: 90%;
+    font-size: 0.8125rem;
+    color: var(--sl-color-gray-3);
+    background: var(--uc-panel);
+  }
+  thead code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.95em;
+  }
+  :is(th, td) {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    text-align: start;
+  }
+  tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  tbody th a {
+    text-decoration: none;
+  }
+  tbody th code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.8rem;
+    color: var(--sl-color-text-accent);
+  }
+  .none {
+    color: var(--sl-color-gray-3);
+  }
+</style>

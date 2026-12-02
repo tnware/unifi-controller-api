@@ -38,10 +38,10 @@ dev = [
     "python-dotenv>=1.0.0",
     "ruff==0.17.6",
 ]
+# The docs site (docs/) is Astro Starlight. Its API reference is extracted with
+# Griffe, run through `uvx` when uv is installed or from this extra otherwise.
 docs = [
-    "sphinx>=8.2.0; python_version >= '3.11'",
-    "sphinx-rtd-theme>=3.0.2; python_version >= '3.11'",
-    "sphinx-autodoc-typehints>=3.1.0; python_version >= '3.11'",
+    "griffe>=2.0; python_version >= '3.11'",
 ]
 
 [tool.ruff]

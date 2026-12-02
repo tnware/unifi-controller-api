@@ -1,0 +1,106 @@
+---
+title: Errors and logging
+description: The exception hierarchy, what UnifiAPIError carries, and how to see what the client sends.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import ExceptionTree from '../../../components/ExceptionTree.astro';
+
+Every error the client raises on purpose derives from one base class, so one `except` clause can catch them all.
+Invalid arguments are the exception to that: they raise `ValueError` before anything is sent.
+
+<ExceptionTree />
+
+## Which error, when
+
+| Exception                                          | Raised when                                                                                                     |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| <Api name="exceptions.UnifiAuthenticationError" /> | Sign-in fails, the sign-in response isn't one the client recognises, or a session can't be renewed after a `401`. |
+| <Api name="exceptions.UnifiAPIError" />            | A request fails: connection errors, timeouts, HTTP errors, and responses the controller marks as errors.        |
+| <Api name="exceptions.UnifiDataError" />           | The response isn't JSON, or lacks the `data` field every Network API response carries.                          |
+| <Api name="exceptions.UnifiModelError" />          | The device model database can't be read while filling in `model_name`.                                         |
+
+A typical script handles authentication separately, because no retry will fix a wrong password:
+
+```python
+from unifi_controller_api import (
+    UnifiAPIError,
+    UnifiAuthenticationError,
+    UnifiController,
+    UnifiControllerError,
+)
+
+try:
+    controller = UnifiController(url, user, password, is_udm_pro=True)
+    devices = controller.get_unifi_site_device("default", raw=False)
+except UnifiAuthenticationError:
+    raise SystemExit("Sign-in failed: check the account, the URL and is_udm_pro.")
+except UnifiAPIError as err:
+    raise SystemExit(f"The controller rejected the request (HTTP {err.status_code}).")
+except UnifiControllerError:
+    raise SystemExit("The controller sent a response the client couldn't read.")
+```
+
+<Aside type="caution" title="Exception messages contain controller data">
+  The text of an exception includes the request URL and whatever the controller said, which can reflect
+  configuration values back. Print fixed messages and status codes, as above, and look at the full exception only
+  where that data is allowed to go.
+</Aside>
+
+## What UnifiAPIError carries
+
+The message names the request and, when the controller explained itself, quotes its reason:
+
+```txt frame="none" wrap
+API POST request to https://192.168.1.1/proxy/network/api/s/default/rest/firewallrule failed: 400 Client Error: Bad Request for url: https://…/rest/firewallrule; method=POST, url=https://…/rest/firewallrule, status_code=400; controller_message=api.err.InvalidPayload
+```
+
+The same details are attributes, for code that needs to branch on them:
+
+| Attribute        | Contents                                                              |
+| ---------------- | --------------------------------------------------------------------- |
+| `method`         | HTTP method of the failed request.                                    |
+| `url`            | Full URL, including the `/proxy/network` prefix on UniFi OS.          |
+| `status_code`    | HTTP status, or `None` if no response arrived (a timeout, say).       |
+| `response_json`  | The parsed error body, usually `{"meta": {"rc": "error", "msg": …}}`. |
+| `response_text`  | The raw body, for errors that aren't JSON.                            |
+
+```python
+except UnifiAPIError as err:
+    if err.status_code == 404:
+        ...  # this controller version doesn't have the endpoint
+    reason = (err.response_json or {}).get("meta", {}).get("msg")  # e.g. "api.err.InvalidPayload"
+```
+
+The `meta.msg` code is a short, fixed string and is usually safe to report. The rest of `response_json` and
+`response_text` can contain the payload you sent.
+
+Some controller errors arrive with HTTP 200 and `"rc": "error"` in the body. The client raises
+<Api name="exceptions.UnifiAPIError" /> for those too, with the body's message.
+
+## Logging
+
+The client logs through the standard `logging` module under the `unifi_controller_api` logger and its children
+(`unifi_controller_api.api_client`, …). It adds no handlers, so nothing appears until your application configures
+logging:
+
+```python
+import logging
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+```
+
+| Level     | What you see                                                                     |
+| --------- | -------------------------------------------------------------------------------- |
+| `DEBUG`   | Sign-in steps and the username, and how responses were mapped to models.         |
+| `INFO`    | Each request's URL and successful sign-in. Event queries and user-group edits also log their request payloads. |
+| `WARNING` | Session renewals after a `401`, TLS verification being off, skipped data.         |
+| `ERROR`   | Failed requests and records that couldn't be mapped to a model.                  |
+
+<Aside type="caution" title="Logs contain controller data">
+  Even `INFO` lines name sites and URLs, and some include request payloads. `DEBUG` adds the username. An `ERROR`
+  for a record that couldn't be mapped includes the whole record, so a Wi-Fi network that fails to map logs its
+  passphrase (`x_passphrase`). Older releases also logged sign-in responses at `DEBUG`. Keep these logs where that
+  data is allowed to go, and turn `DEBUG` on only for a short session on the version you're running.
+</Aside>

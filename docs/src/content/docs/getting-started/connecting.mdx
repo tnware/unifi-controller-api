@@ -1,0 +1,136 @@
+---
+title: Connecting to a controller
+description: UniFi OS consoles versus self-hosted controllers, local accounts, TLS verification, session renewal and timeouts.
+---
+
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import Endpoint from '../../../components/Endpoint.astro';
+
+<Api name="UnifiController" /> signs in when you create it and keeps one `requests` session for every later call.
+Five settings decide whether that works: which kind of controller you have, the account, TLS verification, session
+renewal and timeouts.
+
+## UniFi OS console or self-hosted?
+
+`is_udm_pro` is named after the first UniFi OS console, but it means "this controller runs UniFi OS". Set it to
+`True` for a UDM, UDM Pro, UDM SE, UDR, UX, UDW, UCG Ultra, UCG Fiber, Cloud Key Gen2 on firmware 2.0.24 or newer,
+CK Enterprise or EFG. Set it to `False` for the Network application installed on your own server, or a first-generation
+Cloud Key.
+
+<Tabs syncKey="controller">
+  <TabItem label="UniFi OS console">
+
+Signs in at <Endpoint method="POST" path="/api/auth/login" />, then sends every Network call through
+`/proxy/network`. Requests that change something carry the CSRF token the console sets at sign-in; the client
+does that for you.
+
+```python
+controller = UnifiController(
+    controller_url="https://192.168.1.1",  # no port: the console listens on 443
+    username="api-reader",
+    password=password,
+    is_udm_pro=True,
+)
+```
+
+  </TabItem>
+  <TabItem label="Self-hosted Network application">
+
+Signs in at <Endpoint method="POST" path="/api/login" /> and calls the Network API directly, usually on port 8443.
+
+```python
+controller = UnifiController(
+    controller_url="https://unifi.example.com:8443",
+    username="api-reader",
+    password=password,
+    is_udm_pro=False,
+)
+```
+
+  </TabItem>
+</Tabs>
+
+Give `controller_url` with the scheme and no trailing path. A wrong `is_udm_pro` sends the sign-in to the other
+login path, so it fails at once with <Api name="exceptions.UnifiAuthenticationError" />, typically wrapping an HTTP
+404.
+
+## Use a local account
+
+The client sends a username and password and nothing else, so it needs an account that can sign in that way:
+
+- A local account on the console or controller. UI.com (cloud / SSO) accounts can't be used.
+- No multi-factor prompt on sign-in.
+- Only the role the script needs. A view-only role covers every `get_*` method.
+
+## TLS verification
+
+`verify_ssl` is passed to `requests` as-is:
+
+| Value                      | Use it when                                                                                   |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| `True` (default)           | The controller's certificate comes from a publicly trusted CA.                                |
+| `"/path/to/ca-bundle.pem"` | The certificate comes from your own CA, or is the console's own certificate that you trust.   |
+
+Connect with a hostname that the certificate names. A certificate issued to `unifi.home.example` fails verification
+when you connect to `https://192.168.1.1`.
+
+<Aside type="caution" title="Don't turn verification off to get connected">
+  `verify_ssl=False` disables certificate checks for the whole session and silences urllib3's warning about it.
+  Anyone on the path to the controller can then read the password and every response. It isn't a setup default:
+  fix the hostname or trust the right CA instead.
+</Aside>
+
+## Session renewal
+
+Controller sessions expire. When a request comes back `401 Unauthorized`, the client signs in again and retries it,
+up to `auth_retry_count` times (1–10, default 3) with `auth_retry_delay` seconds between attempts (0.1–30, default 1).
+If every attempt fails it raises <Api name="exceptions.UnifiAuthenticationError" />.
+
+```python
+controller = UnifiController(
+    controller_url=url,
+    username=user,
+    password=password,
+    is_udm_pro=True,
+    auth_retry_count=5,
+    auth_retry_delay=2.0,
+)
+```
+
+Set `auth_retry_enabled=False` to get the `401` as an error instead. Values outside the ranges above raise
+`ValueError` when you create the client.
+
+## Timeouts
+
+By default the client waits as long as `requests` does, which is forever. Set `request_timeout` (seconds) so a
+controller that stops answering can't hang your script:
+
+```python
+controller = UnifiController(..., request_timeout=30)
+```
+
+It applies to sign-in and every later call. A single GET can override it through
+<Api name="UnifiController.invoke_get_rest_api_call" />, which is also how you call an endpoint the client has no
+method for:
+
+```python
+url = f"{controller.controller_url}/api/s/default/stat/sysinfo"
+response = controller.invoke_get_rest_api_call(url, timeout=5)
+print(response.json()["data"])
+```
+
+On a UniFi OS console, `controller.controller_url` already ends in `/proxy/network`, so the same line works on both
+kinds of controller.
+
+<Aside title="Check your installed version">
+  `request_timeout` and the per-call `timeout` are newer than the 0.3.2 release on PyPI. Before relying on an
+  argument, check the version you have installed, for example with `inspect.signature(UnifiController)`. Passing an
+  argument your version doesn't accept raises `TypeError`.
+</Aside>
+
+## Device model names
+
+`auto_model_mapping=True` (the default) fills each device's `model_name` from the device database that ships with the
+package, turning a code like `U7PRO` into "Access Point WiFi 7 Pro". To use a newer copy of that database, pass its path
+as `model_db_path`.

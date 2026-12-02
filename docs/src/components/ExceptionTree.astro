@@ -1,0 +1,144 @@
+---
+/**
+ * The package's exception hierarchy, built from the class bases in the API
+ * model, so a new exception class shows up here without editing the page.
+ */
+import { getScope, PACKAGE } from '../lib/api';
+import { hrefForPath, summaryForPath } from 'starlight-pydocs/render';
+
+interface TreeNode {
+  name: string;
+  href: string;
+  summary: string;
+  children: TreeNode[];
+}
+
+interface Props {
+  /** Internal: the subtree to render when recursing. */
+  nodes?: TreeNode[];
+}
+
+let { nodes } = Astro.props;
+let builtin: string | undefined;
+
+if (!nodes) {
+  const scope = await getScope();
+  const module = scope.model.objectsByPath.get(`${PACKAGE}.exceptions`);
+  if (!module) throw new Error('[docs] unifi_controller_api.exceptions is missing from the API model.');
+
+  const classes = module.members.filter((m) => m.kind === 'class');
+  const byPath = new Map<string, TreeNode>(
+    classes.map((cls) => [
+      cls.path,
+      {
+        name: cls.name,
+        href: hrefForPath(scope, cls.path) ?? '#',
+        summary: summaryForPath(scope, cls.path) ?? '',
+        children: [],
+      },
+    ]),
+  );
+  nodes = [];
+  for (const cls of classes) {
+    const base = cls.bases?.[0];
+    const parent = base?.path ? byPath.get(base.path) : undefined;
+    if (parent) parent.children.push(byPath.get(cls.path)!);
+    else {
+      builtin ??= base?.text;
+      nodes.push(byPath.get(cls.path)!);
+    }
+  }
+}
+const isRoot = !Astro.props.nodes;
+---
+
+{
+  isRoot ? (
+    <div class="exception-tree not-content">
+      {builtin && <p class="builtin"><code>{builtin}</code></p>}
+      <ul class="level">
+        {nodes.map((node) => (
+          <li>
+            <div class="row">
+              <a href={node.href}><code>{node.name}</code></a>
+              <span>{node.summary}</span>
+            </div>
+            {node.children.length > 0 && <Astro.self nodes={node.children} />}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : (
+    <ul class="level nested">
+      {nodes.map((node) => (
+        <li>
+          <div class="row">
+            <a href={node.href}><code>{node.name}</code></a>
+            <span>{node.summary}</span>
+          </div>
+          {node.children.length > 0 && <Astro.self nodes={node.children} />}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .exception-tree {
+    margin-block: 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius-lg);
+    background: var(--uc-panel);
+    font-size: var(--sl-text-sm);
+  }
+  .builtin {
+    margin: 0 0 0.1rem;
+  }
+  .builtin code {
+    font-family: var(--__sl-font-mono);
+    color: var(--sl-color-gray-3);
+    font-size: 0.82rem;
+  }
+  .level {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.1rem;
+    border-inline-start: 1px solid var(--uc-wire);
+    margin-inline-start: 0.5rem;
+  }
+  .level > li {
+    position: relative;
+  }
+  .level > li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -1.1rem;
+    top: 1rem;
+    width: 0.8rem;
+    border-top: 1px solid var(--uc-wire);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.75rem;
+    align-items: baseline;
+    padding-block: 0.4rem;
+  }
+  .row a {
+    text-decoration: none;
+  }
+  .row code {
+    font-family: var(--__sl-font-mono);
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--sl-color-text-accent);
+  }
+  .row a:hover code {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .row span {
+    color: var(--sl-color-gray-3);
+  }
+</style>

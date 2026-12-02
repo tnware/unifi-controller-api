@@ -1,0 +1,138 @@
+---
+/**
+ * Release history, rendered from the repository's CHANGELOG.md (maintained by
+ * Release Please) so the notes live in one place.
+ *
+ * Understands both heading styles the file has used:
+ *   ## [0.3.2](https://…/releases/tag/v0.3.2) - 2025-12-27
+ *   ## [0.4.0](https://…/compare/v0.3.2...v0.4.0) (2026-01-10)
+ */
+import { Badge } from '@astrojs/starlight/components';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+// Resolved by Vite relative to this file, so it works in dev and in the bundled build.
+import source from '../../../CHANGELOG.md?raw';
+
+const REPO = 'https://github.com/tnware/unifi-controller-api';
+const processor = await createMarkdownProcessor();
+
+const sections = source.split(/^## /m).slice(1);
+const releases = await Promise.all(
+  sections.map(async (section) => {
+    const [heading = '', ...rest] = section.split(/\r?\n/);
+    const match = heading.match(/^\[?([^\]\s]+)\]?(?:\(([^)]+)\))?\s*(?:-\s*)?\(?(\d{4}-\d{2}-\d{2})?\)?/);
+    const version = match?.[1] ?? heading.trim();
+    const body = rest.join('\n').trim();
+    return {
+      version,
+      date: match?.[3],
+      href: `${REPO}/releases/tag/v${version}`,
+      compare: match?.[2]?.includes('/compare/') ? match[2] : undefined,
+      html: body ? (await processor.render(body)).code : '',
+    };
+  }),
+);
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<ol class="changelog not-content">
+  {
+    releases.map((r, i) => (
+      <li>
+        <div class="meta">
+          <a class="version" href={r.href}>
+            v{r.version}
+          </a>
+          {r.date && <time datetime={r.date}>{formatDate(r.date)}</time>}
+          {i === 0 && <Badge text="Latest" variant="success" size="small" />}
+        </div>
+        <div class="notes">
+          {r.html ? <Fragment set:html={r.html} /> : <p>No notes recorded.</p>}
+          {r.compare && (
+            <p class="compare">
+              <a href={r.compare}>Compare with the previous release</a>
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .changelog {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .version {
+    font-family: var(--__sl-font-mono);
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  .version:hover {
+    color: var(--sl-color-text-accent);
+  }
+  time {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .notes {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-base);
+    line-height: 1.65;
+  }
+  .notes :global(p) {
+    margin: 0 0 0.5rem;
+  }
+  .notes :global(h3) {
+    margin: 0.75rem 0 0.25rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 650;
+    color: var(--sl-color-gray-1);
+  }
+  .notes :global(ul) {
+    margin: 0 0 0.5rem;
+    padding-inline-start: 1.1rem;
+  }
+  .notes :global(a) {
+    color: var(--sl-color-text-accent);
+  }
+  .notes :global(code) {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.86em;
+  }
+  .compare {
+    font-size: var(--sl-text-sm);
+  }
+
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+    .meta {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+/**
+ * Starlight's default footer, plus the package version and commit these docs
+ * were built from, and a line stating that this is an unofficial project.
+ * Wraps the default per Starlight's overriding-components guide.
+ */
+import { execSync } from 'node:child_process';
+
+import Default from '@astrojs/starlight/components/Footer.astro';
+// Resolved by Vite relative to this file: the repository's pyproject.toml.
+import pyproject from '../../../../pyproject.toml?raw';
+
+const version = pyproject.match(/^version\s*=\s*"([^"]+)"/m)?.[1];
+let commit = process.env.GITHUB_SHA;
+if (!commit) {
+  try {
+    commit = execSync('git rev-parse HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    commit = undefined;
+  }
+}
+const commitUrl = commit ? `https://github.com/tnware/unifi-controller-api/tree/${commit}` : undefined;
+---
+
+<Default><slot /></Default>
+<div class="build-notes">
+  {
+    version && (
+      <p>
+        These docs describe unifi-controller-api {version}{commitUrl ? <> at commit <a href={commitUrl}>{commit!.slice(0, 7)}</a></> : null}. Check the version you have installed before relying on newer arguments.
+      </p>
+    )
+  }
+  <p>
+    unifi-controller-api is an independent open-source project. It is not affiliated with or endorsed by Ubiquiti
+    Inc. UniFi is a trademark of Ubiquiti Inc.
+  </p>
+</div>
+
+<style>
+  .build-notes {
+    margin-top: 1.25rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    max-width: 68ch;
+  }
+  .build-notes p + p {
+    margin-top: 0.4rem;
+  }
+  .build-notes a {
+    font-family: var(--__sl-font-mono);
+    color: var(--sl-color-gray-2);
+  }
+</style>

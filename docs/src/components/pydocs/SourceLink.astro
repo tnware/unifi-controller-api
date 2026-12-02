@@ -1,0 +1,42 @@
+---
+/**
+ * Override of starlight-pydocs' SourceLink.
+ *
+ * The default puts griffe's absolute file path (the build machine's own
+ * directory) in the link's tooltip. This shows the repository-relative file and
+ * line instead, taken from the GitHub URL itself.
+ */
+interface Props {
+  doc: { name: string; source?: { href?: string; startLine?: number; endLine?: number } | undefined };
+  labels?: unknown;
+}
+
+const { doc } = Astro.props;
+const href = doc.source?.href;
+const file = href?.match(/\/blob\/[^/]+\/([^#]+)/)?.[1];
+const start = doc.source?.startLine;
+const end = doc.source?.endLine;
+const lines = start === undefined ? '' : end === undefined || end === start ? `line ${start}` : `lines ${start}–${end}`;
+const shortName = file?.split('/').pop();
+---
+
+{
+  href && (
+    <a
+      class="pyd-source-link"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`View source of ${doc.name} on GitHub${file ? ` (${file}, ${lines})` : ''}`}
+    >
+      {shortName && start !== undefined ? `${shortName}:${start}` : 'View source'}
+    </a>
+  )
+}
+
+<style>
+  .pyd-source-link {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.75rem;
+  }
+</style>

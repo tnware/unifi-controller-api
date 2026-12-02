@@ -1,0 +1,54 @@
+---
+/**
+ * Inline link to a symbol in the generated API reference.
+ *
+ *   <Api name="UnifiController.get_unifi_site_device" />
+ *   <Api name="exceptions.UnifiAPIError" />
+ *   <Api name="UnifiController.get_unifi_site" text="sites" />
+ *
+ * The name is resolved at build time; an unknown or ambiguous name fails the
+ * build. Hovering shows starlight-codeblocks' API card (signature + summary).
+ */
+import { resolveSymbol } from '../lib/api';
+
+interface Props {
+  /** Symbol name; the package prefix is optional. */
+  name: string;
+  /** Link text, rendered as code. Defaults to the last name segment. */
+  text?: string;
+  /** Show the dotted name as written instead of the last segment. */
+  qualified?: boolean;
+}
+
+const { name, text, qualified = false } = Astro.props;
+const symbol = await resolveSymbol(name);
+const shortName = qualified ? name.replace(/^unifi_controller_api\./, '') : symbol.path.split('.').pop()!;
+const label = text ?? (symbol.kind === 'function' ? `${shortName}()` : shortName);
+---
+
+<span class="api-ref" data-scb-api-links
+  ><a
+    href={symbol.href}
+    data-scb-api-head={symbol.card?.head}
+    data-scb-api-summary={symbol.card?.summary}
+    data-scb-api-source={symbol.card?.source}><code>{label}</code></a
+  ></span
+>
+
+<style>
+  .api-ref a {
+    text-decoration: none;
+  }
+  .api-ref code {
+    /* Symbol names stay whole; tables size their columns around them */
+    white-space: nowrap;
+    overflow-wrap: normal;
+    color: var(--sl-color-text-accent);
+    border-color: color-mix(in srgb, var(--uc-blue) 30%, var(--sl-color-hairline-light));
+    background: color-mix(in srgb, var(--uc-blue) 7%, var(--sl-color-bg-inline-code));
+    transition: border-color 120ms ease;
+  }
+  .api-ref a:hover code {
+    border-color: var(--uc-blue);
+  }
+</style>

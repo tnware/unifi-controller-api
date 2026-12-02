@@ -1,0 +1,89 @@
+---
+title: unifi-controller-api
+description: An unofficial Python client for local UniFi Network controllers. Read sites, devices and clients as dicts or typed models, pull statistics, and send controller commands.
+template: splash
+hero:
+  title: Your UniFi controller, from Python
+  tagline: An unofficial client for local UniFi Network controllers. Fetch sites, devices and clients as plain dicts or typed models, pull statistics, and send the same commands the controller UI sends.
+  actions:
+    - text: Get started
+      link: /unifi-controller-api/getting-started/quick-start/
+      variant: primary
+    - text: Browse every method
+      link: /unifi-controller-api/reference/methods/
+      variant: secondary
+---
+
+import { Aside, CardGrid, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components';
+import CapabilityIndex from '../../components/CapabilityIndex.astro';
+
+## Connect to your controller
+
+Pick the kind of controller you run. UniFi OS consoles sign in through `/api/auth/login` and proxy the Network
+application; self-hosted Network applications use the older `/api/login` on port 8443.
+
+<Tabs syncKey="controller">
+  <TabItem label="UniFi OS console">
+
+```python title="connect.py"
+from unifi_controller_api import UnifiController
+
+controller = UnifiController(
+    controller_url="https://unifi.home.example",  # a name on the console's certificate
+    username="api-reader",                        # a local account, not a UI.com login
+    password=password,
+    is_udm_pro=True,                              # UDM, UCG, UDR, Cloud Key Gen2+ …
+    verify_ssl="/path/to/your-ca.pem",            # or True for a publicly trusted cert
+)
+```
+
+  </TabItem>
+  <TabItem label="Self-hosted Network application">
+
+```python title="connect.py"
+from unifi_controller_api import UnifiController
+
+controller = UnifiController(
+    controller_url="https://unifi.example.com:8443",
+    username="api-reader",
+    password=password,
+    is_udm_pro=False,
+    verify_ssl=True,  # or the path to your private CA bundle
+)
+```
+
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="Unofficial, private API">
+  This library calls the same undocumented endpoints the controller's web UI uses. They change between Network
+  application versions without notice. For new integrations, also look at Ubiquiti's [official Network
+  API](/unifi-controller-api/project/official-api/).
+</Aside>
+
+<CapabilityIndex />
+
+## Where to next
+
+<CardGrid>
+  <LinkCard
+    title="Quick start"
+    description="Install the package, connect, and list your sites and devices."
+    href="/unifi-controller-api/getting-started/quick-start/"
+  />
+  <LinkCard
+    title="Typed models or raw dicts"
+    description="When to pass raw=False, and what the models leave out."
+    href="/unifi-controller-api/guides/models-and-raw-data/"
+  />
+  <LinkCard
+    title="Errors and logging"
+    description="Exception types, controller error payloads, and debug logs."
+    href="/unifi-controller-api/guides/errors-and-logging/"
+  />
+  <LinkCard
+    title="Python API reference"
+    description="Every class, method and model, generated from the docstrings."
+    href="/unifi-controller-api/api/unifi_controller_api/"
+  />
+</CardGrid>

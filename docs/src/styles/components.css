@@ -1,0 +1,171 @@
+/*
+ * Restyles of Starlight's built-in components (CSS first, per Starlight's
+ * overriding-components guide; only Hero and Footer are overridden).
+ */
+
+@layer uc.components {
+  /* LinkButton: rounded rectangles like the controller UI, not pills */
+  .sl-link-button {
+    border-radius: var(--uc-radius);
+    font-weight: 600;
+    font-stretch: 92%;
+    padding: 0.6rem 1.1rem;
+    font-size: var(--sl-text-sm);
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .sl-link-button.primary {
+    background: var(--uc-blue);
+    border-color: var(--uc-blue);
+    color: #fff;
+  }
+  .sl-link-button.primary:hover {
+    background: var(--uc-blue-strong);
+    border-color: var(--uc-blue-strong);
+    color: #fff;
+  }
+  .sl-link-button.secondary {
+    border-color: var(--sl-color-hairline-light);
+    background: transparent;
+    color: var(--sl-color-white);
+  }
+  .sl-link-button.secondary:hover {
+    border-color: var(--sl-color-gray-4);
+    color: var(--sl-color-white);
+  }
+
+  /* Cards and link cards: hairline panels, no shadow */
+  .card {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius-lg);
+    background: var(--uc-panel);
+    padding: 1.25rem;
+    box-shadow: none;
+  }
+  .card .title {
+    font-stretch: var(--uc-stretch-heading);
+    font-weight: 650;
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-white);
+  }
+  .card .icon {
+    border: 1px solid var(--sl-color-hairline-light);
+    background: var(--sl-color-black);
+    border-radius: var(--uc-radius);
+    color: var(--sl-color-text-accent);
+    padding: 0.25rem;
+  }
+
+  .sl-link-card {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius-lg);
+    background: var(--uc-panel);
+    box-shadow: none;
+    transition: border-color 120ms ease;
+  }
+  .sl-link-card:hover {
+    border-color: var(--uc-blue);
+    background: var(--uc-panel);
+  }
+  .sl-link-card .title {
+    font-stretch: var(--uc-stretch-heading);
+    font-weight: 650;
+    color: var(--sl-color-white);
+  }
+  .sl-link-card .description {
+    color: var(--sl-color-gray-3);
+  }
+  .sl-link-card:hover .icon {
+    color: var(--sl-color-text-accent);
+  }
+
+  /* Asides: a quiet tinted panel with a status bar, like controller notices */
+  .starlight-aside {
+    border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 35%, transparent);
+    border-inline-start: 3px solid var(--sl-color-asides-border);
+    border-radius: var(--uc-radius);
+    background-color: color-mix(in srgb, var(--sl-color-asides-border) 8%, var(--sl-color-bg));
+    padding: 0.9rem 1.1rem;
+    color: var(--sl-color-gray-1);
+  }
+  .starlight-aside__title {
+    font-size: var(--sl-text-base);
+    font-stretch: var(--uc-stretch-heading);
+    font-weight: 650;
+  }
+  .starlight-aside__icon {
+    font-size: 1.15em;
+  }
+
+  /* Tabs: underline tabs; selected tab carries the brand blue */
+  starlight-tabs [role='tablist'] {
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+  }
+  starlight-tabs .tab > [role='tab'] {
+    box-shadow: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 0.45rem 1rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 550;
+  }
+  starlight-tabs .tab > [role='tab']:hover {
+    color: var(--sl-color-white);
+  }
+  starlight-tabs .tab [role='tab'][aria-selected='true'] {
+    border-bottom-color: var(--uc-blue);
+    color: var(--sl-color-white);
+  }
+
+  /* Steps: the content really is a sequence, so numbers stay; set them in mono */
+  .sl-steps > li::before {
+    font-family: var(--__sl-font-mono);
+    font-weight: 500;
+    color: var(--sl-color-text-accent);
+    background-color: var(--sl-color-black);
+    box-shadow: inset 0 0 0 1px var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius);
+  }
+  .sl-steps > li::after {
+    background-color: var(--sl-color-hairline-light);
+  }
+
+  /* Badges */
+  .sl-badge {
+    --uc-badge: var(--sl-color-gray-3);
+    border-radius: var(--uc-radius-sm);
+    font-family: var(--__sl-font-mono);
+    font-weight: 500;
+    letter-spacing: 0;
+    /* Tinted outline in both themes, so a badge reads as a label, not a button */
+    background: color-mix(in srgb, var(--uc-badge) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--uc-badge) 55%, transparent);
+    color: var(--uc-badge-text, var(--sl-color-gray-1));
+  }
+  .sl-badge.note {
+    --uc-badge: var(--sl-color-blue);
+    --uc-badge-text: var(--sl-color-blue-high);
+  }
+  .sl-badge.tip {
+    --uc-badge: var(--sl-color-purple);
+    --uc-badge-text: var(--sl-color-purple-high);
+  }
+  .sl-badge.caution {
+    --uc-badge: var(--sl-color-orange);
+    --uc-badge-text: var(--sl-color-orange-high);
+  }
+  .sl-badge.danger {
+    --uc-badge: var(--sl-color-red);
+    --uc-badge-text: var(--sl-color-red-high);
+  }
+  .sl-badge.success {
+    --uc-badge: var(--sl-color-green);
+    --uc-badge-text: var(--sl-color-green-high);
+  }
+
+  /* File tree */
+  starlight-file-tree {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius);
+    background: var(--uc-panel);
+  }
+}
