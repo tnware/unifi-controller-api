@@ -14,6 +14,8 @@ imports as `unifi_controller_api`. It needs Python 3.9 or newer, and its only ru
 
 ```sh
 $ python -m pip install unifi-controller-api
+$ python -c "from unifi_controller_api import UnifiController; print('ok')"
+ok
 ```
 
   </TabItem>
@@ -21,6 +23,8 @@ $ python -m pip install unifi-controller-api
 
 ```sh
 $ uv add unifi-controller-api
+$ uv run python -c "from unifi_controller_api import UnifiController; print('ok')"
+ok
 ```
 
   </TabItem>
@@ -28,17 +32,14 @@ $ uv add unifi-controller-api
 
 ```sh
 $ poetry add unifi-controller-api
+$ poetry run python -c "from unifi_controller_api import UnifiController; print('ok')"
+ok
 ```
 
   </TabItem>
 </Tabs>
 
-Check that it imports:
-
-```sh
-$ python -c "from unifi_controller_api import UnifiController; print('ok')"
-ok
-```
+The second command checks that the package imports in the environment you installed it into.
 
 <Aside type="tip" title="Pin a version">
   The client talks to undocumented controller endpoints, and its own API is still settling before 1.0. Pin the

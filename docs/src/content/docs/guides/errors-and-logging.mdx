@@ -93,13 +93,14 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname
 
 | Level     | What you see                                                                     |
 | --------- | -------------------------------------------------------------------------------- |
-| `DEBUG`   | Sign-in steps and the username, request payloads, how responses were mapped.     |
-| `INFO`    | Each request's URL and successful sign-in.                                       |
+| `DEBUG`   | Sign-in steps and the username, and how responses were mapped to models.         |
+| `INFO`    | Each request's URL and successful sign-in. Event queries and user-group edits also log their request payloads. |
 | `WARNING` | Session renewals after a `401`, TLS verification being off, skipped data.         |
 | `ERROR`   | Failed requests and records that couldn't be mapped to a model.                  |
 
 <Aside type="caution" title="Logs contain controller data">
-  Even `INFO` lines name sites and URLs. `DEBUG` adds usernames and request payloads, and an `ERROR` for a record
-  that couldn't be mapped includes the whole record. Older releases also logged sign-in responses at `DEBUG`. Turn
-  `DEBUG` on only for a short session, on the version you're running, where the logs are allowed to hold that data.
+  Even `INFO` lines name sites and URLs, and some include request payloads. `DEBUG` adds the username. An `ERROR`
+  for a record that couldn't be mapped includes the whole record, so a Wi-Fi network that fails to map logs its
+  passphrase (`x_passphrase`). Older releases also logged sign-in responses at `DEBUG`. Keep these logs where that
+  data is allowed to go, and turn `DEBUG` on only for a short session on the version you're running.
 </Aside>

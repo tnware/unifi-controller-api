@@ -27,7 +27,8 @@ controller you can reach from your machine and permission to create a local acco
 
    Keeping the password out of the script means you can commit the script. The first four names match the
    repository's `.env.example`; add the last one if your controller's certificate comes from a private CA. Keep
-   this file out of version control.
+   this file out of version control, and install [python-dotenv](https://pypi.org/project/python-dotenv/) to load it:
+   `python -m pip install python-dotenv`.
 
    ```sh title=".env"
    UNIFI_CONTROLLER_URL=https://unifi.home.example
@@ -45,7 +46,10 @@ controller you can reach from your machine and permission to create a local acco
    ```python title="inventory.py"
    import os
 
+   from dotenv import load_dotenv
    from unifi_controller_api import UnifiController
+
+   load_dotenv()  # copies .env into os.environ; variables already set win
 
    controller = UnifiController(
        controller_url=os.environ["UNIFI_CONTROLLER_URL"],

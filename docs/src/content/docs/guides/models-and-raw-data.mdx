@@ -41,9 +41,11 @@ changes between Network application versions. Three things follow from that:
 
 - **Missing fields are `None`.** A field the controller didn't send keeps its default, which is almost always `None`.
   Check before you format or compare.
-- **Unknown fields go to `_extra_fields`.** Anything the model doesn't define is kept in a dict on the instance,
-  and `to_dict()` merges it back in. <Api name="UnifiClient" /> is the exception: it has no `_extra_fields`, so
-  unknown client fields are dropped. Use `raw=True` if you need them.
+- **Unknown fields go to `_extra_fields`.** Anything the model doesn't define is kept in a dict on the instance.
+  What `to_dict()` does with it depends on the model: devices, firewall rules, port profiles, events and alarms
+  merge it back in; sites keep it as a nested `_extra_fields` key; WLANs, networks, rogue APs and health data leave
+  it out. <Api name="UnifiClient" /> has no `_extra_fields` at all, so unknown client fields are dropped. Use
+  `raw=True` whenever every field the controller sent must survive conversion or export.
 - **Records that don't fit are skipped.** If a record lacks a field the model requires, the client logs an error and
   leaves that record out of the list rather than raising. When counts matter, compare against a `raw=True` call or
   watch the `unifi_controller_api` logger.

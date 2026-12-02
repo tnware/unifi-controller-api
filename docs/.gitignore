@@ -6,6 +6,10 @@ dist/
 node_modules/
 # logs
 npm-debug.log*
+# The repository's root .gitignore ignores Python build folders named lib/;
+# this one is source code.
+!/src/lib/
+
 # environment variables
 .env
 .env.production

@@ -132,7 +132,7 @@ Neighbouring access points the site's radios can hear, including ones that aren'
 
 ```python
 for ap in controller.get_unifi_site_rogueap("default", within_hours=6, raw=False):
-    print(f"{ap.essid or '(hidden)':<24} ch {ap.channel:<4} {ap.rssi} dBm  {ap.bssid}")
+    print(f"{ap.essid or '(hidden)':<24} ch {ap.channel:<4} {ap.signal} dBm  {ap.bssid}")
 ```
 
 <Aside>
