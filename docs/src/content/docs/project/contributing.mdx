@@ -88,11 +88,10 @@ find one, and keep credentials, cookies and response bodies out of anything you 
 Then add tests with synthetic responses that keep unknown fields and cover failures and the exact path, and add the
 method to a group in `docs/src/lib/methods.ts`.
 
-On UniFi OS, the console's app metadata can identify the Network UI's exact `uiVersion`, versioned CDN base,
-entrypoint and prefetch files. Follow that manifest rather than assuming the console's own JavaScript contains
-Network's contracts or guessing chunk filenames. Inspect resource builders and their HTTP-method owners without
-executing downloaded code. Keep a private provenance receipt of the manifest/version and asset hashes; do not
-publish the full authenticated app metadata. A UI definition remains a lead until a live operation is qualified.
+On a UniFi OS console, the app list at `/api/apps` names the exact Network UI version and where its files are
+served from. Read those files, not the console's own JavaScript or guessed file names, and don't run them. Keep a
+private note of the version and file hashes you looked at, and don't publish the app list: it needs a signed-in
+session.
 
 ## Working on the docs
 

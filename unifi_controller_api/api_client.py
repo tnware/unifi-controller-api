@@ -610,110 +610,140 @@ class UnifiController:
         return data
 
     def get_acl_rules_v2(self, site_name: str) -> List[Dict[str, Any]]:
-        """List switch ACL rule records, distinct from gateway firewall rules.
+        """List the site's switch ACL rules.
+
+        These are separate from the gateway's firewall rules.
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller records with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_collection_v2(site_name, 'acl-rules')
 
     def get_nat_rules_v2(self, site_name: str) -> List[Dict[str, Any]]:
-        """List custom NAT rules, not the gateway's complete generated NAT table.
+        """List the site's custom NAT rules.
+
+        The NAT translations the gateway sets up on its own aren't included.
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller records with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_collection_v2(site_name, 'nat')
 
     def get_static_dns_records_v2(self, site_name: str) -> List[Dict[str, Any]]:
-        """List controller-managed static DNS records, not an external DNS server's zone.
+        """List the site's static DNS records.
+
+        These are the records the UniFi gateway serves, not another DNS server's.
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller records with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_collection_v2(site_name, 'static-dns')
 
     def get_wlan_defaults_v2(self, site_name: str) -> List[Dict[str, Any]]:
-        """Read WLAN creation-default variants; this does not list configured SSIDs.
+        """List the defaults the controller uses for new Wi-Fi networks, one per variant.
+
+        The configured networks come from get_unifi_site_wlanconf().
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller records with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_collection_v2(site_name, 'wlan/defaults')
 
     def get_port_profile_defaults_v2(self, site_name: str) -> Dict[str, Any]:
-        """Read port-profile creation defaults without changing any switch port.
+        """Read the defaults the controller uses for new port profiles.
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller object with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_object_v2(site_name, 'port-profiles/defaults')
 
     def get_wlan_capabilities_v2(self, site_name: str) -> Dict[str, Any]:
-        """Read the site's WLAN capability flags without changing radio settings.
+        """Read what the site's Wi-Fi supports, as capability flags.
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller object with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_object_v2(site_name, 'wlan-capabilities')
 
     def get_wan_defaults_v2(self, site_name: str) -> Dict[str, Any]:
-        """Read WAN creation defaults, not the active WAN configuration.
+        """Read the defaults the controller uses for new WAN connections.
+
+        The configured WANs come from get_unifi_site_networkconf().
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller object with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_object_v2(site_name, 'wan/defaults')
 
     def get_wan_load_balancing_config_v2(self, site_name: str) -> Dict[str, Any]:
-        """Read the configured WAN load-balancing mode and interface records.
+        """Read the site's WAN load-balancing setup: the mode and each WAN's settings.
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller object with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_object_v2(site_name, 'wan/load-balancing/configuration')
 
     def get_wan_load_balancing_status_v2(self, site_name: str) -> Dict[str, Any]:
-        """Read WAN load-balancing status without initiating a connectivity test.
+        """Read the site's current WAN load-balancing status.
+
+        Reads what the controller reports; it doesn't run a connectivity test.
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             Raw controller object with unknown fields retained.
-            Qualified against Network 11.0.104; other versions may differ.
+
+        Note:
+            Checked against Network 11.0.104; other versions may differ.
         """
         return self._get_site_object_v2(site_name, 'wan/load-balancing/status')
 
