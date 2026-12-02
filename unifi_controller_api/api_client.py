@@ -2712,7 +2712,7 @@ class UnifiController:
             start_ms (Optional[int]): Optional start time (Unix timestamp in milliseconds).
                                      Defaults to 52 weeks before `end_ms`.
             end_ms (Optional[int]): Optional end time (Unix timestamp in milliseconds).
-                                   Defaults to the start of the current hour.
+                                   Defaults to the current time.
             mac (Optional[str]): Optional AP MAC address to filter results by. If None,
                                  fetches stats for all APs on the site.
             attributes (Optional[List[str]]): Optional list of specific attributes to retrieve.
@@ -2734,7 +2734,6 @@ class UnifiController:
 
         Note:
             Consider creating a `UnifiApStatsDaily` dataclass to model the response objects.
-            Default `end_ms` is the start of the current hour.
             The PHP library comment indicated default time range was 7 days, but the code used 52 weeks;
             this implementation follows the 52-week default for daily AP stats, matching site daily stats.
         """
@@ -2745,16 +2744,16 @@ class UnifiController:
             start_ms = end_ms - (52 * 7 * 24 * 3600 * 1000)
 
         if attributes is None:
-            attributes = ['rx_bytes', 'tx_bytes', 'time']
+            attributes = ['bytes', 'num_sta', 'time']
 
         extra_payload = {}
         if mac:
             extra_payload['mac'] = self.normalize_mac(mac)
 
         raw_results = self._get_stats(
-            "hourly.user", site_name, start_ms, end_ms, attributes, extra_payload
+            "daily.ap", site_name, start_ms, end_ms, attributes, extra_payload
         )
-        # TODO: Define UnifiClientStatsHourly dataclass and map raw_results.
+        # TODO: Define UnifiApStatsDaily dataclass and map raw_results.
         return raw_results
 
     def get_client_stats_daily(
