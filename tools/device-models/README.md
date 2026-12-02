@@ -133,6 +133,11 @@ new upstream source is never deletion authorization.
 - `name` is the published product abbreviation; `names` contains `abbreviation`,
   `fullName` and `sku`. Other existing `names` keys survive. Upstream wording changes
   are visible changes and should be reviewed, not hidden as new capabilities.
+- The SDK only reads the names (`names.fullName` becomes `model_name`). Every other
+  field, such as `adoptability` or `features`, mirrors Ubiquiti's data as published,
+  quirks included: for example, the initial refresh marks Cloud Gateway Fiber
+  (`UDMA6A8`) as `adoptable` and gives the non-PoE Switch Pro Max 48 (`USPM48`)
+  `features.poe`. Don't correct such values by hand; they change when the source does.
 - Inspect appended, updated, retained and pending entries separately. Pending is
   expected and does not make an otherwise valid partial refresh fail CI. Do not
   mistake model count for controller/firmware compatibility or CRUD qualification.
