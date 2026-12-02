@@ -1,58 +1,77 @@
-# unifi-controller-api
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tnware/unifi-controller-api/main/.github/readme/banner-dark.svg">
+    <img alt="unifi-controller-api: an unofficial Python client for local UniFi Network controllers" src="https://raw.githubusercontent.com/tnware/unifi-controller-api/main/.github/readme/banner-light.svg" width="720">
+  </picture>
+</p>
 
-A Python client library for interacting with Ubiquiti UniFi Network Controllers.
+<p align="center">
+  <a href="https://pypi.org/project/unifi-controller-api/"><img alt="PyPI - Version" src="https://img.shields.io/pypi/v/unifi-controller-api"></a>
+  <a href="https://pypi.org/project/unifi-controller-api/"><img alt="PyPI - Downloads" src="https://img.shields.io/pypi/dw/unifi-controller-api"></a>
+  <a href="https://pypi.org/project/unifi-controller-api/"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-blue"></a>
+  <a href="https://github.com/tnware/unifi-controller-api/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/tnware/unifi-controller-api/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/tnware/unifi-controller-api/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/pypi/l/unifi-controller-api"></a>
+</p>
 
-[![PyPI - Downloads](https://img.shields.io/pypi/dw/unifi-controller-api)](https://pypi.org/project/unifi-controller-api/)
-[![PyPI - Version](https://img.shields.io/pypi/v/unifi-controller-api)](https://pypi.org/project/unifi-controller-api/)
+<p align="center">
+  <a href="https://tnware.github.io/unifi-controller-api/"><strong>Documentation</strong></a> ·
+  <a href="https://tnware.github.io/unifi-controller-api/getting-started/quick-start/">Quick start</a> ·
+  <a href="https://tnware.github.io/unifi-controller-api/reference/methods/">Method index</a> ·
+  <a href="https://tnware.github.io/unifi-controller-api/api/unifi_controller_api/">API reference</a> ·
+  <a href="https://tnware.github.io/unifi-controller-api/project/changelog/">Changelog</a>
+</p>
 
-**Documentation:** <https://tnware.github.io/unifi-controller-api/>: guides, a method index with the controller
-endpoint each method calls, and the generated Python API reference.
+Script your UniFi network from Python. unifi-controller-api is an unofficial client for the UniFi Network
+controller you run yourself, on a UniFi OS console or as the self-hosted Network application. It signs in with a
+local account and calls the same API the controller's web UI uses.
 
-> **Warning:** This package is under active development and is subject to breaking changes, incomplete or incorrect documentation, etc.
+| Job | Start with | Changes state? |
+| --- | --- | --- |
+| Inventory devices and clients | `get_unifi_site_device()`, `get_unifi_site_client()` | No |
+| Read network configuration | `get_unifi_site_networkconf()`, `get_traffic_routes_v2()`, … | No |
+| Pull statistics | `get_site_stats_hourly()` and the other `get_*_stats_*()` reports | No |
+| Export to CSV or JSON | `export_csv()`, `export_json()` | No |
+| Send device commands | `locate_device()`, `restart_device()`, … | **Yes** |
+| Call an endpoint without a method | `request_json()`, `request()` | Depends on the HTTP method |
 
-## Relationship to the official UniFi API
+## Get connected
 
-Ubiquiti provides an [official UniFi API reference](https://developer.ui.com/),
-including the [UniFi Network API](https://developer.ui.com/network).
-There is substantial overlap with this library; consult the official documentation
-when choosing an API for a new integration.
-
-This project is an **unofficial local-controller client**, not Ubiquiti's official
-SDK. It currently authenticates with a local username/password and uses the
-controller's private APIs, rather than the official API-key authentication flow.
-It provides convenience methods, optional typed models, and access to additional
-controller endpoints that are not necessarily covered by the official API.
-Availability and behavior depend on the controller and Network application version.
-
-Existing methods retain their private-API behavior: an overlapping official endpoint
-does not mean that a method uses it or silently switches to it. Do not assume that
-legacy settings describe every modern policy; these may be separate resources on
-newer controllers.
-
-## Core Features
-
-*   **Structured Data Models:** Optionally parses API responses into typed Python objects (e.g., `UnifiDevice`, `UnifiSite`, `UnifiClient`, `LLDPEntry`, `UnifiWlanConf`).
-*   **Automatic Model Mapping:** Translates model codes (e.g., `U7PG2`) to friendly names ("UniFi® AC Pro AP") via the `model_name` attribute.
-*   **Convenience Methods:** Includes helpers for data export (`export_csv`, `export_json`).
-*   **Minimal Dependencies:** Requires only `requests`.
-*   **Python >= 3.9**
-
----
-
-## Installation
-
-```bash
-pip install unifi-controller-api
+```sh
+python -m pip install unifi-controller-api
 ```
 
----
+Python 3.9 or newer; the only dependency is `requests`. Use a local controller account, not a UI.com login, and keep
+its details in environment variables:
+
+```python
+import os
+
+from unifi_controller_api import UnifiController
+
+controller = UnifiController(
+    controller_url=os.environ["UNIFI_CONTROLLER_URL"],  # e.g. https://unifi.home.example
+    username=os.environ["UNIFI_USERNAME"],
+    password=os.environ["UNIFI_PASSWORD"],
+    is_udm_pro=True,  # False for the self-hosted Network application
+    verify_ssl=os.environ.get("UNIFI_CA_BUNDLE", True),  # True, or the path to your CA bundle
+    request_timeout=30,
+)
+```
+
+The client signs in straight away and keeps one session for every later call. Keep TLS verification on; for a
+private certificate, pass the CA bundle that signed it.
+[Connecting to a controller](https://tnware.github.io/unifi-controller-api/getting-started/connecting/) covers
+console types, accounts and certificates.
+
+Every snippet below uses this `controller` and the site named `default`. Methods return the controller's JSON as
+dicts; those that take `raw=False` return typed models instead.
 
 ## Use with an AI agent
 
 The repository ships an [Agent Skills](https://agentskills.io/)-compatible
-[skill](skills/unifi-controller-api/SKILL.md) that tells an agent how to install the
-package, connect and read safely, with a guarded read-only example. Paste this prompt
-into your agent:
+[skill](https://github.com/tnware/unifi-controller-api/blob/main/skills/unifi-controller-api/SKILL.md) that tells an
+agent how to install the package, connect and read safely, with a guarded read-only example. Paste this prompt into
+your agent:
 
 ```text
 Help me set up or use the unifi-controller-api Python package with my UniFi controller.
@@ -63,155 +82,117 @@ Keep TLS verification enabled, never ask me to paste passwords into chat, and ma
 changes to my controller or network without separate approval.
 ```
 
-To pin a tag or commit, replace `main` in the URL. Installing the skill doesn't install
-the package or grant network access; review the skill and its scripts before running them.
+To pin a tag or commit, replace `main` in the URL. Installing the skill doesn't install the package or grant network
+access; review the skill and its scripts before running them.
 
----
+## What you can do with it
 
-## Quick Start
-
-The example below matches this source checkout. Older published artifacts may
-lack newer arguments such as `request_timeout`; inspect the installed interface
-or use the skill's guarded compatibility example before connecting.
+### Inventory devices and clients
 
 ```python
-from unifi_controller_api import UnifiController
+for d in controller.get_unifi_site_device("default", detailed=True, raw=False):
+    print(d.name, d.model_name, d.ip, f"{len(d.lldp_info)} LLDP neighbours")
 
-# 1. Initialize & Authenticate
-controller = UnifiController(
-    controller_url="https://<CONTROLLER_IP_OR_HOSTNAME>", # Use :443 for UniFi OS, :8443 for legacy
-    username="<LOCAL_ADMIN_USER>",
-    password="<PASSWORD>",
-    is_udm_pro=True, # Set True for UniFi OS devices (UDM, Cloud Key Gen2+), False for legacy software/hardware controllers
-    verify_ssl=True, # Recommended; use a trusted CA bundle path for private certificates
-    auto_model_mapping=True, # Optional: Attempt to map device model codes to friendly names
-    model_db_path=None, # Optional: Path to a custom model database file
-    auth_retry_enabled=True, # Optional: Enable automatic retries on authentication failure
-    auth_retry_count=3, # Optional: Number of authentication retries
-    auth_retry_delay=5, # Optional: Delay in seconds between authentication retries
-    request_timeout=30 # Optional: Timeout in seconds for controller HTTP requests
-)
-
-# 2. Fetch Data (Example: Devices for the 'default' site)
-site_name = "default" # Use the internal site name
-try:
-    devices = controller.get_unifi_site_device(site_name=site_name, detailed=True, raw=False)
-
-    # 3. Use the Typed Data
-    for device in devices:
-        print(f"- {device.name} ({device.model_name}): {device.ip} / {device.mac}")
-        if device.lldp_info:
-            print(f"  LLDP: {len(device.lldp_info)} neighbors")
-
-except Exception:
-    # Exception strings can include controller-reflected data and private URLs.
-    print("Device discovery failed; inspect only approved, sanitized diagnostics.")
-
-# Other available methods:
-# sites = controller.get_unifi_site(include_health=False)
-# clients = controller.get_unifi_site_client(site_name)
-# wlans = controller.get_unifi_site_wlanconf(site_name)
-# alarms = controller.get_unifi_site_alarm(site_name)
-# events = controller.get_unifi_site_event(site_name)
-# rogue_aps = controller.get_unifi_site_rogueap(site_name)
-# networks = controller.get_unifi_site_networkconf(site_name)
-# firewall_rules = controller.get_unifi_site_firewallrule(site_name)
-# report = controller.devices_report(site_names=['site1', 'site2'])
-
-# Exporting data:
-# from unifi_controller_api.export import export_csv, export_json
-# if devices:
-#     export_csv(devices, "devices.csv")
-#     export_json(devices, "devices.json")
+for c in controller.get_unifi_site_client("default", raw=False):
+    print(c.hostname or c.mac, c.ip, "wired" if c.is_wired else "wireless")
 ```
 
----
+`model_name` turns model codes into product names (`U7PRO` is "Access Point WiFi 7 Pro").
+Guides: [Sites and devices](https://tnware.github.io/unifi-controller-api/guides/sites-and-devices/) ·
+[Clients](https://tnware.github.io/unifi-controller-api/guides/clients/)
 
-## Connectivity Notes
-
-*   Requires direct network access to the controller.
-*   The `controller_url` should include the scheme (https) and port (e.g., `https://192.168.1.1:443` for UniFi OS, `https://unifi.example.com:8443` for older software controllers).
-*   Requires direct network access to the controller.
-*   Uses **HTTPS port 443** by default for UniFi OS devices (UDM, Cloud Key Gen2+).
-*   Uses **HTTPS port 8443** by default for legacy controllers (Software, Cloud Key Gen1).
-*   Requires a **local controller account**, not a UniFi Cloud/SSO account.
-*   Set `is_udm_pro=True` when connecting to UniFi OS based controllers (like UDM Pro, UDM SE, Cloud Key Gen2 Plus running UniFi OS). Set to `False` for software-based controllers or older Cloud Keys not running UniFi OS.
-*   For `verify_ssl`, keep `True` for a normally trusted certificate, or provide an approved CA bundle path for a private CA. `False` disables certificate verification and is not a safe setup default.
-*   `auto_model_mapping` (default `True`) automatically translates device model codes (e.g., "U7PG2") to human-readable names (e.g., "UniFi AC Pro AP").
-*   `auth_retry_enabled` (default `True`) allows the client to automatically retry authentication on failure, useful for temporary network issues.
-
----
-
-## Firewall Rules
-
-Firewall rule support follows the same raw/typed pattern as the rest of the client:
+### Read network configuration
 
 ```python
-rules = controller.get_unifi_site_firewallrule("default", raw=False)
-for rule in rules:
-    print(rule.name, rule.ruleset, rule.action, rule.protocol, rule.dst_port)
+for net in controller.get_unifi_site_networkconf("default", raw=False):
+    print(net.name, net.purpose, net.ip_subnet, net.vlan)
+
+routes = controller.get_traffic_routes_v2("default")
+nat_rules = controller.get_nat_rules_v2("default")
 ```
 
-Mutating helpers are available for callers that deliberately want to manage rules:
+Wi-Fi networks, port profiles, firewall and traffic rules, QoS, content filtering, switch ACLs, static DNS and WAN
+load balancing each have a reader. None of them change anything.
+Guide: [Network configuration](https://tnware.github.io/unifi-controller-api/guides/network-configuration/)
+
+### Pull statistics
 
 ```python
-controller.create_unifi_site_firewallrule(
-    "default",
-    {
-        "name": "Block example traffic",
-        "enabled": True,
-        "action": "drop",
-        "ruleset": "WAN_OUT",
-        "protocol": "tcp",
-        "dst_port": "25",
-    },
-)
+import time
+
+day_ago_ms = int(time.time() * 1000) - 24 * 60 * 60 * 1000
+for row in controller.get_site_stats_hourly("default", start_ms=day_ago_ms):
+    print(row["time"], row.get("num_sta"), row.get("bytes"))
 ```
 
-> **Caution:** Firewall rule endpoints are private UniFi Network APIs. Valid fields,
-> rule index conventions, and controller-side validation can vary across UniFi
-> Network versions. Prefer read-only listing first, keep writes explicit, and inspect
-> `UnifiAPIError.response_json` when the controller rejects a payload.
+Five-minute, hourly, daily and monthly reports for sites, access points, clients and gateways, plus speed tests and
+DPI. Guide: [Statistics](https://tnware.github.io/unifi-controller-api/guides/statistics/)
 
----
-
-## Data Models
-
-The library automatically maps JSON API responses to Python data classes located in `unifi_controller_api.models`. Key models include:
-
-*   `UnifiSite`: Represents a controller site.
-*   `UnifiDevice`: Represents a network device (AP, Switch, Gateway).
-*   `LLDPEntry`: Holds LLDP neighbor details (nested within `UnifiDevice`).
-*   `UnifiClient`: Represents a connected client (wired or wireless).
-*   `UnifiWlanConf`: Represents a Wireless LAN configuration.
-*   `UnifiNetworkConf`: Represents a Network configuration.
-*   `UnifiFirewallRule`: Represents a firewall rule.
-*   `UnifiAlarm`: Represents a controller alarm.
-*   `UnifiEvent`: Represents a controller event.
-*   `UnifiRogueAp`: Represents a detected rogue access point.
-
-Use standard object attribute access (e.g., `device.ip`, `site.desc`) to work with the data.
-
----
-
-## Logging
-
-Uses standard Python `logging`. Start with ordinary informational logging:
+### Export to CSV or JSON
 
 ```python
-import logging
-logging.basicConfig(level=logging.INFO)
-logging.getLogger("unifi_controller_api").setLevel(logging.INFO)
+from unifi_controller_api import export_csv, export_json
+
+devices = controller.get_unifi_site_device("default", detailed=True, raw=False)
+export_csv(devices, "devices.csv", fields=["name", "model_name", "ip", "mac", "version"])
+export_json(devices, "devices.json")
 ```
 
-Review the installed version's logging before enabling DEBUG: older releases can
-log authentication payloads, and error messages can include controller responses
-or private URLs. Even INFO output can identify sites/devices. For agent setup,
-prefer the skill's guarded example, which suppresses SDK logs while credentials
-and responses are in scope and emits only an allowlisted summary.
+Wi-Fi passphrases and device keys are masked when you export models.
+Guide: [Exporting data](https://tnware.github.io/unifi-controller-api/guides/exporting/)
 
----
+### Send device commands
 
-## Disclaimer
+> [!WARNING]
+> These calls change controller state and act on real hardware straight away. Try a new script on one device first.
 
-This is an unofficial library using APIs that may change without notice. Not affiliated with Ubiquiti Inc. Use at your own risk.
+```python
+controller.locate_device("default", "f4:e2:c6:00:00:01")  # flash the LED
+controller.restart_device("default", "f4:e2:c6:00:00:01")
+controller.power_cycle_switch_port("default", switch_mac="f4:e2:c6:12:34:56", port_index=7)
+```
+
+Client actions (block, reconnect, rename) and firewall rule changes work the same way.
+Guides: [Device commands](https://tnware.github.io/unifi-controller-api/guides/device-commands/) ·
+[Clients](https://tnware.github.io/unifi-controller-api/guides/clients/#changing-clients) ·
+[Firewall rules](https://tnware.github.io/unifi-controller-api/guides/firewall-rules/)
+
+### Call an endpoint without a method
+
+```python
+policies = controller.request_json("GET", "/v2/api/site/default/content-filtering")
+```
+
+`request()` and `request_json()` send any request through the signed-in session, with the same timeouts and session
+renewal. The path is the same on both kinds of controller. A `POST`, `PUT` or `DELETE` sent this way changes
+controller state like any other write.
+Guide: [Calling other endpoints](https://tnware.github.io/unifi-controller-api/guides/other-endpoints/)
+
+## Relationship to the official UniFi API
+
+Ubiquiti publishes an [official UniFi API](https://developer.ui.com/), including the
+[UniFi Network API](https://developer.ui.com/network), which uses API keys and is documented and supported. This
+library is unofficial: it signs in with a local account and uses the controller's private endpoints, which can reach
+data and actions the official API doesn't offer but can change in any Network application release. What is
+available depends on your controller version.
+[Official UniFi API](https://tnware.github.io/unifi-controller-api/project/official-api/) explains when to use which.
+
+## Documentation
+
+| Page | What's there |
+| --- | --- |
+| [Quick start](https://tnware.github.io/unifi-controller-api/getting-started/quick-start/) | From an empty environment to a device list |
+| [Method index](https://tnware.github.io/unifi-controller-api/reference/methods/) | Every method, the endpoint it calls and whether it changes anything |
+| [Typed models or raw dicts](https://tnware.github.io/unifi-controller-api/guides/models-and-raw-data/) | What `raw=False` returns and what the models leave out |
+| [Errors and logging](https://tnware.github.io/unifi-controller-api/guides/errors-and-logging/) | Exception types, controller error payloads and what the logs contain |
+| [Python API reference](https://tnware.github.io/unifi-controller-api/api/unifi_controller_api/) | Every class, method and model, generated from the docstrings |
+| [Changelog](https://tnware.github.io/unifi-controller-api/project/changelog/) | Release history; the package is pre-1.0, so read it before upgrading |
+| [llms.txt](https://tnware.github.io/unifi-controller-api/llms.txt) | These docs as plain text for language models |
+
+## License
+
+[MIT](https://github.com/tnware/unifi-controller-api/blob/main/LICENSE). Issues and pull requests are welcome; see
+[Contributing](https://tnware.github.io/unifi-controller-api/project/contributing/).
+
+unifi-controller-api is an independent open-source project. It is not affiliated with or endorsed by Ubiquiti Inc.
+UniFi is a trademark of Ubiquiti Inc. The private API it uses can change without notice; use it at your own risk.
