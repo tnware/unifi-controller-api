@@ -43,6 +43,10 @@ IDENTIFIERS: Dict[str, Any] = {
     "wlan_id": "5f0000000000000000000007",
     "route_id": "5f0000000000000000000008",
     "firewall_rule_id": "5f0000000000000000000009",
+    "rule_id": "5f0000000000000000000010",
+    "rule_ids": ["5f0000000000000000000010"],
+    "policy_id": "5f0000000000000000000011",
+    "profile_id": "5f0000000000000000000012",
     "url": ORIGIN + "/api/self",
     # request()/request_json(): a real verb and path, so the sweep reaches the transport.
     "method": "GET",

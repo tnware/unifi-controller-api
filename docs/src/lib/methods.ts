@@ -13,7 +13,7 @@ import { readFile } from 'node:fs/promises';
 import { CLIENT_CLASS, getScope } from './api';
 import { hrefForPath, summaryForPath } from 'starlight-pydocs/render';
 
-export type Effect = 'read' | 'write' | 'local';
+export type Effect = 'read' | 'write' | 'destructive' | 'local';
 
 export interface MethodEntry {
   name: string;
@@ -208,6 +208,22 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
     ],
   },
   {
+    id: 'configuration-commands',
+    label: 'Configuration changes',
+    guide: 'guides/configuration-lifecycle/',
+    names: [
+      'create_qos_rule_v2',
+      'update_qos_rule_v2',
+      'delete_qos_rules_v2',
+      'create_content_filtering_policy_v2',
+      'update_content_filtering_policy_v2',
+      'delete_content_filtering_policy_v2',
+      'create_port_profile',
+      'update_port_profile',
+      'delete_port_profile',
+    ],
+  },
+  {
     id: 'firewall',
     label: 'Firewall',
     guide: 'guides/firewall-rules/',
@@ -270,6 +286,7 @@ const READ_EXTRA = new Set(['authenticate', 'devices_report']);
 
 function effectOf(name: string): Effect {
   if (LOCAL.has(name)) return 'local';
+  if (/^(delete|forget)_/.test(name)) return 'destructive';
   if (READ_EXTRA.has(name)) return 'read';
   if (/^(get|list|count|invoke_get)_/.test(name)) return 'read';
   return 'write';
@@ -289,18 +306,22 @@ function normaliseEndpoint(path: string): string {
 /** HTTP verbs and endpoints a method calls, read from its source. */
 function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   const verbs = new Set<string>();
-  for (const m of body.matchAll(/method="(GET|POST|PUT|DELETE|PATCH)"|_invoke_api_call\(\s*"(GET|POST|PUT|DELETE|PATCH)"/g)) {
+  for (const m of body.matchAll(/method=['"](GET|POST|PUT|DELETE|PATCH)['"]|(?:_invoke_api_call|request(?:_json)?)\(\s*['"](GET|POST|PUT|DELETE|PATCH)['"]/g)) {
     verbs.add(m[1] ?? m[2]);
   }
   if (/\binvoke_get_rest_api_call\(/.test(body)) verbs.add('GET');
   if (/\bsession\.post\(/.test(body)) verbs.add('POST');
+  if (/\bself\._delete_configuration_resource\(/.test(body)) verbs.add('DELETE');
 
   const endpoints = new Set<string>();
   // The additive V2 helpers pass literal resource names into a shared path
   // builder. Read those arguments from source instead of keeping a second URL map.
-  for (const m of body.matchAll(/_(?:get_site_collection|get_site_object|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"]/g)) {
-    verbs.add('GET');
-    endpoints.add(`/v2/api/site/{site_name}/${m[1]}`);
+  for (const m of body.matchAll(/_(get_site_collection|get_site_object|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"]\s*\)(?:\s*\+\s*f['"]([^'"]*)['"])?/g)) {
+    if (m[1] !== 'site_resource_path') verbs.add('GET');
+    endpoints.add(`/v2/api/site/{site_name}/${m[2]}${m[3] ?? ''}`);
+  }
+  for (const m of body.matchAll(/f['"](\/(?:api|v2)\/[^'"]+)['"]/g)) {
+    endpoints.add(normaliseEndpoint(m[1]));
   }
   for (const m of body.matchAll(BASE_PREFIX)) {
     const path = m[1] === '' && m[2] ? m[2] : m[1];

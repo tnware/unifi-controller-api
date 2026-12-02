@@ -154,8 +154,9 @@ export default defineConfig({
           items: [
             { slug: 'guides/models-and-raw-data' },
             { slug: 'guides/sites-and-devices' },
-            { slug: 'guides/clients' },
+            { slug: 'guides/clients', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/network-configuration' },
+            { slug: 'guides/configuration-lifecycle', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/other-endpoints' },
             { slug: 'guides/firewall-rules', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/statistics' },

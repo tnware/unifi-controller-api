@@ -17,10 +17,16 @@ endpoint the method calls and whether it changes controller state. Method names 
   the docs build fails.
 </Aside>
 
-The "changes controller state" marks come from method names: `get_`, `list_` and `count_` methods count as
-reads. That is a guide, not a guarantee. Some reads are sent as `POST` to command endpoints, and the controller,
-not the method name, decides what a call does. Check a method's endpoint and docstring before running it against a
-network people depend on.
+State-change labels use one convention across this index:
+
+- **Changes controller state**: a configuration edit or controller command.
+- **Destructive: deletes controller data**: a `delete_` or `forget_` operation, including deletion sent as `POST`.
+- **Can change or delete controller data**: the generic `request()` and `request_json()` transports; the caller chooses the operation.
+- **Runs locally**: client-side work rather than a controller change.
+
+Classification comes from method names, not the HTTP verb: `get_`, `list_` and `count_` methods count as reads.
+That is a guide, not an authorization or safety guarantee. Some reads use `POST`, and non-deleting writes can still
+interrupt connectivity. Check the endpoint and docstring before running against a network people depend on.
 
 Path segments in braces are method arguments. `[/{id}]` marks an optional trailing ID: pass one to fetch a single
 object instead of the whole collection.
@@ -52,6 +58,10 @@ object instead of the whole collection.
 ## Network configuration
 
 <MethodGroup id="network" />
+
+## Configuration changes
+
+<MethodGroup id="configuration-commands" />
 
 ## Firewall
 
