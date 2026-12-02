@@ -1,0 +1,96 @@
+---
+title: Wi-Fi diagnostics
+description: Read radio statistics, connection history and the roaming graph without starting scans or reconnecting clients.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import MethodGroup from '../../../components/MethodGroup.astro';
+
+These methods read information the controller has already collected. They don't start scans, change channels,
+reconnect clients or change network settings. `site_name` is the site's internal name, such as `default`.
+
+## Radio and connection statistics
+
+<Api name="UnifiController.get_wifi_radio_statistics_v2" /> returns a dict with `radio_details` and any other fields
+the controller sends. <Api name="UnifiController.get_wifi_connectivity_statistics_v2" /> reads site-wide connection
+statistics across all access points, clients and bands, keeping attempts, latencies, event groups and other fields
+in the returned dict.
+
+Both take a start and end in **Unix milliseconds**, not seconds. The end must be at or after the start:
+
+```python
+from time import time
+
+end_ms = int(time() * 1000)
+start_ms = end_ms - 60 * 60 * 1000
+radios = controller.get_wifi_radio_statistics_v2("default", start_ms, end_ms)
+connections = controller.get_wifi_connectivity_statistics_v2("default", start_ms, end_ms)
+print(f"{len(radios.get('radio_details', []))} radio records")
+```
+
+For network configuration with its current statistics, see
+[Configuration with statistics](/unifi-controller-api/guides/network-configuration/#configuration-with-statistics).
+
+## Connectivity events
+
+<Api name="UnifiController.get_wifi_connectivity_events_v2" /> sends a history query and returns one page. The
+controller uses **POST** for this read; it doesn't create events. The client sends the query dict as given, without
+adding filters, converting units or fetching more pages.
+
+```python
+query = {
+    "timestampFrom": start_ms,
+    "timestampTo": end_ms,
+    "pageNumber": 0,
+    "pageSize": 25,
+    "eventTypes": ["SUCCESS_ROAMING", "FAILED_ROAMING", "FAILED_CONNECTION"],
+    "wlanIds": [],
+    "clientMacs": [],
+    "clientGroups": [],
+    "clientVendors": [],
+    "sourceDeviceMacs": [],
+    "destinationDeviceMacs": [],
+    "deviceTags": [],
+    "sourceRadioBands": [],
+    "destinationRadioBands": [],
+    "sourceChannelWidths": [],
+    "destinationChannelWidths": [],
+    "sourceSignalMin": -120,
+    "sourceSignalMax": 0,
+    "destinationSignalMin": -120,
+    "destinationSignalMax": 0,
+    "fastRoaming": False,
+    "triggeredByRoamingAssistant": False,
+    "triggeredByMinimalRssi": False,
+}
+page = controller.get_wifi_connectivity_events_v2("default", query)
+print(f"{len(page.get('data', []))} events on this page")
+```
+
+`timestampFrom` and `timestampTo` are Unix milliseconds. `pageNumber` is zero-based. The response keeps `data`,
+`total_element_count`, `total_page_count`, `last_event_cursor` and any other fields together. Read those fields
+rather than assuming the page contains the whole time window; the client doesn't hide pagination or manage the
+cursor for you. Event records can describe successful roaming, failed roaming or failed connections.
+
+## Roaming graph
+
+<Api name="UnifiController.get_wifi_roaming_topology_v2" /> takes the same connectivity-filter dict and returns the
+controller's object with `edges`, `vertices` and any other fields. This is also a read sent as POST:
+
+```python
+graph = controller.get_wifi_roaming_topology_v2("default", query)
+print(f"{len(graph.get('edges', []))} roaming links")
+```
+
+The graph describes roaming history in the selected time window. It isn't the physical switch/network topology
+and doesn't initiate a roam.
+
+<Aside type="caution" title="History can identify clients">
+  Events and graph vertices can contain client names, addresses and device identifiers. Select the fields you need
+  rather than printing or logging whole results. Like other raw readers, these methods keep unknown fields.
+</Aside>
+
+## Methods
+
+<MethodGroup id="wifi-diagnostics" />

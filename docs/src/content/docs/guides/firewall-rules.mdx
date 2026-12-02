@@ -1,20 +1,47 @@
 ---
 title: Firewall rules
-description: List, create, update and delete legacy firewall rules, and diagnose rejected payloads.
+description: Read zone-based firewall policies and zones, and list, create, update and delete firewall rules.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 import Api from '../../../components/Api.astro';
 import Endpoint from '../../../components/Endpoint.astro';
 
+## Zone-based policies and zones
+
+Zone-based firewall policies and zones are stored separately from the [firewall rules](#firewall-rules) below.
+These readers return the controller's dicts, unknown fields included, and don't change policies or network
+assignments:
+
+- <Api name="UnifiController.get_firewall_policies_v2" /> lists policies with their source/destination selectors
+  and ordering fields.
+- <Api name="UnifiController.get_firewall_policy_defaults_v2" /> returns a dict of defaults for a new policy.
+- <Api name="UnifiController.get_firewall_zones_v2" /> lists zones and their network assignments.
+- <Api name="UnifiController.get_firewall_zone_defaults_v2" /> returns a list of default zones, not a single object.
+- <Api name="UnifiController.get_firewall_zone_matrix_v2" /> returns a list of matrix rows, each with its own `data`
+  list. It's the controller's policy summary, not proof that a particular connection can pass.
+
+```python
+policies = controller.get_firewall_policies_v2("default")
+zones = controller.get_firewall_zones_v2("default")
+print(f"{len(policies)} policies across {len(zones)} zones")
+```
+
+These methods only read, and the firewall rule methods below don't change zone-based policies.
+
+Policies also carry usage counters, `hits` and `last_hit`, that change as traffic matches them. Leave those out when
+you compare policies to spot configuration changes.
+
+## Firewall rules
+
 The firewall rule methods work on the controller's rule collection at
 <Endpoint method="GET" path="/api/s/{site_name}/rest/firewallrule[/{id}]" />. They are the only configuration you
 can both read and write with typed models.
 
-<Aside type="caution" title="Legacy rules only">
-  Newer Network application versions manage traffic with zone-based firewall policies, stored separately from these
-  rules. An empty or short rule list doesn't mean the site has no policies. Field names, valid values and how
-  `rule_index` is assigned also vary between versions, so read before you write.
+<Aside type="caution" title="Rules, not policies">
+  Zone-based firewall policies are stored separately from these rules, so an empty or short rule list doesn't mean
+  the site has no policies. Field names, valid values and how `rule_index` is assigned vary between Network
+  versions, so read before you write.
 </Aside>
 
 ## Read the rules

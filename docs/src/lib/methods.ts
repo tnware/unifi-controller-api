@@ -13,7 +13,7 @@ import { readFile } from 'node:fs/promises';
 import { CLIENT_CLASS, getScope } from './api';
 import { hrefForPath, summaryForPath } from 'starlight-pydocs/render';
 
-export type Effect = 'read' | 'write' | 'local';
+export type Effect = 'read' | 'write' | 'destructive' | 'local';
 
 export interface MethodEntry {
   name: string;
@@ -185,6 +185,8 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
     names: [
       'get_unifi_site_wlanconf',
       'get_unifi_site_networkconf',
+      'get_wlan_enriched_configuration_v2',
+      'get_wan_enriched_configuration_v2',
       'get_unifi_site_portconf',
       'get_wlan_groups',
       'get_port_forwarding_rules',
@@ -208,6 +210,22 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
     ],
   },
   {
+    id: 'configuration-commands',
+    label: 'Configuration changes',
+    guide: 'guides/configuration-changes/',
+    names: [
+      'create_qos_rule_v2',
+      'update_qos_rule_v2',
+      'delete_qos_rules_v2',
+      'create_content_filtering_policy_v2',
+      'update_content_filtering_policy_v2',
+      'delete_content_filtering_policy_v2',
+      'create_port_profile',
+      'update_port_profile',
+      'delete_port_profile',
+    ],
+  },
+  {
     id: 'firewall',
     label: 'Firewall',
     guide: 'guides/firewall-rules/',
@@ -218,6 +236,22 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'delete_unifi_site_firewallrule',
       'get_firewall_rules',
       'get_firewall_groups',
+      'get_firewall_policies_v2',
+      'get_firewall_policy_defaults_v2',
+      'get_firewall_zones_v2',
+      'get_firewall_zone_defaults_v2',
+      'get_firewall_zone_matrix_v2',
+    ],
+  },
+  {
+    id: 'wifi-diagnostics',
+    label: 'Wi-Fi diagnostics',
+    guide: 'guides/wifi-diagnostics/',
+    names: [
+      'get_wifi_radio_statistics_v2',
+      'get_wifi_connectivity_statistics_v2',
+      'get_wifi_connectivity_events_v2',
+      'get_wifi_roaming_topology_v2',
     ],
   },
   {
@@ -270,6 +304,7 @@ const READ_EXTRA = new Set(['authenticate', 'devices_report']);
 
 function effectOf(name: string): Effect {
   if (LOCAL.has(name)) return 'local';
+  if (/^(delete|forget)_/.test(name)) return 'destructive';
   if (READ_EXTRA.has(name)) return 'read';
   if (/^(get|list|count|invoke_get)_/.test(name)) return 'read';
   return 'write';
@@ -289,7 +324,7 @@ function normaliseEndpoint(path: string): string {
 /** HTTP verbs and endpoints a method calls, read from its source. */
 function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   const verbs = new Set<string>();
-  for (const m of body.matchAll(/method="(GET|POST|PUT|DELETE|PATCH)"|_invoke_api_call\(\s*"(GET|POST|PUT|DELETE|PATCH)"/g)) {
+  for (const m of body.matchAll(/method=['"](GET|POST|PUT|DELETE|PATCH)['"]|(?:_invoke_api_call|request(?:_json)?|_send_deletion)\(\s*['"](GET|POST|PUT|DELETE|PATCH)['"]/g)) {
     verbs.add(m[1] ?? m[2]);
   }
   if (/\binvoke_get_rest_api_call\(/.test(body)) verbs.add('GET');
@@ -298,9 +333,14 @@ function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   const endpoints = new Set<string>();
   // The additive V2 helpers pass literal resource names into a shared path
   // builder. Read those arguments from source instead of keeping a second URL map.
-  for (const m of body.matchAll(/_(?:get_site_collection|get_site_object|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"]/g)) {
-    verbs.add('GET');
-    endpoints.add(`/v2/api/site/{site_name}/${m[1]}`);
+  for (const m of body.matchAll(/_(get_site_collection|get_site_object|query_site_object|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"](?:\s*\)(?:\s*\+\s*f['"]([^'"]*)['"])?|(?=\s*,))/g)) {
+    if (m[1] === 'query_site_object') verbs.add('POST');
+    else if (m[1] !== 'site_resource_path') verbs.add('GET');
+    endpoints.add(`/v2/api/site/{site_name}/${m[2]}${m[3] ?? ''}`);
+  }
+  // Paths built inline as `path = f'/api/...'`; other f-strings (URL rewrites and the like) aren't endpoints.
+  for (const m of body.matchAll(/\bpath\s*=\s*f['"](\/(?:api|v2)\/[^'"]+)['"]/g)) {
+    endpoints.add(normaliseEndpoint(m[1]));
   }
   for (const m of body.matchAll(BASE_PREFIX)) {
     const path = m[1] === '' && m[2] ? m[2] : m[1];

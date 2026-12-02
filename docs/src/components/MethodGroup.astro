@@ -58,10 +58,16 @@ const guideHref = group.guide ? `${import.meta.env.BASE_URL}${group.guide}` : un
           </div>
           <p class="summary">
             {m.summary}
-            {m.effect === 'write' && (
+            {(m.effect === 'write' || m.effect === 'destructive') && (
               <>
                 {' '}
-                <span class="effect">{['request', 'request_json'].includes(m.name) ? 'Can change controller state' : 'Changes controller state'}</span>
+                <span class:list={['effect', { 'effect--destructive': m.effect === 'destructive' }]}>
+                  {m.effect === 'destructive'
+                    ? 'Deletes controller data'
+                    : ['request', 'request_json'].includes(m.name)
+                      ? 'Can change or delete controller data'
+                      : 'Changes controller state'}
+                </span>
               </>
             )}
             {m.effect === 'local' && (
@@ -105,6 +111,9 @@ const guideHref = group.guide ? `${import.meta.env.BASE_URL}${group.guide}` : un
   }
   li[data-effect='write'] {
     box-shadow: inset 2px 0 0 color-mix(in srgb, var(--uc-pending) 70%, transparent);
+  }
+  li[data-effect='destructive'] {
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--uc-offline) 70%, transparent);
   }
   .head {
     display: flex;
@@ -168,6 +177,12 @@ const guideHref = group.guide ? `${import.meta.env.BASE_URL}${group.guide}` : un
     height: 0.45rem;
     border-radius: 50%;
     background: var(--uc-pending);
+  }
+  .effect--destructive {
+    color: var(--sl-color-red-high);
+  }
+  .effect--destructive::before {
+    background: var(--uc-offline);
   }
   .effect--local {
     color: var(--sl-color-gray-3);

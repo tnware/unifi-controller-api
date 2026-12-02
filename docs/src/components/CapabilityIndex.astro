@@ -12,6 +12,7 @@ const rows = catalog.map((g) => ({
   ...g,
   reads: g.methods.filter((m) => m.effect === 'read').length,
   writes: g.methods.filter((m) => m.effect === 'write').length,
+  destructive: g.methods.filter((m) => m.effect === 'destructive').length,
   local: g.methods.filter((m) => m.effect === 'local').length,
 }));
 ---
@@ -39,6 +40,11 @@ const rows = catalog.map((g) => ({
               {g.writes > 0 && (
                 <span class="count count--write">
                   {g.writes} {g.writes === 1 ? 'write' : 'writes'}
+                </span>
+              )}
+              {g.destructive > 0 && (
+                <span class="count count--destructive">
+                  {g.destructive} {g.destructive === 1 ? 'delete' : 'deletes'}
                 </span>
               )}
               {g.local > 0 && <span class="count count--local">{g.local} local</span>}
@@ -131,5 +137,8 @@ const rows = catalog.map((g) => ({
   }
   .count--write::before {
     background: var(--uc-pending);
+  }
+  .count--destructive::before {
+    background: var(--uc-offline);
   }
 </style>

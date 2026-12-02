@@ -17,10 +17,16 @@ endpoint the method calls and whether it changes controller state. Method names 
   the docs build fails.
 </Aside>
 
-The "changes controller state" marks come from method names: `get_`, `list_` and `count_` methods count as
-reads. That is a guide, not a guarantee. Some reads are sent as `POST` to command endpoints, and the controller,
-not the method name, decides what a call does. Check a method's endpoint and docstring before running it against a
-network people depend on.
+Methods that do more than read carry a mark:
+
+- **Changes controller state**: the method edits configuration or sends a command.
+- **Deletes controller data**: a `delete_` or `forget_` method. Some send the delete as a `POST`.
+- **Can change or delete controller data**: `request()` and `request_json()`, which send whatever you pass.
+- **Runs locally**: the method doesn't call the controller.
+
+The marks come from method names: `get_`, `list_` and `count_` methods count as reads. That is a guide, not a
+guarantee. Some reads are sent as `POST` to command endpoints, and a change that deletes nothing can still cut a
+device off. Check a method's endpoint and docstring before running it against a network people depend on.
 
 Path segments in braces are method arguments. `[/{id}]` marks an optional trailing ID: pass one to fetch a single
 object instead of the whole collection.
@@ -53,9 +59,17 @@ object instead of the whole collection.
 
 <MethodGroup id="network" />
 
+## Configuration changes
+
+<MethodGroup id="configuration-commands" />
+
 ## Firewall
 
 <MethodGroup id="firewall" />
+
+## Wi-Fi diagnostics
+
+<MethodGroup id="wifi-diagnostics" />
 
 ## Events and alarms
 

@@ -31,9 +31,9 @@ API doesn't offer yet, or when you already have scripts built on it.
 
 - **Methods don't switch APIs.** When the official API gains an endpoint that matches one of this library's
   methods, the method keeps calling the private endpoint. Nothing changes under you.
-- **Old settings aren't the whole picture.** Newer controllers keep some configuration, such as zone-based firewall
-  policies, in resources that the older endpoints don't return. An empty result from a legacy endpoint isn't proof
-  that nothing is configured.
+- **One endpoint isn't the whole picture.** Some configuration, such as zone-based firewall policies, lives in
+  resources that other endpoints don't return. An empty firewall rule list isn't proof that nothing is
+  configured.
 
 <Aside>
   unifi-controller-api is an independent open-source project, not affiliated with or endorsed by Ubiquiti.

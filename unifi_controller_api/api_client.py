@@ -522,9 +522,13 @@ class UnifiController:
         return data
 
     @staticmethod
-    def _site_resource_path_v2(site_name: str, resource: str) -> str:
+    def _validate_site_name(site_name: str) -> None:
         if not isinstance(site_name, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', site_name):
             raise ValueError("Expected an exact internal site name")
+
+    @staticmethod
+    def _site_resource_path_v2(site_name: str, resource: str) -> str:
+        UnifiController._validate_site_name(site_name)
         return f'/v2/api/site/{site_name}/{resource}'
 
     def _get_site_collection_v2(self, site_name: str, resource: str) -> List[Dict[str, Any]]:
@@ -539,7 +543,7 @@ class UnifiController:
         These are separate from the content-filtering switches in the site settings.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             Raw policy records with all unknown fields retained. Empty lists are valid.
@@ -552,7 +556,7 @@ class UnifiController:
         Traffic rules are separate from firewall rules; this only reads traffic rules.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             Raw rule records unchanged; empty lists are valid.
@@ -565,7 +569,7 @@ class UnifiController:
         These are separate from the static routes returned by get_static_routes().
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             Raw traffic-route records with destination selectors retained.
@@ -578,7 +582,7 @@ class UnifiController:
         An empty list is a valid answer.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             Raw rule records unchanged; no bandwidth conversions are applied.
@@ -591,7 +595,7 @@ class UnifiController:
         Reads results only; it never starts a speed test.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             The complete raw object, including its data container and unknown fields.
@@ -603,8 +607,10 @@ class UnifiController:
             raise UnifiDataError("Expected a V2 speed-test history object")
         return data
 
-    def _get_site_object_v2(self, site_name: str, resource: str) -> Dict[str, Any]:
-        data = self.request_json('GET', self._site_resource_path_v2(site_name, resource))
+    def _get_site_object_v2(
+        self, site_name: str, resource: str, *, params: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        data = self.request_json('GET', self._site_resource_path_v2(site_name, resource), params=params)
         if not isinstance(data, dict):
             raise UnifiDataError("Expected a V2 resource object")
         return data
@@ -615,13 +621,10 @@ class UnifiController:
         These are separate from the gateway's firewall rules.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller records with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's records as dicts, unknown fields included.
         """
         return self._get_site_collection_v2(site_name, 'acl-rules')
 
@@ -631,13 +634,10 @@ class UnifiController:
         The NAT translations the gateway sets up on its own aren't included.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller records with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's records as dicts, unknown fields included.
         """
         return self._get_site_collection_v2(site_name, 'nat')
 
@@ -647,13 +647,10 @@ class UnifiController:
         These are the records the UniFi gateway serves, not another DNS server's.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller records with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's records as dicts, unknown fields included.
         """
         return self._get_site_collection_v2(site_name, 'static-dns')
 
@@ -663,13 +660,10 @@ class UnifiController:
         The configured networks come from get_unifi_site_wlanconf().
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller records with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's records as dicts, unknown fields included.
         """
         return self._get_site_collection_v2(site_name, 'wlan/defaults')
 
@@ -677,13 +671,10 @@ class UnifiController:
         """Read the defaults the controller uses for new port profiles.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'port-profiles/defaults')
 
@@ -691,13 +682,10 @@ class UnifiController:
         """Read what the site's Wi-Fi supports, as capability flags.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wlan-capabilities')
 
@@ -707,13 +695,10 @@ class UnifiController:
         The configured WANs come from get_unifi_site_networkconf().
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wan/defaults')
 
@@ -721,13 +706,10 @@ class UnifiController:
         """Read the site's WAN load-balancing setup: the mode and each WAN's settings.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wan/load-balancing/configuration')
 
@@ -737,15 +719,436 @@ class UnifiController:
         Reads what the controller reports; it doesn't run a connectivity test.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wan/load-balancing/status')
+
+    def get_firewall_policies_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the site's zone-based firewall policies.
+
+        These are separate from the firewall rules from get_unifi_site_firewallrule().
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's policies as dicts, including selectors, ordering,
+            usage fields such as hits and last_hit, and unknown fields. Usage can
+            change between reads without a policy edit. An empty list is valid.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall-policies')
+
+    def get_firewall_policy_defaults_v2(self, site_name: str) -> Dict[str, Any]:
+        """Read the defaults for a new zone-based firewall policy.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's defaults as a dict, unknown fields included.
+        """
+        return self._get_site_object_v2(site_name, 'firewall-policies/defaults')
+
+    def get_firewall_zones_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the site's firewall zones and their network assignments.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's zones as dicts, unknown fields included.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall/zone')
+
+    def get_firewall_zone_defaults_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the controller's default firewall zones.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            A list of zone dicts, not a single defaults object.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall/zone/defaults')
+
+    def get_firewall_zone_matrix_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read the controller's zone-to-zone policy summary.
+
+        This describes configured policies, not a test of which traffic can pass.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The matrix rows as dicts, including each row's data list and unknown
+            fields. The rows aren't flattened or keyed by zone name.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall/zone-matrix')
+
+    def get_wlan_enriched_configuration_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read Wi-Fi configuration with its statistics and other details.
+
+        Configuration can include clear-text passphrases. Don't log the full result.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's records as dicts, keeping configuration, statistics
+            and unknown fields together.
+        """
+        return self._get_site_collection_v2(site_name, 'wlan/enriched-configuration')
+
+    def get_wan_enriched_configuration_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read WAN configuration with its statistics and other details.
+
+        This doesn't change WAN settings or run a failover test.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's records as dicts, keeping configuration, statistics
+            and unknown fields together. Configuration can contain credentials.
+        """
+        return self._get_site_collection_v2(site_name, 'wan/enriched-configuration')
+
+    @staticmethod
+    def _validate_history_window(start_ms: int, end_ms: int) -> None:
+        if type(start_ms) is not int or type(end_ms) is not int or start_ms < 0 or end_ms < start_ms:
+            raise ValueError("Expected nonnegative Unix milliseconds with start_ms <= end_ms")
+
+    def get_wifi_radio_statistics_v2(self, site_name: str, start_ms: int, end_ms: int) -> Dict[str, Any]:
+        """Read radio statistics for a time window without starting a scan.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            start_ms: Window start in Unix milliseconds.
+            end_ms: Window end in Unix milliseconds, at or after start_ms.
+
+        Returns:
+            The controller's object, including radio_details and unknown fields.
+        """
+        self._validate_history_window(start_ms, end_ms)
+        return self._get_site_object_v2(site_name, 'wifi-stats/radios', params={'start': start_ms, 'end': end_ms})
+
+    def get_wifi_connectivity_statistics_v2(
+        self, site_name: str, start_ms: int, end_ms: int
+    ) -> Dict[str, Any]:
+        """Read site-wide Wi-Fi connection statistics for a time window.
+
+        Includes all access points, clients and radio bands; it doesn't run a test.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            start_ms: Window start in Unix milliseconds.
+            end_ms: Window end in Unix milliseconds, at or after start_ms.
+
+        Returns:
+            The controller's object, including attempts, latencies, event groups
+            and unknown fields.
+        """
+        self._validate_history_window(start_ms, end_ms)
+        return self._get_site_object_v2(site_name, 'wifi-connectivity', params={
+            'start': start_ms, 'end': end_ms, 'apMac': 'all', 'clientMac': 'all', 'radioBand': 'all',
+        })
+
+    def _query_site_object_v2(self, site_name: str, resource: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        if not isinstance(payload, dict):
+            raise ValueError("Expected a query object")
+        data = self.request_json('POST', self._site_resource_path_v2(site_name, resource), json_payload=payload)
+        if not isinstance(data, dict):
+            raise UnifiDataError("Expected a V2 query response object")
+        return data
+
+    def get_wifi_connectivity_events_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Read a page of Wi-Fi connectivity events with the supplied filters.
+
+        The controller queries history with a POST; this doesn't create events.
+        Results can identify clients and devices, so don't log the full response.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The query, sent as given. timestampFrom and timestampTo are
+                Unix milliseconds. pageNumber starts at zero; pageSize controls
+                the number of events requested. Other filter fields are retained.
+
+        Returns:
+            The whole response, including data, page counts, the event cursor and
+            unknown fields. Only the requested page is read.
+        """
+        return self._query_site_object_v2(site_name, 'wifi-connectivity/events', payload)
+
+    def get_wifi_roaming_topology_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Read the Wi-Fi roaming graph for a history query.
+
+        This queries history with a POST. It doesn't start roaming or describe the
+        physical network topology. Results can identify clients and devices.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The query, sent as given. timestampFrom and timestampTo are
+                Unix milliseconds; the other connectivity filters are retained.
+
+        Returns:
+            The controller's object with edges, vertices and unknown fields.
+        """
+        return self._query_site_object_v2(site_name, 'wifi-connectivity/roaming/topology', payload)
+
+    @staticmethod
+    def _validate_resource_id(resource_id: str) -> None:
+        if not isinstance(resource_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', resource_id):
+            raise ValueError("Expected an exact resource ID")
+
+    @staticmethod
+    def _validate_configuration_payload(payload: Dict[str, Any], resource_id: Optional[str] = None) -> None:
+        if not isinstance(payload, dict):
+            raise ValueError("Expected a configuration object")
+        if resource_id is not None and '_id' in payload and payload['_id'] != resource_id:
+            raise ValueError("Payload _id does not match the target resource ID")
+
+    def _send_deletion(self, method: str, path: str, json_payload: Any = None) -> Any:
+        """Send a deletion and decode the response, treating an empty HTTP 200 body as success."""
+        response = self.request(method, path, json_payload=json_payload)
+        if response.status_code == 204 or (response.status_code == 200 and not response.content):
+            return None
+        try:
+            data = response.json()
+        except ValueError as error:
+            raise UnifiDataError("Controller deletion response is not valid JSON") from error
+        self._raise_for_api_error(data, response, response.url or self.controller_url.rstrip('/') + path, method)
+        return data
+
+    @staticmethod
+    def _written_object(data: Any, what: str) -> Dict[str, Any]:
+        """Return the object a v2 write sent back, or explain that the write may still have been applied."""
+        if not isinstance(data, dict):
+            raise UnifiDataError(
+                f"The controller's response isn't a {what} object. The change may still have been applied; "
+                "read it back before trying again."
+            )
+        return data
+
+    @staticmethod
+    def _written_records(envelope: Any, what: str) -> List[Dict[str, Any]]:
+        """Return the data list from an /api/s write response, like the other /api/s methods do."""
+        data = envelope.get('data') if isinstance(envelope, dict) else None
+        if not isinstance(data, list):
+            raise UnifiDataError(
+                f"The controller's response has no {what} list. The change may still have been applied; "
+                "read it back before trying again."
+            )
+        return data
+
+    def create_qos_rule_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Create a QoS rule.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The complete rule, including what it applies to and ``enabled``.
+                Rates are in kbps and are sent as given.
+
+        Returns:
+            The rule the controller stored, with its new ``_id`` and ``index``.
+
+        Raises:
+            UnifiDataError: If the response isn't a rule. The rule may still have been
+                created, so read the rules back before trying again.
+        """
+        self._validate_configuration_payload(payload)
+        path = self._site_resource_path_v2(site_name, 'qos-rules')
+        return self._written_object(self.request_json('POST', path, json_payload=payload), 'QoS rule')
+
+    def update_qos_rule_v2(self, site_name: str, rule_id: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Replace a QoS rule.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            rule_id: The rule's ``_id``.
+            payload: The whole rule with your changes. It replaces the stored rule
+                rather than merging into it, so start from the rule as read. An
+                ``_id`` in it must match ``rule_id``.
+
+        Returns:
+            The rule as the controller stored it.
+
+        Raises:
+            UnifiDataError: If the response isn't a rule. The change may still have
+                been applied, so read the rule back before trying again.
+
+        Note:
+            The controller can drop fields that don't apply, such as source port
+            matching on a rule for clients.
+        """
+        self._validate_resource_id(rule_id)
+        self._validate_configuration_payload(payload, rule_id)
+        path = self._site_resource_path_v2(site_name, 'qos-rules') + f'/{rule_id}'
+        return self._written_object(self.request_json('PUT', path, json_payload=payload), 'QoS rule')
+
+    def delete_qos_rules_v2(self, site_name: str, rule_ids: List[str]) -> Any:
+        """Delete QoS rules by ID.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            rule_ids: The ``_id`` of each rule to delete; at least one.
+
+        Returns:
+            The controller's decoded response, or None if it sent an empty one.
+
+        Note:
+            The controller deletes rules with a POST to ``qos-rules/batch-delete``.
+            Read the rules back to confirm they are gone.
+        """
+        if not isinstance(rule_ids, list) or not rule_ids:
+            raise ValueError("Expected a nonempty list of QoS rule IDs")
+        for rule_id in rule_ids:
+            self._validate_resource_id(rule_id)
+        path = self._site_resource_path_v2(site_name, 'qos-rules/batch-delete')
+        return self._send_deletion('POST', path, json_payload=rule_ids)
+
+    def create_content_filtering_policy_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Create a content filtering policy.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The complete policy, including the clients or networks it
+                applies to and ``enabled``. ``safe_search`` is a list of search
+                engine names, not a boolean.
+
+        Returns:
+            The policy the controller stored, with its new ``_id``.
+
+        Raises:
+            UnifiDataError: If the response isn't a policy. The policy may still have
+                been created, so read the policies back before trying again.
+
+        Note:
+            The controller creates policies with a POST to
+            ``content-filtering/create``.
+        """
+        self._validate_configuration_payload(payload)
+        path = self._site_resource_path_v2(site_name, 'content-filtering/create')
+        return self._written_object(
+            self.request_json('POST', path, json_payload=payload), 'content filtering policy')
+
+    def update_content_filtering_policy_v2(
+        self, site_name: str, policy_id: str, payload: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """Replace a content filtering policy.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            policy_id: The policy's ``_id``.
+            payload: The whole policy with your changes. It replaces the stored
+                policy rather than merging into it, so start from the policy as read.
+                An ``_id`` in it must match ``policy_id``.
+
+        Returns:
+            The policy as the controller stored it.
+
+        Raises:
+            UnifiDataError: If the response isn't a policy. The change may still have
+                been applied, so read the policy back before trying again.
+        """
+        self._validate_resource_id(policy_id)
+        self._validate_configuration_payload(payload, policy_id)
+        path = self._site_resource_path_v2(site_name, 'content-filtering') + f'/{policy_id}'
+        return self._written_object(
+            self.request_json('PUT', path, json_payload=payload), 'content filtering policy')
+
+    def delete_content_filtering_policy_v2(self, site_name: str, policy_id: str) -> Any:
+        """Delete a content filtering policy.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            policy_id: The policy's ``_id``.
+
+        Returns:
+            None if the controller sent an empty response; otherwise its decoded
+            response.
+
+        Note:
+            Read the policies back to confirm it's gone.
+        """
+        self._validate_resource_id(policy_id)
+        path = self._site_resource_path_v2(site_name, 'content-filtering') + f'/{policy_id}'
+        return self._send_deletion('DELETE', path)
+
+    def create_port_profile(self, site_name: str, payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """Create a switch port profile.
+
+        Creating a profile doesn't assign it to any port.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The complete profile. Don't copy ``_id`` or ``site_id`` from
+                another profile.
+
+        Returns:
+            The controller's data list, holding the stored profile.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The profile may still
+                have been created, so read the profiles back before trying again.
+
+        Note:
+            The controller can change ``forward`` to match the native and tagged
+            network settings.
+        """
+        self._validate_site_name(site_name)
+        self._validate_configuration_payload(payload)
+        path = f'/api/s/{site_name}/rest/portconf'
+        return self._written_records(self.request_json('POST', path, json_payload=payload), 'port profile')
+
+    def update_port_profile(
+        self, site_name: str, profile_id: str, payload: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        """Replace a switch port profile.
+
+        Every port that uses the profile picks up the change.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            profile_id: The profile's ``_id``, not a port number.
+            payload: The whole profile with your changes. It replaces the stored
+                profile rather than merging into it, so start from the profile as
+                read. An ``_id`` in it must match ``profile_id``.
+
+        Returns:
+            The controller's data list, holding the stored profile.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The change may still
+                have been applied, so read the profile back before trying again.
+        """
+        self._validate_site_name(site_name)
+        self._validate_resource_id(profile_id)
+        self._validate_configuration_payload(payload, profile_id)
+        path = f'/api/s/{site_name}/rest/portconf/{profile_id}'
+        return self._written_records(self.request_json('PUT', path, json_payload=payload), 'port profile')
+
+    def delete_port_profile(self, site_name: str, profile_id: str) -> List[Dict[str, Any]]:
+        """Delete a switch port profile.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            profile_id: The profile's ``_id``.
+
+        Returns:
+            The controller's data list, usually empty.
+
+        Note:
+            The controller may refuse to delete a profile that ports still use, and
+            this method doesn't unassign them.
+        """
+        self._validate_site_name(site_name)
+        self._validate_resource_id(profile_id)
+        path = f'/api/s/{site_name}/rest/portconf/{profile_id}'
+        envelope = self._send_deletion('DELETE', path)
+        return [] if envelope is None else self._written_records(envelope, 'port profile')
 
     def _extract_csrf_token(self) -> Optional[str]:
         """Extracts the CSRF token from the session cookies if available."""
@@ -2590,8 +2993,7 @@ class UnifiController:
 
         Note:
             Consider using a dataclass like `UnifiUserGroup` to represent the returned object
-            for better type safety and clarity in future development. Behaviour when no
-            optional arguments are provided is untested (might be a no-op or error).
+            for better type safety and clarity in future development.
         """
         uri = f"{self.controller_url}/api/s/{site_name}/rest/usergroup/{group_id}"
         payload = {}

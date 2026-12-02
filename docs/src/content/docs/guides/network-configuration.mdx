@@ -7,7 +7,8 @@ import { Aside } from '@astrojs/starlight/components';
 import Api from '../../../components/Api.astro';
 
 These methods read a site's configuration. They don't change anything. Most return the controller's stored objects,
-so the same fields you would edit in the UI are here, with the controller's names.
+so the same fields you would edit in the UI are here, with the controller's names. To change QoS rules, content
+filtering policies or port profiles, see [Configuration changes](/unifi-controller-api/guides/configuration-changes/).
 
 ## Wi-Fi networks
 
@@ -24,6 +25,23 @@ Pass `wlan_id` to fetch one network by its `_id`.
   The model's `to_dict()` masks it, and so do the export helpers when you give them models. Printing the object,
   exporting raw dicts or logging a dict does not.
 </Aside>
+
+## Configuration with statistics
+
+<Api name="UnifiController.get_wlan_enriched_configuration_v2" /> and
+<Api name="UnifiController.get_wan_enriched_configuration_v2" /> return lists of dicts that keep each network's
+`configuration`, `statistics` and other fields together. They read the controller's current view; neither changes
+settings or runs a test.
+
+```python
+wlans = controller.get_wlan_enriched_configuration_v2("default")
+for wlan in wlans:
+    print(wlan["configuration"]["name"])
+```
+
+The configuration is returned as given, including fields the client doesn't know. It can contain credentials such
+as a WLAN's `x_passphrase`, so select the fields you need rather than logging or exporting the whole result.
+For radio and connection history, see [Wi-Fi diagnostics](/unifi-controller-api/guides/wifi-diagnostics/).
 
 ## Networks and VLANs
 
@@ -68,9 +86,9 @@ routes = controller.get_traffic_routes_v2("default")
 print(f"{len(routes)} traffic routes")
 ```
 
-An empty firewall rule list or static route list doesn't mean none of these policies exist. These methods only
-read; the client can't change these policies yet. They were checked against Network 11.0.104, and other versions
-may not have every resource.
+An empty firewall rule list or static route list doesn't mean none of these policies exist. These methods only read.
+[Configuration changes](/unifi-controller-api/guides/configuration-changes/) covers changing QoS rules and content
+filtering policies; the client can't change traffic rules or routes yet.
 
 ## Switch ACLs, NAT and static DNS
 
@@ -84,6 +102,11 @@ Each returns the controller's records as dicts, unknown fields included, and an 
 Switch ACL rules are separate from the gateway's [firewall rules](/unifi-controller-api/guides/firewall-rules/). The NAT
 list holds the rules you added, not the translations the gateway sets up on its own, and the DNS records are the ones
 the UniFi gateway serves, not those of another DNS server on your network.
+
+An A record includes its `_id`, `key` (the DNS name), `value` (the address), `record_type`, `ttl` in seconds and
+`enabled`. IDs can be UUIDs; keep them as returned. A change shows up in these records before the gateway serves it,
+and a deleted record can keep answering for a short while. To see what clients actually get, query the gateway's DNS
+directly.
 
 ## Defaults and Wi-Fi capabilities
 
@@ -108,9 +131,6 @@ print(capabilities.get("wpa3_supported"))
 <Api name="UnifiController.get_wan_load_balancing_config_v2" /> reads how load balancing is set up: the mode and each
 WAN's settings. <Api name="UnifiController.get_wan_load_balancing_status_v2" /> reads the status the controller
 reports right now. Neither runs a test, so a healthy status doesn't prove that failover works; test that separately.
-
-The readers in the last three sections were checked against Network 11.0.104, and other versions may not have every
-resource.
 
 ## Other configuration
 
