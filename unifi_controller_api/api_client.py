@@ -5,7 +5,7 @@ import time
 import base64
 import binascii
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 import requests
 import urllib3
@@ -879,6 +879,69 @@ class UnifiController:
             and unknown fields together. Configuration can contain credentials.
         """
         return self._get_site_collection_v2(site_name, 'wan/enriched-configuration')
+
+    def get_static_dns_devices_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read device DNS entries, separately from custom static DNS records.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's records, including unknown fields, or an empty list.
+        """
+        return self._get_site_collection_v2(site_name, 'static-dns/devices')
+
+    def get_mdns_services_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read the controller's mDNS service definitions.
+
+        This is the service catalogue, not a scan for devices offering services.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            Service definitions with their codes, names and other fields.
+        """
+        return self._get_site_collection_v2(site_name, 'lan/mdns')
+
+    def get_firewall_application_blocks_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read application-blocking entries, separately from firewall policies.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The controller's records, including unknown fields, or an empty list.
+        """
+        return self._get_site_collection_v2(site_name, 'firewall-app-blocks')
+
+    def get_wireless_links_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """Read wireless uplink and downlink relationships for site devices.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            Complete device link records, including unknown fields.
+        """
+        return self._get_site_collection_v2(site_name, 'device/wireless-links')
+
+    def get_device_wireless_links_v2(self, site_name: str, device_mac: str) -> Dict[str, Any]:
+        """Read wireless uplink and downlink relationships for one device.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            device_mac: The device's MAC address, with colons, hyphens, dots or
+                no separators. It's normalized like the other methods' MAC arguments.
+
+        Returns:
+            The controller's complete device link object, including unknown fields.
+        """
+        normalized = self.normalize_mac(device_mac) if isinstance(device_mac, str) else ''
+        if not re.fullmatch(r'(?:[0-9a-f]{2}:){5}[0-9a-f]{2}', normalized):
+            raise ValueError("Expected a device MAC address")
+        device_mac = quote(normalized, safe='')
+        return self._get_site_object_v2(site_name, f'device/{device_mac}/wireless-links')
 
     @staticmethod
     def _validate_history_window(start_ms: int, end_ms: int) -> None:

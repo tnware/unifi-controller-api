@@ -196,6 +196,8 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'get_acl_rules_v2',
       'get_nat_rules_v2',
       'get_static_dns_records_v2',
+      'get_static_dns_devices_v2',
+      'get_mdns_services_v2',
       'get_wlan_defaults_v2',
       'get_port_profile_defaults_v2',
       'get_wlan_capabilities_v2',
@@ -244,6 +246,7 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'get_firewall_zones_v2',
       'get_firewall_zone_defaults_v2',
       'get_firewall_zone_matrix_v2',
+      'get_firewall_application_blocks_v2',
     ],
   },
   {
@@ -255,6 +258,8 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'get_wifi_connectivity_statistics_v2',
       'get_wifi_connectivity_events_v2',
       'get_wifi_roaming_topology_v2',
+      'get_wireless_links_v2',
+      'get_device_wireless_links_v2',
     ],
   },
   {
@@ -336,7 +341,7 @@ function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   const endpoints = new Set<string>();
   // The additive V2 helpers pass literal resource names into a shared path
   // builder. Read those arguments from source instead of keeping a second URL map.
-  for (const m of body.matchAll(/_(get_site_collection|get_site_object|query_site_object|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"](?:\s*\)(?:\s*\+\s*f['"]([^'"]*)['"])?|(?=\s*,))/g)) {
+  for (const m of body.matchAll(/_(get_site_collection|get_site_object|query_site_object|site_resource_path)_v2\(\s*site_name,\s*f?['"]([^'"]+)['"](?:\s*\)(?:\s*\+\s*f['"]([^'"]*)['"])?|(?=\s*,))/g)) {
     if (m[1] === 'query_site_object') verbs.add('POST');
     else if (m[1] !== 'site_resource_path') verbs.add('GET');
     endpoints.add(`/v2/api/site/{site_name}/${m[2]}${m[3] ?? ''}`);

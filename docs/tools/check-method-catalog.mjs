@@ -51,6 +51,11 @@ const endpoints = {
   get_wifi_connectivity_statistics_v2: ['GET', '/v2/api/site/{site_name}/wifi-connectivity'],
   get_wifi_connectivity_events_v2: ['POST', '/v2/api/site/{site_name}/wifi-connectivity/events'],
   get_wifi_roaming_topology_v2: ['POST', '/v2/api/site/{site_name}/wifi-connectivity/roaming/topology'],
+  get_static_dns_devices_v2: ['GET', '/v2/api/site/{site_name}/static-dns/devices'],
+  get_mdns_services_v2: ['GET', '/v2/api/site/{site_name}/lan/mdns'],
+  get_firewall_application_blocks_v2: ['GET', '/v2/api/site/{site_name}/firewall-app-blocks'],
+  get_wireless_links_v2: ['GET', '/v2/api/site/{site_name}/device/wireless-links'],
+  get_device_wireless_links_v2: ['GET', '/v2/api/site/{site_name}/device/{device_mac}/wireless-links'],
 };
 for (const [name, [verb, endpoint]] of Object.entries(endpoints)) {
   const row = rows.get(name);
@@ -69,5 +74,5 @@ const homepageHtml = await load('../dist/index.html');
 const group = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-configuration-commands"[^>]*>([\s\S]*?)<\/a>/)?.[1];
 assert(group && plain(group).includes('8 writes') && plain(group).includes('4 deletes'), 'Lifecycle capability counts must retain destructive calls');
 const wifi = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-wifi-diagnostics"[^>]*>([\s\S]*?)<\/a>/)?.[1];
-assert(wifi && plain(wifi).includes('4 reads') && !/writes|deletes/.test(plain(wifi)), 'Wi-Fi query POSTs must count as reads');
+assert(wifi && plain(wifi).includes('6 reads') && !/writes|deletes/.test(plain(wifi)), 'Wi-Fi query POSTs must count as reads');
 console.log(`Verified ${rows.size} rendered method labels, ${Object.keys(endpoints).length} endpoints and homepage counts.`);
