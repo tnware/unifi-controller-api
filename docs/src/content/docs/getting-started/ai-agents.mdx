@@ -1,0 +1,62 @@
+---
+title: Use with an AI agent
+description: The agent skill, a copy-paste prompt, and the llms.txt files that give AI assistants this documentation.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import AgentPrompt from '../../../components/AgentPrompt.astro';
+
+The repository ships an [Agent Skills](https://agentskills.io/)-compatible skill that tells an AI agent how to
+install the package, connect to your controller and read from it safely, and when to stop and ask. This site also
+publishes its pages as plain text for language models.
+
+## Start an agent
+
+Paste this into your agent. It points the agent at the skill and these docs, and states the rules that matter most
+even if the agent never loads the skill:
+
+<AgentPrompt />
+
+To pin a tag or commit, replace `main` in the URL. Installing the skill doesn't install the package or give the agent
+network access.
+
+## The agent skill
+
+[`skills/unifi-controller-api`](https://github.com/tnware/unifi-controller-api/tree/main/skills/unifi-controller-api)
+holds the procedure: `SKILL.md`, references for setup, response handling, change safety and troubleshooting, and a
+guarded read-only inventory script. Agents that support skills can install the whole folder; others can read the
+files directly.
+
+<CardGrid>
+  <Card title="Reads first" icon="magnifier">
+    The agent checks the installed version, connects with TLS verification on, and starts with a bounded,
+    read-only inventory that can't send writes.
+  </Card>
+  <Card title="Writes need approval" icon="warning">
+    Firewall changes, device commands and anything else that changes the network need your separate, explicit
+    approval, with a way back.
+  </Card>
+</CardGrid>
+
+<Aside type="caution" title="Review before running">
+  The skill runs code on your machine and talks to your network. Read `SKILL.md` and its script before your agent
+  uses them, and keep all of its files from the same revision.
+</Aside>
+
+## Docs for language models
+
+These files follow the [llms.txt](https://llmstxt.org/) convention. Give an assistant the first one and it can find
+the rest.
+
+| File                                                                    | Contents                                                                    |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| <a href="/unifi-controller-api/llms.txt"><code>llms.txt</code></a>                         | What the library is, the skill's operating contract, and links to everything below. |
+| <a href="/unifi-controller-api/llms-small.txt"><code>llms-small.txt</code></a>             | The guides and reference pages, abridged.                                   |
+| <a href="/unifi-controller-api/llms-full.txt"><code>llms-full.txt</code></a>               | Every page on this site as one Markdown file.                               |
+| <a href="/unifi-controller-api/api/unifi_controller_api/llms.txt"><code>api/…/llms.txt</code></a> | The complete [Python API reference](/unifi-controller-api/api/unifi_controller_api/) as Markdown. |
+
+Each Python API reference page is also available as Markdown: add `.md` to its address, as in
+<a href="/unifi-controller-api/api/unifi_controller_api/api_client.md"><code>api_client.md</code></a>.
+
+The files are generated from the same source as these pages when the site is built, so they describe the same
+release.

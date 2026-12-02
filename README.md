@@ -58,7 +58,7 @@ into your agent:
 Help me set up or use the unifi-controller-api Python package with my UniFi controller.
 Follow its agent skill and the references next to it, from the same revision:
 https://github.com/tnware/unifi-controller-api/blob/main/skills/unifi-controller-api/SKILL.md
-Look methods up in the docs: https://tnware.github.io/unifi-controller-api/
+Use the docs for agents: https://tnware.github.io/unifi-controller-api/llms.txt
 Keep TLS verification enabled, never ask me to paste passwords into chat, and make no
 changes to my controller or network without separate approval.
 ```

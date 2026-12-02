@@ -137,6 +137,8 @@ an older release. Never print an exception object or traceback indiscriminately.
   [Markdown](https://tnware.github.io/unifi-controller-api/api/unifi_controller_api/llms.txt). The site is
   published from each release and its footer names the version and commit; it can be
   newer than the installed artifact.
+- [llms.txt](https://tnware.github.io/unifi-controller-api/llms.txt): an index of the
+  documentation for language models, with abridged and complete text versions.
 
 Keep this procedure versioned with the package. Validate examples offline in CI
 and against any claimed released artifacts; live tests require their own scope,
