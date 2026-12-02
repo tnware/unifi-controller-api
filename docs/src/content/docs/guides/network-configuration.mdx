@@ -49,6 +49,12 @@ for profile in controller.get_unifi_site_portconf("default", raw=False):
 Each <Api name="UnifiPortConf" /> keeps the controller's other fields in `_extra_fields`, and its `to_dict()` merges
 them back in, so an [exported](/unifi-controller-api/guides/exporting/) profile is complete.
 
+## Modern policies
+
+Modern content filtering, traffic rules/routes, QoS rules and WAN speed-test history
+have a [separate raw-first guide](/unifi-controller-api/guides/modern-network-resources/).
+They do not replace legacy settings, classic firewall rules or static routes.
+
 ## Other configuration
 
 Each of these returns the controller's dicts for one area of the settings UI:
