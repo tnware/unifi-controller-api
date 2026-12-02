@@ -179,10 +179,6 @@ available depends on your controller version.
 
 ## Documentation
 
-Maintainers: [Refreshing the bundled device catalogue](tools/device-models/README.md) describes the
-primary-source generator, offline checks, pending identities and review-only refresh workflow.
-The SDK itself reads bundled JSON; it never downloads catalogue sources at runtime.
-
 | Page | What's there |
 | --- | --- |
 | [Quick start](https://tnware.github.io/unifi-controller-api/getting-started/quick-start/) | From an empty environment to a device list |
