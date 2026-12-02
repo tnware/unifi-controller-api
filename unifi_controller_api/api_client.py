@@ -4,6 +4,8 @@ import os
 import time
 import base64
 import binascii
+import re
+from urllib.parse import unquote, urlsplit
 
 import requests
 import urllib3
@@ -295,7 +297,8 @@ class UnifiController:
         url: str,
         json_payload: Optional[Dict[str, Any]] = None,
         headers: Optional[Dict[str, str]] = None,
-        timeout: Optional[float] = None
+        timeout: Optional[float] = None,
+        allow_redirects: Optional[bool] = None,
     ) -> requests.Response:
         """
         Make an API request with the specified method, handling potential re-authentication.
@@ -309,6 +312,7 @@ class UnifiController:
             json_payload: Optional dictionary to send as JSON body.
             headers: Optional dictionary of additional headers.
             timeout: Optional request timeout in seconds.
+            allow_redirects: Optional redirect override. Omitted by legacy callers.
 
         Returns:
             requests.Response: The response object from the requests library.
@@ -325,6 +329,8 @@ class UnifiController:
             'verify': self.verify_ssl,
             'timeout': timeout if timeout is not None else getattr(self, 'request_timeout', None)
         }
+        if allow_redirects is not None:
+            request_kwargs['allow_redirects'] = allow_redirects
 
         if headers:
             request_kwargs['headers'] = headers
@@ -411,6 +417,191 @@ class UnifiController:
                 ) from e
             else:
                 raise
+
+    def request(
+        self, method: str, path: str, *, json_payload: Any = None,
+        params: Any = None, headers: Optional[Dict[str, str]] = None,
+        timeout: Optional[float] = None,
+    ) -> requests.Response:
+        """Send a request to the controller's Network API through the signed-in session.
+
+        Reuses the existing session, CSRF, configured timeouts and authentication
+        retry policy. Does not follow redirects or accept absolute/escaping paths.
+        This is an advanced operation, not a read-only permission boundary: the
+        caller must authorize any mutation and account for write retry ambiguity.
+
+        Args:
+            method: Explicit HTTP verb: GET, POST, PUT, PATCH, DELETE, HEAD or OPTIONS.
+            path: Single-leading-slash path relative to the authenticated Network
+                base, e.g. /v2/api/site/default/content-filtering. Omit the UniFi OS
+                /proxy/network prefix. No URL, query, fragment or traversal segments.
+            json_payload: JSON body passed unchanged; None omits the body, matching
+                the existing invoker. Never include credentials in request paths.
+            params: Query parameters using requests' encoding, including list values.
+            headers: Optional additional request headers. Do not log sensitive values.
+            timeout: Optional per-call override of request_timeout.
+
+        Returns:
+            Original requests.Response after HTTP status checking. This raw interface
+            does not interpret application error envelopes; use request_json for that.
+
+        Raises:
+            ValueError: If the method or controller-relative path is invalid.
+            UnifiAPIError: On HTTP/transport errors or a refused redirect.
+            UnifiAuthenticationError: If configured session renewal fails.
+        """
+        if not isinstance(method, str) or method.upper() not in {
+            'GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'
+        }:
+            raise ValueError("Unsupported HTTP method")
+        if not isinstance(path, str) or not path.startswith('/') or path.startswith('//'):
+            raise ValueError("Expected a controller-relative path")
+        parsed = urlsplit(path)
+        decoded = unquote(path)
+        if (parsed.scheme or parsed.netloc or parsed.query or parsed.fragment
+                or any(c.isspace() or ord(c) < 32 or c == '\\' for c in decoded)
+                or '%' in decoded or '?' in decoded or '#' in decoded
+                or decoded.count('/') != path.count('/')
+                or any(part in ('.', '..') for part in decoded.split('/'))):
+            raise ValueError("Ambiguous or escaping controller path")
+        base = self.controller_url.rstrip('/')
+        controller = urlsplit(base)
+        if (controller.scheme not in ('https', 'http') or not controller.hostname
+                or controller.username is not None or controller.password is not None
+                or controller.query or controller.fragment):
+            raise ValueError("Invalid configured controller base")
+        url = requests.Request('GET', base + path, params=params).prepare().url
+        if url is None:
+            raise ValueError("Invalid controller request URL")
+        response = self._invoke_api_call(
+            method.upper(), url, json_payload=json_payload, headers=headers,
+            timeout=timeout, allow_redirects=False,
+        )
+        if 300 <= response.status_code < 400:
+            raise UnifiAPIError("Controller redirect refused", method=method.upper(),
+                                url=url, response=response)
+        return response
+
+    def request_json(
+        self, method: str, path: str, *, json_payload: Any = None,
+        params: Any = None, headers: Optional[Dict[str, str]] = None,
+        timeout: Optional[float] = None,
+    ) -> Any:
+        """Send a request and return the decoded JSON exactly as the controller sent it.
+
+        Args:
+            method: Explicit HTTP verb; mutations require caller authorization.
+            path: Network-base-relative path, as accepted by request.
+            json_payload: Optional JSON body; None omits it.
+            params: Optional query parameters.
+            headers: Optional additional headers.
+            timeout: Optional per-call timeout override.
+
+        Returns:
+            Decoded JSON unchanged, including lists, objects, scalars and null.
+            HEAD and HTTP 204 responses return None without attempting JSON parsing.
+
+        Raises:
+            UnifiAPIError: On HTTP errors, redirects or recognized meta.rc=error.
+                Structured error bodies can contain sensitive controller data.
+            UnifiDataError: If a nonempty-expected response is not valid JSON.
+            ValueError: If the request target or method is invalid.
+            UnifiAuthenticationError: If configured session renewal fails.
+        """
+        response = self.request(method, path, json_payload=json_payload, params=params,
+                                headers=headers, timeout=timeout)
+        if method.upper() == 'HEAD' or response.status_code == 204:
+            return None
+        try:
+            data = response.json()
+        except ValueError as error:
+            raise UnifiDataError("Controller response is not valid JSON") from error
+        # Keep error interpretation with the existing owner, not another transport.
+        self._raise_for_api_error(data, response, response.url or self.controller_url.rstrip('/') + path,
+                                  method.upper())
+        return data
+
+    @staticmethod
+    def _site_resource_path_v2(site_name: str, resource: str) -> str:
+        if not isinstance(site_name, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', site_name):
+            raise ValueError("Expected an exact internal site name")
+        return f'/v2/api/site/{site_name}/{resource}'
+
+    def _get_site_collection_v2(self, site_name: str, resource: str) -> List[Dict[str, Any]]:
+        data = self.request_json('GET', self._site_resource_path_v2(site_name, resource))
+        if not isinstance(data, list) or not all(isinstance(row, dict) for row in data):
+            raise UnifiDataError("Expected a V2 collection of objects")
+        return data
+
+    def get_content_filtering_policies_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the site's content filtering policies.
+
+        These are separate from the content-filtering switches in the site settings.
+
+        Args:
+            site_name: Exact internal site name from site discovery.
+
+        Returns:
+            Raw policy records with all unknown fields retained. Empty lists are valid.
+        """
+        return self._get_site_collection_v2(site_name, 'content-filtering')
+
+    def get_traffic_rules_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the site's traffic rules.
+
+        Traffic rules are separate from firewall rules; this only reads traffic rules.
+
+        Args:
+            site_name: Exact internal site name from site discovery.
+
+        Returns:
+            Raw rule records unchanged; empty lists are valid.
+        """
+        return self._get_site_collection_v2(site_name, 'trafficrules')
+
+    def get_traffic_routes_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the site's traffic routes (policy-based routing).
+
+        These are separate from the static routes returned by get_static_routes().
+
+        Args:
+            site_name: Exact internal site name from site discovery.
+
+        Returns:
+            Raw traffic-route records with destination selectors retained.
+        """
+        return self._get_site_collection_v2(site_name, 'trafficroutes')
+
+    def get_qos_rules_v2(self, site_name: str) -> List[Dict[str, Any]]:
+        """List the site's QoS rules.
+
+        An empty list is a valid answer.
+
+        Args:
+            site_name: Exact internal site name from site discovery.
+
+        Returns:
+            Raw rule records unchanged; no bandwidth conversions are applied.
+        """
+        return self._get_site_collection_v2(site_name, 'qos-rules')
+
+    def get_speedtest_history_v2(self, site_name: str) -> Dict[str, Any]:
+        """Read the site's WAN speed-test history.
+
+        Reads results only; it never starts a speed test.
+
+        Args:
+            site_name: Exact internal site name from site discovery.
+
+        Returns:
+            The complete raw object, including its data container and unknown fields.
+            Unlike get_speedtest_results(), this reads the v2 speed-test resource
+            and returns its object without flattening it.
+        """
+        data = self.request_json('GET', self._site_resource_path_v2(site_name, 'speedtest'))
+        if not isinstance(data, dict):
+            raise UnifiDataError("Expected a V2 speed-test history object")
+        return data
 
     def _extract_csrf_token(self) -> Optional[str]:
         """Extracts the CSRF token from the session cookies if available."""

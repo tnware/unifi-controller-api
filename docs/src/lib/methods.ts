@@ -73,6 +73,8 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
     names: [
       'authenticate',
       'invoke_get_rest_api_call',
+      'request',
+      'request_json',
       'get_controller_status',
       'get_controller_full_status',
       'get_self',
@@ -188,6 +190,10 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'get_port_forwarding_rules',
       'get_static_routes',
       'get_dynamic_dns_config',
+      'get_content_filtering_policies_v2',
+      'get_traffic_rules_v2',
+      'get_traffic_routes_v2',
+      'get_qos_rules_v2',
       'get_radius_profiles',
       'get_radius_accounts',
       'get_voip_extensions',
@@ -231,6 +237,7 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'get_gateway_stats_daily',
       'get_gateway_stats_monthly',
       'get_speedtest_results',
+      'get_speedtest_history_v2',
       'get_dpi_stats',
       'get_dpi_stats_filtered',
       'get_port_forward_stats',
@@ -280,6 +287,12 @@ function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   if (/\bsession\.post\(/.test(body)) verbs.add('POST');
 
   const endpoints = new Set<string>();
+  // The additive V2 helpers pass literal resource names into a shared path
+  // builder. Read those arguments from source instead of keeping a second URL map.
+  for (const m of body.matchAll(/_(?:get_site_collection|site_resource_path)_v2\(\s*site_name,\s*['"]([^'"]+)['"]/g)) {
+    verbs.add('GET');
+    endpoints.add(`/v2/api/site/{site_name}/${m[1]}`);
+  }
   for (const m of body.matchAll(BASE_PREFIX)) {
     const path = m[1] === '' && m[2] ? m[2] : m[1];
     if (/^\/(api|v2|status|dl)\b/.test(path)) endpoints.add(normaliseEndpoint(path));
