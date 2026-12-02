@@ -97,7 +97,7 @@ for c in controller.get_unifi_site_client("default", raw=False):
     print(c.hostname or c.mac, c.ip, "wired" if c.is_wired else "wireless")
 ```
 
-`model_name` turns model codes into product names (`U7PRO` is "Access Point WiFi 7 Pro").
+`model_name` turns model codes into product names (`U7PRO` is "Access Point U7 Pro").
 Guides: [Sites and devices](https://tnware.github.io/unifi-controller-api/guides/sites-and-devices/) ·
 [Clients](https://tnware.github.io/unifi-controller-api/guides/clients/)
 

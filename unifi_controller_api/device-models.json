@@ -53,6 +53,134 @@
         },
         "adoptability": "adoptable"
     },
+    "ENVR": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "70154cb6-565a-48e4-a168-6706c71d81cf",
+                "default": "375671fb-9551-4848-817c-8269eeb651b3",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "PROTECT_APPLICATION",
+            "STORAGE"
+        ],
+        "type": "unvr",
+        "name": "ENVR",
+        "names": {
+            "abbreviation": "ENVR",
+            "fullName": "Enterprise Network Video Recorder",
+            "sku": "ENVR"
+        }
+    },
+    "ENVR-Core": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "a75c7478-c204-4613-9936-1c3fd4c05f92",
+                "default": "ce733c87-f530-4a1b-9fff-ff9499af0e44",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "PROTECT_APPLICATION",
+            "STORAGE"
+        ],
+        "diagram": [
+            "01 02 03 04 05"
+        ],
+        "ports": {
+            "rj45": [
+                1
+            ],
+            "sfp": [
+                4,
+                5
+            ],
+            "sfp28": [
+                2,
+                3
+            ]
+        },
+        "type": "unvr",
+        "name": "ENVR Core",
+        "names": {
+            "abbreviation": "ENVR Core",
+            "fullName": "Enterprise Network Video Recorder Core",
+            "sku": "ENVR-Core"
+        }
+    },
+    "G6EDGEBULLET": {
+        "adoptability": "adoptable",
+        "bleServices": [
+            {
+                "configured": "78c86cb2-e1d5-4fe9-baa8-f9164f6638d9",
+                "default": "00d64152-98db-4eb9-80cf-19c1544ad12c",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "PROTECT_APPLICATION"
+        ],
+        "type": "unvr",
+        "name": "G6 Edge Bullet",
+        "names": {
+            "abbreviation": "G6 Edge Bullet",
+            "fullName": "Camera G6 Edge Bullet",
+            "sku": "UVC-G6-Edge-Bullet"
+        }
+    },
+    "G6EDGEDOME": {
+        "adoptability": "adoptable",
+        "bleServices": [
+            {
+                "configured": "7a9ff0bb-fe27-49f6-97a1-78f6434655ae",
+                "default": "06c6d797-ba6c-43fa-a3c3-066ebdfc408e",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "PROTECT_APPLICATION"
+        ],
+        "type": "unvr",
+        "name": "G6 Edge Dome",
+        "names": {
+            "abbreviation": "G6 Edge Dome",
+            "fullName": "Camera G6 Edge Dome",
+            "sku": "UVC-G6-Edge-Dome"
+        }
+    },
+    "G6EDGETURRET": {
+        "adoptability": "adoptable",
+        "bleServices": [
+            {
+                "configured": "799db750-3ae5-45b4-a635-6c948c854fb6",
+                "default": "0623905d-5428-46e4-b237-cb6926cc4592",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "PROTECT_APPLICATION"
+        ],
+        "type": "unvr",
+        "name": "G6 Edge Turret",
+        "names": {
+            "abbreviation": "G6 Edge Turret",
+            "fullName": "Camera G6 Edge Turret",
+            "sku": "UVC-G6-Edge-Turret"
+        }
+    },
     "G7LR": {
         "name": "U7 LR",
         "names": {
@@ -119,7 +247,10 @@
         "power": {
             "capacity": 150
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "S224250": {
         "name": "US 24 250W",
@@ -151,7 +282,10 @@
         "power": {
             "capacity": 250
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "S224500": {
         "name": "US 24 500W",
@@ -183,7 +317,10 @@
         "power": {
             "capacity": 500
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "S248500": {
         "name": "US 48 500W",
@@ -219,7 +356,10 @@
         "power": {
             "capacity": 500
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "S248750": {
         "name": "US 48 750W",
@@ -255,7 +395,10 @@
         "power": {
             "capacity": 750
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "S28150": {
         "name": "US 8 150W",
@@ -286,7 +429,10 @@
         "power": {
             "capacity": 150
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "U2HSR": {
         "name": "UAP Outdoor+",
@@ -373,7 +519,7 @@
         "adoptability": "adoptable"
     },
     "U2Lv2": {
-        "name": "UAP LRv2",
+        "name": "UAP LR",
         "names": {
             "abbreviation": "UAP LR",
             "fullName": "Access Point Long-Range",
@@ -424,7 +570,7 @@
         "adoptability": "adoptable"
     },
     "U2O": {
-        "name": "Outdoor",
+        "name": "UAP Outdoor",
         "names": {
             "abbreviation": "UAP Outdoor",
             "fullName": "Access Point Outdoor",
@@ -476,7 +622,7 @@
         "adoptability": "adoptable"
     },
     "U2Sv2": {
-        "name": "UAPv2",
+        "name": "UAP",
         "names": {
             "abbreviation": "UAP",
             "fullName": "Access Point",
@@ -503,11 +649,11 @@
         "adoptability": "adoptable"
     },
     "U5O": {
-        "name": "UAP Outdoor5",
+        "name": "UAP Outdoor 5",
         "names": {
-            "abbreviation": "UAP Outdoor5",
+            "abbreviation": "UAP Outdoor 5",
             "fullName": "Access Point Outdoor 5",
-            "sku": "UAP-Outdoor5"
+            "sku": "UAP-Outdoor-5"
         },
         "type": "uap",
         "compliance": {
@@ -535,7 +681,7 @@
         "name": "U6 Enterprise",
         "names": {
             "abbreviation": "U6 Enterprise",
-            "fullName": "Access Point WiFi 6 Enterprise",
+            "fullName": "Access Point U6 Enterprise",
             "sku": "U6-Enterprise"
         },
         "type": "uap",
@@ -562,13 +708,17 @@
                 "gain": 6
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U6ENTIW": {
         "name": "U6 Enterprise IW",
         "names": {
             "abbreviation": "U6 Enterprise IW",
-            "fullName": "Access Point WiFi 6 Enterprise In-Wall",
+            "fullName": "Access Point U6 Enterprise In-Wall",
             "sku": "U6-Enterprise-IW"
         },
         "type": "uap",
@@ -603,16 +753,19 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "417f50af-9ec0-4536-b525-06385c9d9fc9",
-                "configured": "be99fb0e-4457-4d68-a4a4-e419fcfbf1e6"
+                "configured": "be99fb0e-4457-4d68-a4a4-e419fcfbf1e6",
+                "default": "417f50af-9ec0-4536-b525-06385c9d9fc9"
             }
+        ],
+        "formFactor": [
+            "WALL"
         ]
     },
     "U6EXT": {
         "name": "U6 Extender",
         "names": {
             "abbreviation": "U6 Extender",
-            "fullName": "Access Point WiFi 6 Extender",
+            "fullName": "Access Point U6 Extender",
             "sku": "U6-Extender"
         },
         "type": "uap",
@@ -640,13 +793,16 @@
                 "gain": 5
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL"
+        ]
     },
     "U6IW": {
         "name": "U6 IW",
         "names": {
             "abbreviation": "U6 IW",
-            "fullName": "Access Point WiFi 6 In-Wall",
+            "fullName": "Access Point U6 In-Wall",
             "sku": "U6-IW"
         },
         "type": "uap",
@@ -681,8 +837,8 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "883133c2-2781-4478-aa68-3338e6f3aa3c",
-                "configured": "6ffe1fae-7a9e-4f70-bc82-8fcf530f9ddc"
+                "configured": "6ffe1fae-7a9e-4f70-bc82-8fcf530f9ddc",
+                "default": "883133c2-2781-4478-aa68-3338e6f3aa3c"
             }
         ]
     },
@@ -690,7 +846,7 @@
         "name": "U6 Mesh",
         "names": {
             "abbreviation": "U6 Mesh",
-            "fullName": "Access Point WiFi 6 Mesh",
+            "fullName": "Access Point U6 Mesh",
             "sku": "U6-Mesh"
         },
         "type": "uap",
@@ -722,10 +878,45 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "519dbaaa-123c-4ac7-a906-0d38a500bc54",
-                "configured": "3be3c588-5b16-463d-9d3d-7a1616de451e"
+                "configured": "3be3c588-5b16-463d-9d3d-7a1616de451e",
+                "default": "519dbaaa-123c-4ac7-a906-0d38a500bc54"
             }
         ]
+    },
+    "U6MP": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": false,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "formFactor": [
+            "WALL",
+            "POLE"
+        ],
+        "radios": {
+            "na": {
+                "gain": 3,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 5,
+                "maxPower": 22
+            }
+        },
+        "type": "uap",
+        "name": "U6 Mesh Pro",
+        "names": {
+            "abbreviation": "U6 Mesh Pro",
+            "fullName": "Access Point U6 Mesh Pro",
+            "sku": "U6-Mesh-Pro"
+        }
     },
     "U7E": {
         "name": "UAP AC",
@@ -757,12 +948,16 @@
                 "gain": 4
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U7EDU": {
-        "name": "UAP AC EDU",
+        "name": "AC EDU",
         "names": {
-            "abbreviation": "UAP AC EDU",
+            "abbreviation": "AC EDU",
             "fullName": "Access Point AC EDU",
             "sku": "UAP-AC-EDU"
         },
@@ -860,12 +1055,16 @@
                 "gain": 4
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U7HD": {
-        "name": "UAP AC HD",
+        "name": "AC HD",
         "names": {
-            "abbreviation": "UAP AC HD",
+            "abbreviation": "AC HD",
             "fullName": "Access Point AC HD",
             "sku": "UAP-AC-HD"
         },
@@ -894,12 +1093,16 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U7IW": {
-        "name": "UAP AC IW",
+        "name": "AC IW",
         "names": {
-            "abbreviation": "UAP AC IW",
+            "abbreviation": "AC IW",
             "fullName": "Access Point AC In-Wall",
             "sku": "UAP-AC-IW"
         },
@@ -932,12 +1135,15 @@
                 "gain": 2
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL"
+        ]
     },
     "U7IWP": {
-        "name": "UAP AC IW Pro",
+        "name": "AC IW Pro",
         "names": {
-            "abbreviation": "UAP AC IW Pro",
+            "abbreviation": "AC IW Pro",
             "fullName": "Access Point AC In-Wall Pro",
             "sku": "UAP-AC-IW-Pro"
         },
@@ -970,12 +1176,15 @@
                 "gain": 5
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL"
+        ]
     },
     "U7LR": {
-        "name": "UAP AC LR",
+        "name": "AC LR",
         "names": {
-            "abbreviation": "UAP AC LR",
+            "abbreviation": "AC LR",
             "fullName": "Access Point AC Long-Range",
             "sku": "UAP-AC-LR"
         },
@@ -1003,14 +1212,18 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U7LT": {
-        "name": "UAP AC Lite",
+        "name": "AC Lite",
         "names": {
-            "abbreviation": "UAP AC Lite",
+            "abbreviation": "AC Lite",
             "fullName": "Access Point AC Lite",
-            "sku": "UAP-AC-Lite"
+            "sku": "UAP-AC-LITE"
         },
         "type": "uap",
         "compliance": {
@@ -1036,14 +1249,18 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U7MP": {
-        "name": "UAP AC M Pro",
+        "name": "AC Mesh Pro",
         "names": {
-            "abbreviation": "UAP AC Mesh Pro",
+            "abbreviation": "AC Mesh Pro",
             "fullName": "Access Point AC Mesh Pro",
-            "sku": "UAP-AC-M-Pro"
+            "sku": "UAP-AC-M-PRO"
         },
         "type": "uap",
         "compliance": {
@@ -1070,12 +1287,16 @@
                 "gain": 8
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL",
+            "POLE"
+        ]
     },
     "U7MSH": {
-        "name": "UAP AC M",
+        "name": "AC Mesh",
         "names": {
-            "abbreviation": "UAP AC Mesh",
+            "abbreviation": "AC Mesh",
             "fullName": "Access Point AC Mesh",
             "sku": "UAP-AC-M"
         },
@@ -1104,13 +1325,17 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL",
+            "POLE"
+        ]
     },
     "U7NHD": {
-        "name": "nanoHD",
+        "name": "Nano HD",
         "names": {
-            "abbreviation": "UAP nanoHD",
-            "fullName": "Access Point nanoHD",
+            "abbreviation": "Nano HD",
+            "fullName": "Access Point Nano HD",
             "sku": "UAP-nanoHD"
         },
         "type": "uap",
@@ -1138,7 +1363,11 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U7O": {
         "name": "UAP AC Outdoor",
@@ -1171,7 +1400,11 @@
                 "gain": 4
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL",
+            "POLE"
+        ]
     },
     "U7P": {
         "name": "UAP Pro",
@@ -1204,12 +1437,16 @@
                 "gain": 5
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U7PG2": {
-        "name": "UAP AC Pro",
+        "name": "AC Pro",
         "names": {
-            "abbreviation": "UAP AC Pro",
+            "abbreviation": "AC Pro",
             "fullName": "Access Point AC Pro",
             "sku": "UAP-AC-Pro"
         },
@@ -1238,13 +1475,54 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
+    },
+    "U7PIW": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "formFactor": [
+            "WALL"
+        ],
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 26
+            },
+            "na": {
+                "gain": 3,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 5,
+                "maxPower": 22
+            }
+        },
+        "type": "uap",
+        "name": "U7 Pro Wall",
+        "names": {
+            "abbreviation": "U7 Pro Wall",
+            "fullName": "Access Point U7 Pro Wall",
+            "sku": "U7-Pro-Wall"
+        }
     },
     "U7PRO": {
         "name": "U7 Pro",
         "names": {
             "abbreviation": "U7 Pro",
-            "fullName": "Access Point WiFi 7 Pro",
+            "fullName": "Access Point U7 Pro",
             "sku": "U7-Pro"
         },
         "type": "uap",
@@ -1272,12 +1550,54 @@
                 "gain": 6
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
+    },
+    "U7PROMAX": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ],
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 26
+            },
+            "na": {
+                "gain": 6,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 22
+            }
+        },
+        "type": "uap",
+        "name": "U7 Pro Max",
+        "names": {
+            "abbreviation": "U7 Pro Max",
+            "fullName": "Access Point U7 Pro Max",
+            "sku": "U7-Pro-Max"
+        }
     },
     "U7SHD": {
-        "name": "UAP AC SHD",
+        "name": "AC SHD",
         "names": {
-            "abbreviation": "UAP AC SHD",
+            "abbreviation": "AC SHD",
             "fullName": "Access Point AC SHD",
             "sku": "UAP-AC-SHD"
         },
@@ -1308,13 +1628,17 @@
                 "gain": 6
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "U7UKU": {
-        "name": "Swiss Army Knife Ultra",
+        "name": "UK Ultra",
         "names": {
-            "abbreviation": "UK-Ultra",
-            "fullName": "Swiss Army Knife Ultra",
+            "abbreviation": "UK Ultra",
+            "fullName": "Swiss Army Knife",
             "sku": "UK-Ultra"
         },
         "type": "uap",
@@ -1337,14 +1661,39 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL",
+            "POLE",
+            "TABLE"
+        ]
+    },
+    "UACCEA03": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "WIRELESS_SWITCH"
+        ],
+        "diagram": [
+            "01"
+        ],
+        "ports": {
+            "standard": 1
+        },
+        "type": "uacc",
+        "name": "UDB IoT",
+        "names": {
+            "abbreviation": "UDB IoT",
+            "fullName": "Device Bridge IoT",
+            "sku": "UDB-IoT"
+        }
     },
     "UACCMPOEAF": {
-        "name": "Magic PoE",
+        "name": "UDB",
         "names": {
-            "abbreviation": "Magic PoE",
-            "fullName": "UACC Magic PoE",
-            "sku": "Magic PoE"
+            "abbreviation": "UDB",
+            "fullName": "Device Bridge",
+            "sku": "UDB"
         },
         "type": "uacc",
         "deviceCapabilities": [
@@ -1356,17 +1705,20 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "0ff18683-789e-41c8-943b-c24c9def7fd8",
-                "configured": "4dd748ce-d16d-49e3-9e6d-f1642423b77b"
+                "configured": "4dd748ce-d16d-49e3-9e6d-f1642423b77b",
+                "default": "0ff18683-789e-41c8-943b-c24c9def7fd8"
             }
+        ],
+        "diagram": [
+            "01"
         ]
     },
     "UAE6": {
-        "name": "U6 Extender EA",
+        "name": "U6 Extender",
         "names": {
             "abbreviation": "U6 Extender",
-            "fullName": "Access Point WiFi 6 Extender",
-            "sku": "U6-Extender-EA"
+            "fullName": "Access Point U6 Extender",
+            "sku": "U6-Extender"
         },
         "type": "uap",
         "deviceCapabilities": [
@@ -1391,17 +1743,17 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "c1903f50-9391-44a3-9b27-7b5a370da94f",
-                "configured": "70f9ce41-e4ea-40e7-9ffe-1f42635d3e52"
+                "configured": "70f9ce41-e4ea-40e7-9ffe-1f42635d3e52",
+                "default": "c1903f50-9391-44a3-9b27-7b5a370da94f"
             }
         ]
     },
     "UAIW6": {
-        "name": "U6 IW EA",
+        "name": "U6 IW",
         "names": {
             "abbreviation": "U6 IW",
-            "fullName": "Access Point WiFi 6 In-Wall",
-            "sku": "U6-IW-EA"
+            "fullName": "Access Point U6 In-Wall",
+            "sku": "U6-IW"
         },
         "type": "uap",
         "compliance": {
@@ -1436,16 +1788,19 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "f06176a5-109f-45f0-9734-8d3be87f6db8",
-                "configured": "53860c6c-2ca8-450b-9138-6d8fbb300fb5"
+                "configured": "53860c6c-2ca8-450b-9138-6d8fbb300fb5",
+                "default": "f06176a5-109f-45f0-9734-8d3be87f6db8"
             }
+        ],
+        "formFactor": [
+            "WALL"
         ]
     },
     "UAL6": {
         "name": "U6 Lite",
         "names": {
             "abbreviation": "U6 Lite",
-            "fullName": "Access Point WiFi 6 Lite",
+            "fullName": "Access Point U6 Lite",
             "sku": "U6-Lite"
         },
         "type": "uap",
@@ -1476,16 +1831,20 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "1e6e3f47-38e5-429c-a94f-01475e44e9d0",
-                "configured": "5a65862d-604b-4ff1-8177-940aabca7d21"
+                "configured": "5a65862d-604b-4ff1-8177-940aabca7d21",
+                "default": "1e6e3f47-38e5-429c-a94f-01475e44e9d0"
             }
+        ],
+        "formFactor": [
+            "CEILING",
+            "WALL"
         ]
     },
     "UALR6": {
-        "name": "U6 LR EA",
+        "name": "U6 LR",
         "names": {
             "abbreviation": "U6 LR",
-            "fullName": "Access Point WiFi 6 Long-Range",
+            "fullName": "Access Point U6 Long-Range",
             "sku": "U6-LR-EA"
         },
         "type": "uap",
@@ -1520,7 +1879,7 @@
         "name": "U6 LR",
         "names": {
             "abbreviation": "U6 LR",
-            "fullName": "Access Point WiFi 6 Long-Range",
+            "fullName": "Access Point U6 Long-Range",
             "sku": "U6-LR"
         },
         "type": "uap",
@@ -1552,16 +1911,20 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "883ff5a6-f60a-4b56-a0a3-9e22bf1b91f2",
-                "configured": "3e6e0806-6562-4a01-b6cd-e3409c5f9627"
+                "configured": "3e6e0806-6562-4a01-b6cd-e3409c5f9627",
+                "default": "883ff5a6-f60a-4b56-a0a3-9e22bf1b91f2"
             }
+        ],
+        "formFactor": [
+            "CEILING",
+            "WALL"
         ]
     },
     "UALR6v3": {
         "name": "U6 LR",
         "names": {
             "abbreviation": "U6 LR",
-            "fullName": "Access Point WiFi 6 Long-Range",
+            "fullName": "Access Point U6 Long-Range",
             "sku": "U6-LR"
         },
         "type": "uap",
@@ -1620,14 +1983,18 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
     },
     "UAM6": {
-        "name": "U6 Mesh EA",
+        "name": "U6 Mesh",
         "names": {
             "abbreviation": "U6 Mesh",
-            "fullName": "Access Point WiFi 6 Mesh",
-            "sku": "U6-Mesh-EA"
+            "fullName": "Access Point U6 Mesh",
+            "sku": "U6-Mesh"
         },
         "type": "uap",
         "deviceCapabilities": [
@@ -1649,7 +2016,12 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL",
+            "POLE",
+            "TABLE"
+        ]
     },
     "UAP6": {
         "name": "U6 LR",
@@ -1690,7 +2062,7 @@
         "name": "U6 Pro",
         "names": {
             "abbreviation": "U6 Pro",
-            "fullName": "Access Point WiFi 6 Pro",
+            "fullName": "Access Point U6 Pro",
             "sku": "U6-Pro"
         },
         "type": "uap",
@@ -1721,16 +2093,690 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "03cb814b-0000-40df-9d6f-7c8271da8a89",
-                "configured": "892d0802-4ac4-429b-b937-d0e604ebdee7"
+                "configured": "892d0802-4ac4-429b-b937-d0e604ebdee7",
+                "default": "03cb814b-0000-40df-9d6f-7c8271da8a89"
             }
+        ],
+        "formFactor": [
+            "CEILING",
+            "WALL"
         ]
+    },
+    "UAPA693": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "radios": {
+            "na": {
+                "gain": 5,
+                "maxPower": 24
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 23
+            }
+        },
+        "systemIdHexadecimal": "a693",
+        "type": "uap",
+        "name": "U7 Lite",
+        "names": {
+            "abbreviation": "U7 Lite",
+            "fullName": "Access Point U7 Lite",
+            "sku": "U7-Lite"
+        }
+    },
+    "UAPA697": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 29
+            },
+            "na": {
+                "gain": 6,
+                "maxPower": 29
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 22
+            }
+        },
+        "type": "uap",
+        "name": "E7",
+        "names": {
+            "abbreviation": "E7",
+            "fullName": "Access Point E7",
+            "sku": "E7"
+        }
+    },
+    "UAPA698": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 29
+            },
+            "na": {
+                "gain": 6,
+                "maxPower": 29
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 22
+            }
+        },
+        "type": "uap",
+        "name": "E7 Campus",
+        "names": {
+            "abbreviation": "E7 Campus",
+            "fullName": "Access Point E7 Campus",
+            "sku": "E7-Campus"
+        }
+    },
+    "UAPA699": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "radios": {
+            "6e": {
+                "maxPower": 30
+            },
+            "na": {
+                "maxPower": 30
+            }
+        },
+        "systemIdHexadecimal": "a699",
+        "type": "uap",
+        "name": "E7 Audience",
+        "names": {
+            "abbreviation": "E7 Audience",
+            "fullName": "Access Point E7 Audience",
+            "sku": "E7-Audience"
+        }
+    },
+    "UAPA69E": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "radios": {
+            "na": {
+                "gain": 4,
+                "maxPower": 24
+            },
+            "ng": {
+                "gain": 5,
+                "maxPower": 23
+            }
+        },
+        "systemIdHexadecimal": "a69e",
+        "type": "uap",
+        "name": "U7 Mesh",
+        "names": {
+            "abbreviation": "U7 Mesh",
+            "fullName": "Access Point U7 Mesh",
+            "sku": "U7-Mesh"
+        }
+    },
+    "UAPA6A4": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 23
+            },
+            "na": {
+                "gain": 6,
+                "maxPower": 29
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 23
+            }
+        },
+        "systemIdHexadecimal": "a6a4",
+        "type": "uap",
+        "name": "U7 Pro XGS",
+        "names": {
+            "abbreviation": "U7 Pro XGS",
+            "fullName": "Access Point U7 Pro XGS",
+            "sku": "U7-Pro-XGS"
+        }
+    },
+    "UAPA6A5": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH",
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "ax": true,
+            "bandsteer": true,
+            "gen": 2
+        },
+        "hybrid": "uap+usw",
+        "ports": {
+            "standard": 2
+        },
+        "radios": {
+            "na": {
+                "gain": 8,
+                "maxPower": 24
+            },
+            "ng": {
+                "gain": 3,
+                "maxPower": 23
+            }
+        },
+        "systemIdHexadecimal": "a6a5",
+        "type": "uap",
+        "name": "U7 In-Wall",
+        "names": {
+            "abbreviation": "U7 In-Wall",
+            "fullName": "Access Point U7 In Wall",
+            "sku": "U7-IW"
+        }
+    },
+    "UAPA6A6": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "radios": {
+            "6e": {
+                "maxPower": 23
+            },
+            "na": {
+                "maxPower": 26
+            },
+            "ng": {
+                "maxPower": 22
+            }
+        },
+        "systemIdHexadecimal": "a6a6",
+        "type": "uap",
+        "name": "U7 Pro Outdoor",
+        "names": {
+            "abbreviation": "U7 Pro Outdoor",
+            "fullName": "Access Point U7 Pro Outdoor",
+            "sku": "U7-Pro-Outdoor"
+        }
+    },
+    "UAPA6A9": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 23
+            },
+            "na": {
+                "gain": 6,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 22
+            }
+        },
+        "systemIdHexadecimal": "a6a9",
+        "type": "uap",
+        "name": "U7 Pro XG",
+        "names": {
+            "abbreviation": "U7 Pro XG",
+            "fullName": "Access Point U7 Pro XG",
+            "sku": "U7-Pro-XG"
+        }
+    },
+    "UAPA6AB": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": false
+        },
+        "radios": {
+            "6e": {
+                "maxPower": 30
+            },
+            "na": {
+                "maxPower": 30
+            }
+        },
+        "systemIdHexadecimal": "a6ab",
+        "type": "uap",
+        "name": "E7 Audience",
+        "names": {
+            "abbreviation": "E7 Audience",
+            "fullName": "Access Point E7 Audience",
+            "sku": "E7-Audience-EU"
+        }
+    },
+    "UAPA6AC": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 23
+            },
+            "na": {
+                "gain": 6,
+                "maxPower": 29
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 23
+            }
+        },
+        "systemIdHexadecimal": "a6ac",
+        "type": "uap",
+        "name": "U7 Pro XGS",
+        "names": {
+            "abbreviation": "U7 Pro XGS",
+            "fullName": "Access Point U7 Pro XGS",
+            "sku": "U7-Pro-XGS-B"
+        }
+    },
+    "UAPA6AE": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 23
+            },
+            "na": {
+                "gain": 6,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 22
+            }
+        },
+        "systemIdHexadecimal": "a6ae",
+        "type": "uap",
+        "name": "U7 Pro XG",
+        "names": {
+            "abbreviation": "U7 Pro XG",
+            "fullName": "Access Point U7 Pro XG",
+            "sku": "U7-Pro-XG-B"
+        }
+    },
+    "UAPA6AF": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": false
+        },
+        "radios": {
+            "6e": {
+                "maxPower": 30
+            },
+            "na": {
+                "maxPower": 30
+            }
+        },
+        "systemIdHexadecimal": "a699",
+        "type": "uap",
+        "name": "E7 Audience Indoor",
+        "names": {
+            "abbreviation": "E7 Audience Indoor",
+            "fullName": "Access Point E7 Audience Indoor",
+            "sku": "E7-Audience-Indoor"
+        }
+    },
+    "UAPA6B0": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "radios": {
+            "na": {
+                "maxPower": 29
+            },
+            "ng": {
+                "maxPower": 22
+            }
+        },
+        "systemIdHexadecimal": "a6b0",
+        "type": "uap",
+        "name": "U7 Pro Outdoor",
+        "names": {
+            "abbreviation": "U7 Pro Outdoor",
+            "fullName": "Access Point U7 Pro Outdoor",
+            "sku": "U7-Pro-Outdoor-EU"
+        }
+    },
+    "UAPA6B1": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "radios": {
+            "na": {
+                "gain": 12,
+                "maxPower": 30
+            },
+            "ng": {
+                "gain": 9,
+                "maxPower": 23
+            }
+        },
+        "type": "uap",
+        "name": "E7 Campus",
+        "names": {
+            "abbreviation": "E7 Campus",
+            "fullName": "Access Point E7 Campus",
+            "sku": "E7-Campus-EU"
+        }
+    },
+    "UAPA6B3": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "gen": 2,
+            "outdoorModeSupport": false
+        },
+        "radios": {
+            "na": {
+                "gain": 4,
+                "maxPower": 23
+            },
+            "ng": {
+                "gain": 6,
+                "maxPower": 29
+            }
+        },
+        "systemIdHexadecimal": "a6b3",
+        "type": "uap",
+        "name": "U7 Long-Range",
+        "names": {
+            "abbreviation": "U7 Long-Range",
+            "fullName": "Access Point U7 Long-Range",
+            "sku": "U7-LR"
+        }
+    },
+    "UAPA6BA": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "ax": true,
+            "bandsteer": true,
+            "gen": 2
+        },
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 24
+            },
+            "na": {
+                "gain": 6,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 23
+            }
+        },
+        "systemIdHexadecimal": "a6ba",
+        "type": "uap",
+        "name": "U7 Pro XG Wall",
+        "names": {
+            "abbreviation": "U7 Pro XG Wall",
+            "fullName": "Access Point U7 Pro XG Wall",
+            "sku": "U7-Pro-XG-Wall"
+        }
+    },
+    "UAPA6BC": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": false
+        },
+        "radios": {
+            "6e": {
+                "gain": 12,
+                "maxPower": 30
+            },
+            "na": {
+                "gain": 9,
+                "maxPower": 23
+            },
+            "ng": {
+                "gain": 12,
+                "maxPower": 30
+            }
+        },
+        "type": "uap",
+        "name": "E7 Campus Indoor",
+        "names": {
+            "abbreviation": "E7 Campus Indoor",
+            "fullName": "Access Point E7 Campus Indoor",
+            "sku": "E7-Campus-Indoor"
+        }
+    },
+    "UAPA6BE": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "radios": {
+            "na": {
+                "gain": 5,
+                "maxPower": 24
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 23
+            }
+        },
+        "systemIdHexadecimal": "a6be",
+        "type": "uap",
+        "name": "U7 Industrial",
+        "names": {
+            "abbreviation": "U7 Industrial",
+            "fullName": "Access Point U7 Industrial",
+            "sku": "U7-Industrial"
+        }
+    },
+    "UAPA6BF": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2
+        },
+        "radios": {
+            "na": {
+                "gain": 5,
+                "maxPower": 24
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 23
+            }
+        },
+        "systemIdHexadecimal": "a6bf",
+        "type": "uap",
+        "name": "U7 Mesh Wall",
+        "names": {
+            "abbreviation": "U7 Mesh Wall",
+            "fullName": "Access Point U7 Mesh Wall",
+            "sku": "U7-Mesh-Wall"
+        }
+    },
+    "UAPEA07": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [],
+        "diagram": [
+            "01"
+        ],
+        "ports": {
+            "usbc": [
+                1
+            ]
+        },
+        "type": "uacc",
+        "name": "AirWire",
+        "names": {
+            "abbreviation": "AirWire",
+            "fullName": "AirWire",
+            "sku": "U-AirWire"
+        }
     },
     "UAPL6": {
         "name": "U6+",
         "names": {
             "abbreviation": "U6+",
-            "fullName": "Access Point WiFi 6+",
+            "fullName": "Access Point U6+",
             "sku": "U6+"
         },
         "type": "uap",
@@ -1770,17 +2816,87 @@
         ],
         "bleServices": [
             {
-                "default": "6868ac9f-fb18-4f2c-9b01-50ab0743907d",
-                "configured": "8eeb0dea-f4cd-4c8a-8e6e-5e385ca18dae"
+                "configured": "8eeb0dea-f4cd-4c8a-8e6e-5e385ca18dae",
+                "default": "6868ac9f-fb18-4f2c-9b01-50ab0743907d"
             }
         ],
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "CEILING",
+            "WALL"
+        ]
+    },
+    "UAVAA06": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "PROAV"
+        ],
+        "diagram": [
+            "01 02 03 04 __ 05 06 09 08 __ 07"
+        ],
+        "ports": {
+            "hdmi": [
+                5,
+                6
+            ],
+            "ir": [
+                8
+            ],
+            "meta": {
+                "01": {
+                    "direction": "input"
+                },
+                "02": {
+                    "direction": "input"
+                },
+                "03": {
+                    "direction": "output"
+                },
+                "04": {
+                    "direction": "output"
+                },
+                "05": {
+                    "direction": "input",
+                    "rotation": "90deg"
+                },
+                "06": {
+                    "direction": "output",
+                    "rotation": "90deg"
+                },
+                "07": {
+                    "uplinkPort": true
+                },
+                "09": {
+                    "direction": "input",
+                    "rotation": "90deg"
+                }
+            },
+            "standard": [
+                7
+            ],
+            "usbc": [
+                9
+            ],
+            "xlr": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        "type": "uav",
+        "name": "EAV Bridge",
+        "names": {
+            "abbreviation": "EAV Bridge",
+            "fullName": "EAV Bridge",
+            "sku": "EAVBRIDGE"
+        }
     },
     "UBB": {
         "name": "UBB",
         "names": {
             "abbreviation": "UBB",
-            "fullName": "Building-to-Building Bridge",
+            "fullName": "Building Bridge",
             "sku": "UBB"
         },
         "type": "ubb",
@@ -1792,13 +2908,17 @@
         "deviceCapabilities": [
             "BUILDING_BRIDGE"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL",
+            "POLE"
+        ]
     },
     "UBBXG": {
         "name": "UBB XG",
         "names": {
             "abbreviation": "UBB XG",
-            "fullName": "Building-to-Building Bridge XG",
+            "fullName": "Building Bridge XG",
             "sku": "UBB-XG"
         },
         "type": "ubb",
@@ -1810,13 +2930,125 @@
         "deviceCapabilities": [
             "BUILDING_BRIDGE"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL",
+            "POLE"
+        ]
+    },
+    "UCGMAX": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "b243c5fd-a23d-4ce2-9b3a-1529329e1590",
+                "default": "82acc782-9c97-4e87-b1f9-a3c5be3ad9e9"
+            }
+        ],
+        "deviceCapabilities": [
+            "GATEWAY",
+            "SWITCH",
+            "NETWORK_APPLICATION",
+            "PROTECT_APPLICATION",
+            "CONTROLLER",
+            "APPLICATION_MODE"
+        ],
+        "diagram": [
+            "05 04 03 02 01"
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 78
+        },
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_PORT_ISOLATION",
+            "SWITCH_CAP_STORM_CONTROL",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED",
+            "SWITCH_CAP_EGRESS_RATE_LIMIT"
+        ],
+        "linkNegotiation": {
+            "eth3": {
+                "portIdx": 4,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth4": {
+                "portIdx": 5,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            }
+        },
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        },
+        "networkGroups": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "LAN",
+            "eth4": "WAN"
+        },
+        "optionalWanPortIndexes": [
+            4
+        ],
+        "ports": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "LAN",
+            "eth4": "WAN"
+        },
+        "subtypes": [
+            "ugw",
+            "usw"
+        ],
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "type": "udm",
+        "name": "UCG Max",
+        "names": {
+            "abbreviation": "UCG Max",
+            "fullName": "Cloud Gateway Max",
+            "sku": "UCG-Max"
+        }
     },
     "UCI": {
-        "name": "Cable Internet",
+        "name": "UCI",
         "names": {
             "abbreviation": "UCI",
-            "fullName": "UniFi Cable Internet",
+            "fullName": "Cable Internet",
             "sku": "UCI"
         },
         "type": "uci",
@@ -1827,7 +3059,10 @@
         ],
         "ports": {
             "standard": 1
-        }
+        },
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "UCK": {
         "name": "UCK",
@@ -1846,7 +3081,10 @@
             "CLOUD_KEY",
             "NETWORK_APPLICATION"
         ],
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "UCK-v2": {
         "name": "UCK",
@@ -1865,13 +3103,16 @@
             "CLOUD_KEY",
             "NETWORK_APPLICATION"
         ],
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "UCK-v3": {
         "name": "UCK",
         "names": {
             "abbreviation": "UCK",
-            "fullName": "Cloud Key",
+            "fullName": "CloudKey",
             "sku": "UCK"
         },
         "type": "uck",
@@ -1886,18 +3127,21 @@
         ],
         "bleServices": [
             {
-                "default": "bc3caa52-e57c-4eb3-a609-ed7310564517",
-                "configured": "054e1ac8-1ad8-4c10-a0de-e55fc4f268e5"
+                "configured": "054e1ac8-1ad8-4c10-a0de-e55fc4f268e5",
+                "default": "bc3caa52-e57c-4eb3-a609-ed7310564517"
             }
         ],
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "UCKENT": {
         "name": "UCK Enterprise",
         "names": {
-            "abbreviation": "UCK Ent",
-            "fullName": "Cloud Key Enterprise",
-            "sku": "UCK-Enterprise"
+            "abbreviation": "UCK Enterprise",
+            "fullName": "CloudKey Enterprise",
+            "sku": "CK-Enterprise"
         },
         "type": "uck",
         "compliance": {
@@ -1911,20 +3155,23 @@
         ],
         "bleServices": [
             {
-                "default": "4c96be8e-9a26-40a7-8dbb-00f59314e7de",
                 "configured": "add7492c-e71c-420f-9f02-881f068e955f",
+                "default": "4c96be8e-9a26-40a7-8dbb-00f59314e7de",
                 "features": {
                     "ucore": true
                 }
             }
         ],
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "UCKG2": {
         "name": "UCK G2",
         "names": {
             "abbreviation": "UCK G2",
-            "fullName": "Cloud Key Gen2",
+            "fullName": "CloudKey",
             "sku": "UCK-G2"
         },
         "type": "uck",
@@ -1939,25 +3186,28 @@
         ],
         "bleServices": [
             {
-                "default": "78c68045-eba1-40f3-bf5e-52bc7f9ed797",
-                "configured": "45caadb4-6de8-4466-9680-313f1a692594"
+                "configured": "45caadb4-6de8-4466-9680-313f1a692594",
+                "default": "78c68045-eba1-40f3-bf5e-52bc7f9ed797"
             },
             {
-                "default": "c6c75474-090d-4ed0-813e-c77d3dae9e33",
                 "configured": "f6ac3f8a-6c0b-4403-a1bc-8bf4b5d13dd8",
+                "default": "c6c75474-090d-4ed0-813e-c77d3dae9e33",
                 "features": {
                     "ucore": true
                 }
             }
         ],
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "UCKP": {
         "name": "UCK G2 Plus",
         "names": {
             "abbreviation": "UCK G2 Plus",
-            "fullName": "Cloud Key Gen2 Plus",
-            "sku": "UCK-G2-Plus"
+            "fullName": "CloudKey+",
+            "sku": "UCK-G2-PLUS"
         },
         "type": "uck",
         "compliance": {
@@ -1967,22 +3217,26 @@
         },
         "deviceCapabilities": [
             "CLOUD_KEY",
-            "NETWORK_APPLICATION"
+            "NETWORK_APPLICATION",
+            "PROTECT_APPLICATION"
         ],
         "bleServices": [
             {
-                "default": "59352787-2e1d-4dcd-874d-d351b6a8938d",
-                "configured": "9287211b-af83-4542-97fb-f9a845475309"
+                "configured": "9287211b-af83-4542-97fb-f9a845475309",
+                "default": "59352787-2e1d-4dcd-874d-d351b6a8938d"
             },
             {
-                "default": "d5f28bcd-c761-4ae0-a8f2-dfaa7e8bf1c5",
                 "configured": "e756dc71-b12c-442c-9c43-efa65ec5fdd8",
+                "default": "d5f28bcd-c761-4ae0-a8f2-dfaa7e8bf1c5",
                 "features": {
                     "ucore": true
                 }
             }
         ],
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "UCMSH": {
         "name": "UAP XG Mesh",
@@ -2044,7 +3298,79 @@
                 "gain": 6
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL",
+            "POLE"
+        ]
+    },
+    "UDB": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "BUILDING_BRIDGE"
+        ],
+        "diagram": [
+            "01 02"
+        ],
+        "formFactor": [
+            "WALL",
+            "TABLE"
+        ],
+        "ports": {
+            "standard": [
+                0,
+                1
+            ]
+        },
+        "systemIdHexadecimal": "e801",
+        "type": "udb",
+        "name": "UDB Pro",
+        "names": {
+            "abbreviation": "UDB Pro",
+            "fullName": "Device Bridge Pro",
+            "sku": "UDB-Pro"
+        }
+    },
+    "UDBA69F": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "BUILDING_BRIDGE",
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ports": {
+            "standard": 8
+        },
+        "systemIdHexadecimal": "a69f",
+        "type": "udb",
+        "name": "UDB Switch",
+        "names": {
+            "abbreviation": "UDB Switch",
+            "fullName": "Device Bridge Switch",
+            "sku": "UDB-Switch"
+        }
+    },
+    "UDBE802": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "BUILDING_BRIDGE"
+        ],
+        "systemIdHexadecimal": "e802",
+        "type": "udb",
+        "name": "UDB Pro Sector",
+        "names": {
+            "abbreviation": "UDB Pro Sector",
+            "fullName": "Device Bridge Pro Sector",
+            "sku": "UDB-Pro-Sector"
+        }
     },
     "UDC48X6": {
         "name": "USW Leaf",
@@ -2074,9 +3400,12 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "f04efea7-faf0-4637-afd5-bee983444005",
-                "configured": "f5f0fc99-0867-427c-a231-6a028a104efd"
+                "configured": "f5f0fc99-0867-427c-a231-6a028a104efd",
+                "default": "f04efea7-faf0-4637-afd5-bee983444005"
             }
+        ],
+        "formFactor": [
+            "RACK_1U"
         ]
     },
     "UDM": {
@@ -2135,8 +3464,8 @@
         },
         "bleServices": [
             {
-                "default": "59a52bba-e33b-4739-a82d-7e875c8ded0e",
-                "configured": "d83b80e3-e81f-4f66-879b-779be5f6a693"
+                "configured": "d83b80e3-e81f-4f66-879b-779be5f6a693",
+                "default": "59a52bba-e33b-4739-a82d-7e875c8ded0e"
             }
         ],
         "details": {
@@ -2165,7 +3494,257 @@
                 ]
             }
         },
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 10,
+                    "soft": 3
+                },
+                "performance": {
+                    "hard": 5,
+                    "soft": 3
+                }
+            }
+        },
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        }
+    },
+    "UDMA67A": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "ed363c4b-f06e-4579-a977-90f31f590bfb",
+                "default": "b1d99fca-9a07-45bb-8aba-c09685b10e8b"
+            }
+        ],
+        "deviceCapabilities": [
+            "GATEWAY",
+            "SWITCH",
+            "ACCESS_POINT",
+            "NETWORK_APPLICATION",
+            "PROTECT_APPLICATION",
+            "CONTROLLER",
+            "APPLICATION_MODE"
+        ],
+        "diagram": [
+            "01 02 03 04 05"
+        ],
+        "features": {
+            "poe": true
+        },
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 10,
+                    "soft": 3
+                },
+                "performance": {
+                    "hard": 5,
+                    "soft": 3
+                }
+            }
+        },
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_PORT_ISOLATION",
+            "SWITCH_CAP_STORM_CONTROL",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED",
+            "SWITCH_CAP_EGRESS_RATE_LIMIT"
+        ],
+        "linkNegotiation": {
+            "eth2": {
+                "portIdx": 3,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth3": {
+                "portIdx": 4,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth4": {
+                "portIdx": 5,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            }
+        },
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        },
+        "networkGroups": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "WAN",
+            "eth4": "WAN2"
+        },
+        "ports": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "WAN",
+            "eth4": "WAN2"
+        },
+        "power": {
+            "capacity": 40
+        },
+        "radios": {
+            "6e": {
+                "gain": 6,
+                "maxPower": 24
+            },
+            "na": {
+                "gain": 7,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 5,
+                "maxPower": 23
+            }
+        },
+        "subtypes": [
+            "ugw",
+            "usw"
+        ],
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "type": "udm",
+        "name": "UDR7",
+        "names": {
+            "abbreviation": "UDR7",
+            "fullName": "Dream Router 7",
+            "sku": "UDR7"
+        }
+    },
+    "UDMA69B": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "84edc8a6-a5a1-4d09-8cf9-21fd6cdcd20c",
+                "default": "eae65307-0f03-4a8e-816f-071b8d65fc83"
+            }
+        ],
+        "deviceCapabilities": [
+            "GATEWAY",
+            "SWITCH",
+            "ACCESS_POINT",
+            "NETWORK_APPLICATION"
+        ],
+        "diagram": [
+            "01 02"
+        ],
+        "features": {
+            "ac": true,
+            "ax": true,
+            "bandsteer": true,
+            "gen": 2
+        },
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 10,
+                    "soft": 3
+                },
+                "performance": {
+                    "hard": 5,
+                    "soft": 3
+                }
+            }
+        },
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_PORT_ISOLATION",
+            "SWITCH_CAP_STORM_CONTROL",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED",
+            "SWITCH_CAP_EGRESS_RATE_LIMIT"
+        ],
+        "linkNegotiation": {
+            "eth1": {
+                "portIdx": 2,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "5000 FDX",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            }
+        },
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        },
+        "networkGroups": {
+            "eth0": "LAN",
+            "eth1": "WAN"
+        },
+        "ports": {
+            "eth0": "LAN",
+            "eth1": "WAN"
+        },
+        "power": {
+            "capacity": 40
+        },
+        "radios": {
+            "6e": {
+                "gain": 3,
+                "maxPower": 26
+            },
+            "na": {
+                "gain": 4,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 3,
+                "maxPower": 26
+            }
+        },
+        "subtypes": [
+            "ugw",
+            "usw",
+            "uap"
+        ],
+        "type": "udm",
+        "name": "Express 7",
+        "names": {
+            "abbreviation": "Express 7",
+            "fullName": "Express 7",
+            "sku": "UX7"
+        }
     },
     "UDMA6A8": {
         "name": "UCG Fiber",
@@ -2177,7 +3756,6 @@
         "type": "udm",
         "deviceCapabilities": [
             "GATEWAY",
-            "SWITCH",
             "NETWORK_APPLICATION",
             "PROTECT_APPLICATION"
         ],
@@ -2190,11 +3768,10 @@
             "SWITCH_CAP_EGRESS_RATE_LIMIT"
         ],
         "subtypes": [
-            "ugw",
-            "usw"
+            "ugw"
         ],
         "diagram": [
-            "01 02 03 04 __ 05 06 07"
+            "01 02 03 04 05 06 07"
         ],
         "ports": {
             "eth0": "LAN",
@@ -2203,7 +3780,18 @@
             "eth3": "LAN",
             "eth4": "WAN",
             "eth5": "LAN",
-            "eth6": "WAN2"
+            "eth6": "WAN2",
+            "plus": [
+                6,
+                7
+            ],
+            "standard": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
         },
         "networkGroups": {
             "eth0": "LAN",
@@ -2214,12 +3802,312 @@
             "eth5": "LAN",
             "eth6": "WAN2"
         },
-        "adoptability": "standalone"
+        "adoptability": "adoptable",
+        "bleServices": [
+            {
+                "configured": "d809a963-062e-4cd8-907c-b690a6d6ace4",
+                "default": "4864277a-ad9e-4aed-97ab-8be24aa8798c"
+            }
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 77
+        },
+        "linkNegotiation": {
+            "eth0": {
+                "portIdx": 1,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth1": {
+                "portIdx": 2,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth2": {
+                "portIdx": 3,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth3": {
+                "portIdx": 4,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth4": {
+                "portIdx": 5,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "5000 FDX",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth5": {
+                "portIdx": 6,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            },
+            "eth6": {
+                "portIdx": 7,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            }
+        },
+        "mdnsLimits": {
+            "hard": 50,
+            "soft": 20
+        },
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ]
+    },
+    "UDMA6AD": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "e716f54d-2345-4912-aded-dad64fa8dea9",
+                "default": "351a9633-e8e9-45d2-9d4a-c3d43dfe70c2"
+            }
+        ],
+        "deviceCapabilities": [
+            "GATEWAY",
+            "ACCESS_POINT",
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06"
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 77
+        },
+        "mdnsLimits": {
+            "hard": 50,
+            "soft": 20
+        },
+        "radios": {
+            "na": {
+                "gain": 5,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 3,
+                "maxPower": 23
+            }
+        },
+        "subtypes": [
+            "ugw",
+            "uap",
+            "usw"
+        ],
+        "type": "udm",
+        "name": "UCG Industrial",
+        "names": {
+            "abbreviation": "UCG Industrial",
+            "fullName": "Cloud Gateway Industrial",
+            "sku": "UCG-Industrial"
+        }
+    },
+    "UDMA6B9": {
+        "adoptability": "standalone",
+        "deviceCapabilities": [
+            "GATEWAY",
+            "SWITCH",
+            "ACCESS_POINT",
+            "NETWORK_APPLICATION",
+            "PROTECT_APPLICATION",
+            "CONTROLLER",
+            "APPLICATION_MODE"
+        ],
+        "diagram": [
+            "01 02 03 04 05"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 10,
+                    "soft": 3
+                },
+                "performance": {
+                    "hard": 5,
+                    "soft": 3
+                }
+            }
+        },
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_PORT_ISOLATION",
+            "SWITCH_CAP_STORM_CONTROL",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED",
+            "SWITCH_CAP_EGRESS_RATE_LIMIT"
+        ],
+        "linkNegotiation": {
+            "eth2": {
+                "portIdx": 3,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth3": {
+                "portIdx": 4,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth4": {
+                "portIdx": 5,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            }
+        },
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        },
+        "networkGroups": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "WAN",
+            "eth4": "WAN2"
+        },
+        "ports": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "WAN",
+            "eth4": "WAN2"
+        },
+        "power": {
+            "capacity": 40
+        },
+        "radios": {
+            "6e": {
+                "gain": 8,
+                "maxPower": 22
+            },
+            "na": {
+                "gain": 5,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 4,
+                "maxPower": 23
+            }
+        },
+        "subtypes": [
+            "ugw",
+            "usw",
+            "uap"
+        ],
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "type": "udm",
+        "name": "UDR 5G Max",
+        "names": {
+            "abbreviation": "UDR 5G Max",
+            "fullName": "Dream Router 5G Max",
+            "sku": "UDR-5G-Max"
+        }
     },
     "UDMB": {
-        "name": "UAP BeaconHD",
+        "name": "Beacon HD",
         "names": {
-            "abbreviation": "UAP BeaconHD",
+            "abbreviation": "Beacon HD",
             "fullName": "Access Point BeaconHD",
             "sku": "UAP-BeaconHD"
         },
@@ -2243,19 +4131,125 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL"
+        ]
+    },
+    "UDMEA4B": {
+        "adoptability": "standalone",
+        "deviceCapabilities": [
+            "GATEWAY",
+            "NETWORK_APPLICATION",
+            "PROTECT_APPLICATION"
+        ],
+        "diagram": [
+            "01 03 05 07 09 11 13 __ 15 23 __ 31",
+            "02 04 06 08 10 12 14 __ 19 27 __ __"
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "full": {
+                    "hard": 64,
+                    "soft": 20
+                },
+                "open": {
+                    "hard": 64,
+                    "soft": 20
+                },
+                "performance": {
+                    "hard": 64,
+                    "soft": 20
+                }
+            }
+        },
+        "mdnsLimits": {
+            "hard": 60,
+            "soft": 25
+        },
+        "shadowMode": {
+            "interconnectPortInterface": "eth1",
+            "interconnectPortNumber": 2
+        },
+        "subtypes": [
+            "ugw",
+            "usw"
+        ],
+        "type": "udm",
+        "name": "EF Core",
+        "names": {
+            "abbreviation": "EF Core",
+            "fullName": "Enterprise Firewall Core",
+            "sku": "EF-Core"
+        }
+    },
+    "UDMEA4C": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "a4a6a5e3-2d5e-44cc-b9ea-ec6b9f919848",
+                "default": "696e5c3c-9923-49b6-b01d-4e5a32766407"
+            }
+        ],
+        "deviceCapabilities": [
+            "GATEWAY",
+            "SWITCH",
+            "NETWORK_APPLICATION",
+            "PROTECT_APPLICATION"
+        ],
+        "diagram": [
+            "01 03 05 07 09 __ 11 13",
+            "02 04 06 08 10 __ 12 14"
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "full": {
+                    "hard": 25,
+                    "soft": 20
+                },
+                "open": {
+                    "hard": 25,
+                    "soft": 20
+                },
+                "performance": {
+                    "hard": 25,
+                    "soft": 20
+                }
+            },
+            "memoryWarningPercentage": 95
+        },
+        "shadowMode": {
+            "interconnectPortInterface": "eth1",
+            "interconnectPortNumber": 2
+        },
+        "subtypes": [
+            "ugw",
+            "usw"
+        ],
+        "type": "udm",
+        "name": "UDM Beast",
+        "names": {
+            "abbreviation": "UDM Beast",
+            "fullName": "Dream Machine Beast",
+            "sku": "UDM-Beast"
+        }
     },
     "UDMENT": {
         "name": "EFG",
         "names": {
             "abbreviation": "EFG",
-            "fullName": "Enterprise Fortress Gateway",
-            "sku": "UDM-Enterprise"
+            "fullName": "Enterprise Firewall",
+            "sku": "EFG"
         },
         "type": "udm",
         "deviceCapabilities": [
             "GATEWAY",
-            "SWITCH",
             "NETWORK_APPLICATION",
             "PROTECT_APPLICATION"
         ],
@@ -2362,14 +4356,41 @@
         },
         "bleServices": [
             {
-                "default": "7538c680-8441-47b4-ab44-2eb926fe11bd",
-                "configured": "158a3b2d-0bab-45c0-97f1-1625955f2031"
+                "configured": "158a3b2d-0bab-45c0-97f1-1625955f2031",
+                "default": "7538c680-8441-47b4-ab44-2eb926fe11bd"
             }
         ],
         "details": {
             "ipsThroughput": "3.5 Gbps"
         },
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "full": {
+                    "hard": 25,
+                    "soft": 20
+                },
+                "open": {
+                    "hard": 25,
+                    "soft": 20
+                },
+                "performance": {
+                    "hard": 25,
+                    "soft": 20
+                }
+            }
+        },
+        "mdnsLimits": {
+            "hard": 60,
+            "soft": 25
+        },
+        "shadowMode": {
+            "interconnectPortInterface": "eth1",
+            "interconnectPortNumber": 2
+        }
     },
     "UDMPRO": {
         "name": "UDM Pro",
@@ -2479,14 +4500,195 @@
         },
         "bleServices": [
             {
-                "default": "afcad778-a44c-48d2-9b50-dbbaeff1e77a",
-                "configured": "26816cf6-334b-4580-bc3f-f1b72ef5d93e"
+                "configured": "26816cf6-334b-4580-bc3f-f1b72ef5d93e",
+                "default": "afcad778-a44c-48d2-9b50-dbbaeff1e77a"
             }
         ],
         "details": {
             "ipsThroughput": "3.5 Gbps"
         },
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 84
+        },
+        "mdnsLimits": {
+            "hard": 50,
+            "soft": 20
+        },
+        "shadowMode": {
+            "interconnectPortInterface": "eth6",
+            "interconnectPortNumber": 7
+        },
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+        ]
+    },
+    "UDMPROMAX": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "81db6f9b-716f-4eda-98cc-db2f38963d26",
+                "default": "1c251e8b-eeb4-4283-b8cd-644c1dba1bb0"
+            }
+        ],
+        "details": {
+            "ipsThroughput": "3.5 Gbps"
+        },
+        "deviceCapabilities": [
+            "GATEWAY",
+            "SWITCH",
+            "NETWORK_APPLICATION",
+            "PROTECT_APPLICATION"
+        ],
+        "diagram": [
+            "01 03 05 07 __ __ 10",
+            "02 04 06 08 __ 09 11"
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 92
+        },
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_PORT_ISOLATION",
+            "SWITCH_CAP_STORM_CONTROL",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED",
+            "SWITCH_CAP_EGRESS_RATE_LIMIT"
+        ],
+        "linkNegotiation": {
+            "eth10": {
+                "portIdx": 11,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            },
+            "eth7": {
+                "portIdx": 8,
+                "supportedValues": [
+                    "autoneg",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth8": {
+                "portIdx": 9,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth9": {
+                "portIdx": 10,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            }
+        },
+        "mdnsLimits": {
+            "hard": 50,
+            "soft": 20
+        },
+        "networkGroups": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth10": "LAN",
+            "eth2": "LAN",
+            "eth3": "LAN",
+            "eth4": "LAN",
+            "eth5": "LAN",
+            "eth6": "LAN",
+            "eth7": "LAN",
+            "eth8": "WAN",
+            "eth9": "WAN2"
+        },
+        "ports": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth10": "LAN",
+            "eth2": "LAN",
+            "eth3": "LAN",
+            "eth4": "LAN",
+            "eth5": "LAN",
+            "eth6": "LAN",
+            "eth7": "LAN",
+            "eth8": "WAN",
+            "eth9": "WAN2",
+            "plus": [
+                10,
+                11
+            ],
+            "standard": 9
+        },
+        "shadowMode": {
+            "interconnectPortInterface": "eth6",
+            "interconnectPortNumber": 7
+        },
+        "subtypes": [
+            "ugw",
+            "usw"
+        ],
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+        ],
+        "type": "udm",
+        "name": "UDM Pro Max",
+        "names": {
+            "abbreviation": "UDM Pro Max",
+            "fullName": "Dream Machine Pro Max",
+            "sku": "UDM-Pro-Max"
+        }
     },
     "UDMPROSE": {
         "name": "UDM SE",
@@ -2600,8 +4802,8 @@
         },
         "bleServices": [
             {
-                "default": "5b3d311d-d2b0-4091-af46-6de7a90bacf8",
-                "configured": "0fd8c390-a0e8-4cb2-b93a-7b3051c83c46"
+                "configured": "0fd8c390-a0e8-4cb2-b93a-7b3051c83c46",
+                "default": "5b3d311d-d2b0-4091-af46-6de7a90bacf8"
             }
         ],
         "details": {
@@ -2610,7 +4812,41 @@
         "power": {
             "capacity": 190
         },
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 85
+        },
+        "mdnsLimits": {
+            "hard": 50,
+            "soft": 20
+        },
+        "shadowMode": {
+            "interconnectPortInterface": "eth6",
+            "interconnectPortNumber": 7
+        },
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+        ]
     },
     "UDR": {
         "name": "UDR",
@@ -2698,17 +4934,36 @@
         "adoptability": "standalone",
         "bleServices": [
             {
-                "default": "ff3d0b52-98ac-4590-b991-c9f90324df9c",
-                "configured": "fe33e6b5-25c7-4bba-a6d2-41761765a961"
+                "configured": "fe33e6b5-25c7-4bba-a6d2-41761765a961",
+                "default": "ff3d0b52-98ac-4590-b991-c9f90324df9c"
             }
-        ]
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 10,
+                    "soft": 3
+                },
+                "performance": {
+                    "hard": 5,
+                    "soft": 3
+                }
+            }
+        },
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        }
     },
     "UDRULT": {
         "name": "UCG Ultra",
         "names": {
             "abbreviation": "UCG Ultra",
             "fullName": "Cloud Gateway Ultra",
-            "sku": "UDRULT"
+            "sku": "UCG-Ultra"
         },
         "type": "udm",
         "compliance": {
@@ -2728,7 +4983,6 @@
             "GATEWAY",
             "SWITCH",
             "NETWORK_APPLICATION",
-            "PROTECT_APPLICATION",
             "CONTROLLER",
             "APPLICATION_MODE"
         ],
@@ -2788,9 +5042,38 @@
         "adoptability": "standalone",
         "bleServices": [
             {
-                "default": "7f099d32-5268-471d-beba-00a7c1f4bf6e",
-                "configured": "0e17a4b9-e658-4b70-809b-0554eb17794c"
+                "configured": "0e17a4b9-e658-4b70-809b-0554eb17794c",
+                "default": "7f099d32-5268-471d-beba-00a7c1f4bf6e"
             }
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 80
+        },
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        },
+        "optionalWanPortIndexes": [
+            4
+        ],
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4
         ]
     },
     "UDW": {
@@ -2813,7 +5096,8 @@
             "GATEWAY",
             "SWITCH",
             "ACCESS_POINT",
-            "NETWORK_APPLICATION"
+            "NETWORK_APPLICATION",
+            "PROTECT_APPLICATION"
         ],
         "features": {
             "poe": true
@@ -2919,8 +5203,8 @@
         },
         "bleServices": [
             {
-                "default": "1ccfb2de-23cd-4966-802d-2b7237980910",
-                "configured": "27f442d2-e082-4548-917c-46ed072babf5"
+                "configured": "27f442d2-e082-4548-917c-46ed072babf5",
+                "default": "1ccfb2de-23cd-4966-802d-2b7237980910"
             }
         ],
         "details": {
@@ -2939,7 +5223,47 @@
         "power": {
             "capacity": 450
         },
-        "adoptability": "standalone"
+        "adoptability": "standalone",
+        "formFactor": [
+            "WALL"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 85
+        },
+        "mdnsLimits": {
+            "hard": 50,
+            "soft": 20
+        },
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            20
+        ]
     },
     "UDWPRO": {
         "name": "UDWPRO",
@@ -3074,8 +5398,8 @@
         },
         "bleServices": [
             {
-                "default": "1b7bdbfb-77e4-4215-8739-fd0ccc0e4464",
-                "configured": "9048be32-e07d-4070-abca-94d191857bee"
+                "configured": "9048be32-e07d-4070-abca-94d191857bee",
+                "default": "1b7bdbfb-77e4-4215-8739-fd0ccc0e4464"
             }
         ],
         "details": {
@@ -3089,7 +5413,7 @@
     "UFLHD": {
         "name": "FlexHD",
         "names": {
-            "abbreviation": "UAP FlexHD",
+            "abbreviation": "FlexHD",
             "fullName": "Access Point FlexHD",
             "sku": "UAP-FlexHD"
         },
@@ -3119,13 +5443,18 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL",
+            "POLE",
+            "TABLE"
+        ]
     },
     "UGW3": {
         "name": "USG 3P",
         "names": {
             "abbreviation": "USG 3P",
-            "fullName": "Security Gateway",
+            "fullName": "Security Gateway 3P",
             "sku": "USG-3P"
         },
         "type": "ugw",
@@ -3189,14 +5518,17 @@
             "ipsThroughput": "85 Mbps",
             "legacyPortRemap": true
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "UGW4": {
-        "name": "USG Pro 4",
+        "name": "USG Pro",
         "names": {
             "abbreviation": "USG Pro",
             "fullName": "Security Gateway Pro",
-            "sku": "USG-Pro-4"
+            "sku": "USG-PRO-4"
         },
         "type": "ugw",
         "compliance": {
@@ -3212,12 +5544,12 @@
         ],
         "temperatureSensors": [
             {
-                "sensor": "PHY",
-                "maxTemp": 105
+                "maxTemp": 105,
+                "sensor": "PHY"
             },
             {
-                "sensor": "CPU",
-                "maxTemp": 100
+                "maxTemp": 100,
+                "sensor": "CPU"
             },
             {
                 "sensor": "Board (PHY)"
@@ -3283,7 +5615,10 @@
         "details": {
             "ipsThroughput": "250 Mbps"
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "UGWHD4": {
         "name": "USG",
@@ -3310,8 +5645,8 @@
     "UGWXG": {
         "name": "USG XG 8",
         "names": {
-            "abbreviation": "USG XG",
-            "fullName": "Security Gateway XG",
+            "abbreviation": "USG XG 8",
+            "fullName": "Security Gateway XG 8",
             "sku": "USG-XG-8"
         },
         "type": "ugw",
@@ -3406,22 +5741,22 @@
                 "sensor": "Board 2"
             },
             {
-                "sensor": "CPU",
-                "maxTemp": 95
+                "maxTemp": 95,
+                "sensor": "CPU"
             },
             {
-                "sensor": "PHY 1",
-                "maxTemp": 100
+                "maxTemp": 100,
+                "sensor": "PHY 1"
             },
             {
-                "sensor": "PHY 2",
-                "maxTemp": 100
+                "maxTemp": 100,
+                "sensor": "PHY 2"
             }
         ],
         "bleServices": [
             {
-                "default": "60dbfe9e-6b5d-11e8-adc0-fa7ae01bbebc",
-                "configured": "8e760c3c-6b5d-11e8-adc0-fa7ae01bbebc"
+                "configured": "8e760c3c-6b5d-11e8-adc0-fa7ae01bbebc",
+                "default": "60dbfe9e-6b5d-11e8-adc0-fa7ae01bbebc"
             }
         ],
         "details": {
@@ -3432,7 +5767,7 @@
     "UHDIW": {
         "name": "IW HD",
         "names": {
-            "abbreviation": "UAP IW HD",
+            "abbreviation": "IW HD",
             "fullName": "Access Point In-Wall HD",
             "sku": "UAP-IW-HD"
         },
@@ -3466,13 +5801,47 @@
                 "gain": 3
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "WALL"
+        ]
+    },
+    "UKPW": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "features": {
+            "atfDisabled": true,
+            "ax": true,
+            "bandsteer": true,
+            "be": true,
+            "gen": 2,
+            "outdoorModeSupport": true
+        },
+        "radios": {
+            "na": {
+                "gain": 13,
+                "maxPower": 26
+            },
+            "ng": {
+                "gain": 8,
+                "maxPower": 22
+            }
+        },
+        "type": "uap",
+        "name": "U7 Outdoor",
+        "names": {
+            "abbreviation": "U7 Outdoor",
+            "fullName": "Access Point U7 Outdoor",
+            "sku": "U7-Outdoor"
+        }
     },
     "ULTE": {
         "name": "LTE",
         "names": {
-            "abbreviation": "U LTE",
-            "fullName": "UniFi LTE",
+            "abbreviation": "LTE",
+            "fullName": "LTE Backup",
             "sku": "U-LTE"
         },
         "type": "uap",
@@ -3495,9 +5864,9 @@
     "ULTEPEU": {
         "name": "LTE Pro",
         "names": {
-            "abbreviation": "U LTE Pro",
-            "fullName": "UniFi LTE Pro",
-            "sku": "U-LTE-Pro"
+            "abbreviation": "LTE Pro",
+            "fullName": "LTE Backup Pro",
+            "sku": "U-LTE-Backup Pro"
         },
         "type": "uap",
         "deviceCapabilities": [
@@ -3519,9 +5888,9 @@
     "ULTEPUS": {
         "name": "LTE Pro",
         "names": {
-            "abbreviation": "U LTE Pro",
-            "fullName": "UniFi LTE Pro",
-            "sku": "U-LTE-Pro"
+            "abbreviation": "LTE Pro",
+            "fullName": "LTE Backup Pro",
+            "sku": "U-LTE-Backup Pro"
         },
         "type": "uap",
         "deviceCapabilities": [
@@ -3540,18 +5909,214 @@
         },
         "adoptability": "adoptable"
     },
+    "UMBBE630": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ULTE"
+        ],
+        "type": "umbb",
+        "name": "U5G Max",
+        "names": {
+            "abbreviation": "U5G Max",
+            "fullName": "U5G Max",
+            "sku": "U5G-Max"
+        }
+    },
+    "UMBBE631": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ULTE"
+        ],
+        "features": {
+            "outdoorModeSupport": true
+        },
+        "type": "umbb",
+        "name": "U5G Max Outdoor",
+        "names": {
+            "abbreviation": "U5G Max Outdoor",
+            "fullName": "U5G Max Outdoor",
+            "sku": "U5G-Max-Outdoor"
+        }
+    },
+    "UMBBE633": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "ULTE"
+        ],
+        "type": "umbb",
+        "name": "U5G Backup",
+        "names": {
+            "abbreviation": "U5G Backup",
+            "fullName": "U5G Backup",
+            "sku": "U5G-US"
+        }
+    },
+    "UNAS2B": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "3b57c478-fde5-4ba5-9205-39c62035e5ff",
+                "default": "79863701-0592-4354-abf9-775e2fc2ca39",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "STORAGE"
+        ],
+        "type": "unas",
+        "name": "UNAS 2",
+        "names": {
+            "abbreviation": "UNAS 2",
+            "fullName": "UNAS 2",
+            "sku": "UNAS-2-B"
+        }
+    },
+    "UNAS2W": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "9e7c2339-d737-4f0f-91ad-fab32a2648eb",
+                "default": "9fec9f61-a61e-4ddf-b85e-2a2ca331eebf",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "STORAGE"
+        ],
+        "type": "unas",
+        "name": "UNAS 2",
+        "names": {
+            "abbreviation": "UNAS 2",
+            "fullName": "UNAS 2",
+            "sku": "UNAS-2-W"
+        }
+    },
+    "UNASEA63": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "70dda8fb-d838-4e94-8c79-054de88ee76a",
+                "default": "db731650-6449-49c4-974f-fcf1787716e5",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "STORAGE"
+        ],
+        "type": "unas",
+        "name": "UNAS Pro 8",
+        "names": {
+            "abbreviation": "UNAS Pro 8",
+            "fullName": "UNAS Pro 8",
+            "sku": "UNAS-Pro-8"
+        }
+    },
+    "UNASEA64": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "82b9ac8b-973f-4fcb-a7d4-34ec3842969b",
+                "default": "cc478cb2-3e9c-4b04-bf9b-998ac32e89ad",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "STORAGE"
+        ],
+        "type": "unas",
+        "name": "ENAS",
+        "names": {
+            "abbreviation": "ENAS",
+            "fullName": "Enterprise NAS",
+            "sku": "ENAS"
+        }
+    },
+    "UNASEA65": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "fb4828bc-f304-4a43-a5ef-3706e88a5c42",
+                "default": "4fb89d57-df75-4393-9fcc-407f55cb9927",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "STORAGE"
+        ],
+        "type": "unas",
+        "name": "UNAS 4",
+        "names": {
+            "abbreviation": "UNAS 4",
+            "fullName": "UNAS 4",
+            "sku": "UNAS-4-W"
+        }
+    },
+    "UNASEA66": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "c181f5c2-1745-4683-b94a-efd68cc90a53",
+                "default": "ce8ed43b-ff85-4154-ac0a-5fc2f5118819",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "STORAGE"
+        ],
+        "type": "unas",
+        "name": "UNAS 4",
+        "names": {
+            "abbreviation": "UNAS 4",
+            "fullName": "UNAS 4",
+            "sku": "UNAS-4-B"
+        }
+    },
+    "UNASEA67": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "8294f0d8-1256-46f6-bdb8-ea4cdc29327b",
+                "default": "1dc5c392-eadd-4e8d-99e2-ce714f46aa1c",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "STORAGE"
+        ],
+        "type": "unas",
+        "name": "UNAS Pro 4",
+        "names": {
+            "abbreviation": "UNAS Pro 4",
+            "fullName": "UNAS Pro 4",
+            "sku": "UNAS-Pro-4"
+        }
+    },
     "UNASPRO": {
-        "name": "Network Attached Storage Pro",
+        "name": "UNAS Pro",
         "names": {
             "abbreviation": "UNAS Pro",
-            "fullName": "Network Attached Storage Pro",
-            "sku": "UNAS Pro"
+            "fullName": "UNAS Pro",
+            "sku": "UNAS-Pro"
         },
         "type": "unas",
         "bleServices": [
             {
-                "default": "ec4c399c-49c9-4192-a4fd-b32f1622443e",
                 "configured": "edb1f0b7-bdcc-4b06-a326-17ff99997c5b",
+                "default": "ec4c399c-49c9-4192-a4fd-b32f1622443e",
                 "features": {
                     "ucore": true
                 }
@@ -3572,8 +6137,8 @@
         "type": "unas",
         "bleServices": [
             {
-                "default": "813531d3-954d-4c7c-90c1-018ea4faffdb",
                 "configured": "38bb2b74-0245-4815-a1e0-d05c39f37c65",
+                "default": "813531d3-954d-4c7c-90c1-018ea4faffdb",
                 "features": {
                     "ucore": true
                 }
@@ -3594,8 +6159,8 @@
         "type": "unas",
         "bleServices": [
             {
-                "default": "1cbf8947-db12-470c-b1d0-e02aacd2ad3a",
                 "configured": "8f500a6a-00a2-4630-8cc4-654c73b6bfe8",
+                "default": "1cbf8947-db12-470c-b1d0-e02aacd2ad3a",
                 "features": {
                     "ucore": true
                 }
@@ -3616,8 +6181,8 @@
         "type": "unvr",
         "bleServices": [
             {
-                "default": "049df97a-5894-408c-bc87-b4872b2a6346",
                 "configured": "9fb9ae81-e7fb-49b2-b7f8-dfef4e09e3f4",
+                "default": "049df97a-5894-408c-bc87-b4872b2a6346",
                 "features": {
                     "ucore": true
                 }
@@ -3639,8 +6204,8 @@
         "type": "unvr",
         "bleServices": [
             {
-                "default": "575ef462-1589-42ec-941a-3002313393f2",
                 "configured": "10b3fc63-28eb-4f7e-b8de-7579cd609cf5",
+                "default": "575ef462-1589-42ec-941a-3002313393f2",
                 "features": {
                     "ucore": true
                 }
@@ -3653,10 +6218,10 @@
         "adoptability": "standalone"
     },
     "UNVR4": {
-        "name": "Video Recorder",
+        "name": "UNVR",
         "names": {
             "abbreviation": "UNVR",
-            "fullName": "Video Recorder",
+            "fullName": "Network Video Recorder",
             "sku": "UNVR"
         },
         "type": "unvr",
@@ -3675,18 +6240,87 @@
         ],
         "adoptability": "standalone"
     },
+    "UNVREA68": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "96d24685-0423-4480-b096-7e11fcf54294",
+                "default": "9b6b3a01-4f4c-4eae-b182-fb4406775bd6",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "PROTECT_APPLICATION",
+            "STORAGE"
+        ],
+        "type": "unvr",
+        "name": "UNVR G2",
+        "names": {
+            "abbreviation": "UNVR G2",
+            "fullName": "Network Video Recorder Gen 2",
+            "sku": "UNVR-G2"
+        }
+    },
+    "UNVREA69": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "3f4accd1-a99b-4a57-b77f-ede7b3e87096",
+                "default": "cbbb0052-9f13-4774-b226-68d2ca969776",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "PROTECT_APPLICATION",
+            "STORAGE"
+        ],
+        "type": "unvr",
+        "name": "UNVR G2 Pro",
+        "names": {
+            "abbreviation": "UNVR G2 Pro",
+            "fullName": "Network Video Recorder Gen 2 Pro",
+            "sku": "UNVR-G2-Pro"
+        }
+    },
+    "UNVRINS": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "1a1ac5e5-1188-4a64-b162-9be2da2af869",
+                "default": "d068e53a-bd4d-4339-b474-b2b863bd6a7d",
+                "features": {
+                    "ucore": true
+                }
+            }
+        ],
+        "deviceCapabilities": [
+            "PROTECT_APPLICATION",
+            "STORAGE"
+        ],
+        "type": "unvr",
+        "name": "UNVR Instant",
+        "names": {
+            "abbreviation": "UNVR Instant",
+            "fullName": "Network Video Recorder Instant",
+            "sku": "UNVR-Instant"
+        }
+    },
     "UNVRPRO": {
-        "name": "Video Recorder Pro",
+        "name": "UNVR Pro",
         "names": {
             "abbreviation": "UNVR Pro",
-            "fullName": "Video Recorder Pro",
-            "sku": "UNVR-PRO"
+            "fullName": "Network Video Recorder Pro",
+            "sku": "UNVR-Pro"
         },
         "type": "unvr",
         "bleServices": [
             {
-                "default": "575ef462-1589-42ec-941a-3002313393f2",
                 "configured": "10b3fc63-28eb-4f7e-b8de-7579cd609cf5",
+                "default": "575ef462-1589-42ec-941a-3002313393f2",
                 "features": {
                     "ucore": true
                 }
@@ -3716,10 +6350,10 @@
         "adoptability": "adoptable"
     },
     "UP4": {
-        "name": "UVP X",
+        "name": "UT Phone X",
         "names": {
-            "abbreviation": "UVP",
-            "fullName": "Phone",
+            "abbreviation": "UT Phone X",
+            "fullName": "Talk Phone X",
             "sku": "UVP-X"
         },
         "type": "uph",
@@ -3742,10 +6376,10 @@
         "adoptability": "adoptable"
     },
     "UP5c": {
-        "name": "UVP",
+        "name": "UT Phone",
         "names": {
-            "abbreviation": "UVP",
-            "fullName": "Phone",
+            "abbreviation": "UT Phone",
+            "fullName": "Talk Phone",
             "sku": "UVP"
         },
         "type": "uph",
@@ -3773,9 +6407,9 @@
         "adoptability": "adoptable"
     },
     "UP5tc": {
-        "name": "UVP Pro",
+        "name": "UTP Pro",
         "names": {
-            "abbreviation": "UVP Pro",
+            "abbreviation": "UTP Pro",
             "fullName": "Phone Professional",
             "sku": "UVP-Pro"
         },
@@ -3794,7 +6428,7 @@
         "name": "USP Strip",
         "names": {
             "abbreviation": "USP Strip",
-            "fullName": "SmartPower Strip (6 ports)",
+            "fullName": "SmartPower Strip",
             "sku": "USP-Strip"
         },
         "type": "uap",
@@ -3833,9 +6467,9 @@
         "adoptability": "adoptable"
     },
     "UP7c": {
-        "name": "UVP Executive",
+        "name": "UTP Executive",
         "names": {
-            "abbreviation": "UVP Executive",
+            "abbreviation": "UTP Executive",
             "fullName": "Phone Executive",
             "sku": "UVP-Executive"
         },
@@ -3857,10 +6491,10 @@
         "adoptability": "adoptable"
     },
     "US16P150": {
-        "name": "US 16 150W",
+        "name": "US 16 PoE 150W",
         "names": {
             "abbreviation": "US 16 PoE 150W",
-            "fullName": "Switch 16 PoE (150 W)",
+            "fullName": "Switch 16 PoE 150W",
             "sku": "US-16-150W"
         },
         "type": "usw",
@@ -3886,14 +6520,17 @@
         "power": {
             "capacity": 150
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US24": {
-        "name": "USW 24 G1",
+        "name": "US 24",
         "names": {
-            "abbreviation": "USW 24",
+            "abbreviation": "US 24",
             "fullName": "Switch 24",
-            "sku": "USW-24-G1"
+            "sku": "US-24-G1"
         },
         "type": "usw",
         "compliance": {
@@ -3914,13 +6551,16 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US24P250": {
-        "name": "US 24 250W",
+        "name": "US 24 PoE 250W",
         "names": {
             "abbreviation": "US 24 PoE 250W",
-            "fullName": "Switch 24 PoE (250 W)",
+            "fullName": "Switch 24 PoE 250W",
             "sku": "US-24-250W"
         },
         "type": "usw",
@@ -3946,13 +6586,16 @@
         "power": {
             "capacity": 250
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US24P500": {
-        "name": "US 24 500W",
+        "name": "US 24 PoE 500W",
         "names": {
             "abbreviation": "US 24 PoE 500W",
-            "fullName": "Switch 24 PoE (500 W)",
+            "fullName": "Switch 24 PoE 500W",
             "sku": "US-24-500W"
         },
         "type": "usw",
@@ -3978,13 +6621,16 @@
         "power": {
             "capacity": 500
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US24PL2": {
         "name": "US L2 24 PoE",
         "names": {
-            "abbreviation": "US 24 PoE",
-            "fullName": "Switch 24 PoE",
+            "abbreviation": "US L2 24 PoE",
+            "fullName": "Switch L2 24 PoE",
             "sku": "US-L2-24-PoE"
         },
         "type": "usw",
@@ -4007,7 +6653,10 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US24PRO": {
         "name": "USW Pro 24 PoE",
@@ -4035,7 +6684,10 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US24PRO2": {
         "name": "USW Pro 24",
@@ -4060,12 +6712,15 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US48": {
-        "name": "US 48 G1",
+        "name": "US 48",
         "names": {
-            "abbreviation": "USW 48",
+            "abbreviation": "US 48",
             "fullName": "Switch 48",
             "sku": "US-48-G1"
         },
@@ -4092,13 +6747,16 @@
                 50
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US48P500": {
-        "name": "US 48 500W",
+        "name": "US 48 PoE 500W",
         "names": {
             "abbreviation": "US 48 PoE 500W",
-            "fullName": "Switch 48 PoE (500 W)",
+            "fullName": "Switch 48 PoE 500W",
             "sku": "US-48-500W"
         },
         "type": "usw",
@@ -4128,13 +6786,16 @@
         "power": {
             "capacity": 500
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US48P750": {
-        "name": "US 48 750W",
+        "name": "US 48 PoE 750W",
         "names": {
             "abbreviation": "US 48 PoE 750W",
-            "fullName": "Switch 48 PoE (750 W)",
+            "fullName": "Switch 48 PoE 750W",
             "sku": "US-48-750W"
         },
         "type": "usw",
@@ -4164,13 +6825,16 @@
         "power": {
             "capacity": 750
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US48PL2": {
         "name": "US L2 48 PoE",
         "names": {
-            "abbreviation": "US 48 PoE",
-            "fullName": "Switch 48 PoE",
+            "abbreviation": "US L2 48 PoE",
+            "fullName": "Switch L2 48 PoE",
             "sku": "US-L2-48-PoE"
         },
         "type": "usw",
@@ -4197,7 +6861,10 @@
                 50
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US48PRO": {
         "name": "USW Pro 48 PoE",
@@ -4222,7 +6889,10 @@
             "standard": 48,
             "plus": "49-52"
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US48PRO2": {
         "name": "USW Pro 48",
@@ -4244,7 +6914,10 @@
             "standard": 48,
             "plus": "49-52"
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US624P": {
         "name": "USW Enterprise 24 PoE",
@@ -4270,7 +6943,10 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US648P": {
         "name": "USW Enterprise 48 PoE",
@@ -4294,7 +6970,10 @@
             "01 03 05 07 09 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 __ 49 51",
             "02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 __ 50 52"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "US68P": {
         "name": "USW Enterprise 8 PoE",
@@ -4322,13 +7001,16 @@
                 10
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "US6XG150": {
-        "name": "US XG 6PoE",
+        "name": "US XG 6 PoE",
         "names": {
-            "abbreviation": "US XG 6PoE",
-            "fullName": "Switch 6 XG PoE",
+            "abbreviation": "US XG 6 PoE",
+            "fullName": "Switch XG 6 PoE",
             "sku": "US-XG-6PoE"
         },
         "type": "usw",
@@ -4350,7 +7032,11 @@
         "diagram": [
             "01 02 03 04 __ 05 06"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "US8": {
         "name": "US 8",
@@ -4377,7 +7063,11 @@
         "power": {
             "capacity": 10
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "US8P150": {
         "name": "US 8 150W",
@@ -4412,7 +7102,11 @@
         "power": {
             "capacity": 150
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "US8P60": {
         "name": "US 8 60W",
@@ -4439,13 +7133,17 @@
         "power": {
             "capacity": 60
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "USAGGPRO": {
         "name": "USW Pro Aggregation",
         "names": {
-            "abbreviation": "USW Aggregation Pro",
-            "fullName": "Switch Aggregation Pro",
+            "abbreviation": "USW Pro Aggregation",
+            "fullName": "Switch Pro Aggregation",
             "sku": "USW-Pro-Aggregation"
         },
         "type": "usw",
@@ -4466,7 +7164,10 @@
             "01 03 05 07 09 11 13 15 17 19 21 23 25 27 __ 29 31",
             "02 04 06 08 10 12 14 16 18 20 22 24 26 28 __ 30 32"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USC8": {
         "name": "US 8",
@@ -4493,13 +7194,19 @@
         "power": {
             "capacity": 10
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL",
+            "MAGNETIC",
+            "DIN"
+        ]
     },
     "USC8P150": {
-        "name": "US 8 150W",
+        "name": "US 8 PoE 150W",
         "names": {
             "abbreviation": "US 8 PoE 150W",
-            "fullName": "Switch 8 PoE (150 W)",
+            "fullName": "Switch 8 PoE 150W",
             "sku": "US-8-150W"
         },
         "type": "usw",
@@ -4524,7 +7231,10 @@
         "power": {
             "capacity": 150
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "USC8P450": {
         "name": "USW Industrial",
@@ -4555,13 +7265,19 @@
         "power": {
             "capacity": 450
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL",
+            "MAGNETIC",
+            "DIN"
+        ]
     },
     "USC8P60": {
         "name": "US 8 60W",
         "names": {
             "abbreviation": "US 8 60W",
-            "fullName": "Switch 8 (60 W)",
+            "fullName": "Switch 8 60W",
             "sku": "US-8-60W"
         },
         "type": "usw",
@@ -4582,7 +7298,10 @@
         "power": {
             "capacity": 60
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "USF5P": {
         "name": "USW Flex",
@@ -4609,7 +7328,30 @@
         "power": {
             "capacity": 60
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL",
+            "MAGNETIC",
+            "POLE"
+        ]
+    },
+    "USFPW": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "0b9676ee-8352-440a-bf80-61541d578fcf",
+                "default": "8e60f02e-f699-4865-b83f-f40501752184"
+            }
+        ],
+        "deviceCapabilities": [],
+        "type": "usfp",
+        "name": "SFP Wizard",
+        "names": {
+            "abbreviation": "SFP Wizard",
+            "fullName": "SFP Wizard",
+            "sku": "UACC-SFP-Wizard"
+        }
     },
     "USFXG": {
         "name": "USW Flex XG",
@@ -4628,7 +7370,11 @@
         "ports": {
             "standard": 5
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "USL16LP": {
         "name": "USW Lite 16 PoE",
@@ -4652,7 +7398,11 @@
         "ports": {
             "standard": 16
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "USL16LPB": {
         "name": "USW Lite 16 PoE",
@@ -4676,7 +7426,11 @@
         "ports": {
             "standard": 16
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "USL16P": {
         "name": "USW 16 PoE",
@@ -4704,7 +7458,10 @@
                 18
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL16PB": {
         "name": "USW 16 PoE",
@@ -4732,14 +7489,17 @@
                 18
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL24": {
-        "name": "USW 24 G2",
+        "name": "USW 24",
         "names": {
             "abbreviation": "USW 24",
             "fullName": "Switch 24",
-            "sku": "USW-24-G2"
+            "sku": "USW-24"
         },
         "type": "usw",
         "compliance": {
@@ -4757,14 +7517,17 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL24B": {
-        "name": "USW 24 G2",
+        "name": "USW 24",
         "names": {
             "abbreviation": "USW 24",
             "fullName": "Switch 24",
-            "sku": "USW-24-G2"
+            "sku": "USW-24"
         },
         "type": "usw",
         "compliance": {
@@ -4782,7 +7545,10 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL24P": {
         "name": "USW 24 PoE",
@@ -4810,7 +7576,10 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL24PB": {
         "name": "USW 24 PoE",
@@ -4838,14 +7607,17 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL48": {
-        "name": "USW 48 G2",
+        "name": "USW 48",
         "names": {
             "abbreviation": "USW 48",
             "fullName": "Switch 48",
-            "sku": "USW-48-G2"
+            "sku": "USW-48"
         },
         "type": "usw",
         "compliance": {
@@ -4865,14 +7637,17 @@
                 52
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL48B": {
-        "name": "USW 48 G2",
+        "name": "USW 48",
         "names": {
             "abbreviation": "USW 48",
             "fullName": "Switch 48",
-            "sku": "USW-48-G2"
+            "sku": "USW-48"
         },
         "type": "usw",
         "compliance": {
@@ -4892,7 +7667,10 @@
                 52
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL48P": {
         "name": "USW 48 PoE",
@@ -4922,7 +7700,10 @@
                 52
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL48PB": {
         "name": "USW 48 PoE",
@@ -4952,7 +7733,10 @@
                 52
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL8A": {
         "name": "USW Aggregation",
@@ -4977,7 +7761,10 @@
             "01 03 05 07",
             "02 04 06 08"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USL8LP": {
         "name": "USW Lite 8 PoE",
@@ -5001,7 +7788,11 @@
         "ports": {
             "standard": 8
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "USL8LPB": {
         "name": "USW Lite 8 PoE",
@@ -5025,7 +7816,11 @@
         "ports": {
             "standard": 8
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "USL8MP": {
         "name": "USW Mission Critical",
@@ -5038,7 +7833,6 @@
         "deviceCapabilities": [
             "SWITCH",
             "SMART_POWER",
-            "ULTE",
             "BATTERY_POWER"
         ],
         "features": {
@@ -5054,14 +7848,17 @@
         "outletsDiagram": [
             "01 02"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USLP24P": {
-        "name": "USW XP 24 PoE",
+        "name": "USW Pro 24 PoE",
         "names": {
-            "abbreviation": "USW XP 24 PoE",
-            "fullName": "Switch XP 24 PoE",
-            "sku": "USW-XP-24-PoE"
+            "abbreviation": "USW Pro 24 PoE",
+            "fullName": "Switch Pro 24 PoE",
+            "sku": "USW-Pro-24-PoE"
         },
         "type": "usw",
         "compliance": {
@@ -5082,14 +7879,17 @@
                 26
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USLP48P": {
-        "name": "USW XP 48 PoE",
+        "name": "USW Pro 48 PoE",
         "names": {
-            "abbreviation": "USW XP 48 PoE",
-            "fullName": "Switch XP 48 PoE",
-            "sku": "USW-XP-48-PoE"
+            "abbreviation": "USW Pro 48 PoE",
+            "fullName": "Switch Pro 48 PoE",
+            "sku": "USW-Pro-48-PoE"
         },
         "type": "usw",
         "compliance": {
@@ -5107,7 +7907,10 @@
             "standard": 48,
             "plus": "49-52"
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USLP8P": {
         "name": "USW Pro 8 PoE",
@@ -5135,7 +7938,11 @@
                 10
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ]
     },
     "USM8P": {
         "name": "USW Ultra",
@@ -5165,14 +7972,20 @@
         "power": {
             "capacity": 202
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL",
+            "MAGNETIC",
+            "DIN"
+        ]
     },
     "USM8P210": {
-        "name": "USW Ultra",
+        "name": "USW Ultra 210W",
         "names": {
-            "abbreviation": "USW Ultra",
-            "fullName": "Switch Ultra",
-            "sku": "USW-Ultra"
+            "abbreviation": "USW Ultra 210W",
+            "fullName": "Switch Ultra 210W",
+            "sku": "USW-Ultra-210W"
         },
         "type": "usw",
         "compliance": {
@@ -5195,14 +8008,20 @@
         "power": {
             "capacity": 202
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL",
+            "MAGNETIC",
+            "DIN"
+        ]
     },
     "USM8P60": {
-        "name": "USW Ultra",
+        "name": "USW Ultra 60W",
         "names": {
-            "abbreviation": "USW Ultra",
-            "fullName": "Switch Ultra",
-            "sku": "USW-Ultra"
+            "abbreviation": "USW Ultra 60W",
+            "fullName": "Switch Ultra 60W",
+            "sku": "USW-Ultra-60W"
         },
         "type": "usw",
         "compliance": {
@@ -5225,7 +8044,13 @@
         "power": {
             "capacity": 52
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP",
+            "WALL",
+            "MAGNETIC",
+            "DIN"
+        ]
     },
     "USMINI": {
         "name": "USW Flex Mini",
@@ -5247,7 +8072,10 @@
             "standard": 5
         },
         "primaryPortGroupCount": 5,
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "USMINI2": {
         "name": "USW Flex Mini",
@@ -5269,7 +8097,95 @@
             "standard": 5
         },
         "primaryPortGroupCount": 5,
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP"
+        ]
+    },
+    "USPM16": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 __ 17 18"
+        ],
+        "formFactor": [
+            "DESKTOP",
+            "WALL",
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": [
+                17,
+                18
+            ],
+            "standard": 16
+        },
+        "type": "usw",
+        "name": "USW Pro Max 16",
+        "names": {
+            "abbreviation": "USW Pro Max 16",
+            "fullName": "Switch Pro Max 16",
+            "sku": "USW-Pro-Max-16"
+        }
+    },
+    "USPM16P": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 __ 17 18"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DESKTOP",
+            "WALL",
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": [
+                17,
+                18
+            ],
+            "standard": 16
+        },
+        "type": "usw",
+        "name": "USW Pro Max 16 PoE",
+        "names": {
+            "abbreviation": "USW Pro Max 16 PoE",
+            "fullName": "Switch Pro Max 16 PoE",
+            "sku": "USW-Pro-Max-16-PoE"
+        }
+    },
+    "USPM24": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 25 26"
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": [
+                25,
+                26
+            ],
+            "standard": 24
+        },
+        "type": "usw",
+        "name": "USW Pro Max 24",
+        "names": {
+            "abbreviation": "USW Pro Max 24",
+            "fullName": "Switch Pro Max 24",
+            "sku": "USW-Pro-Max-24"
+        }
     },
     "USPM24P": {
         "name": "USW Pro Max 24 PoE",
@@ -5300,7 +8216,33 @@
         "diagram": [
             "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 25 26"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
+    },
+    "USPM48": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": "49-52",
+            "standard": 48
+        },
+        "type": "usw",
+        "name": "USW Pro Max 48",
+        "names": {
+            "abbreviation": "USW Pro Max 48",
+            "fullName": "Switch Pro Max 48",
+            "sku": "USW-Pro-Max-48"
+        }
     },
     "USPM48P": {
         "name": "USW Pro Max 48 PoE",
@@ -5325,13 +8267,16 @@
             "standard": 48,
             "plus": "49-52"
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USPPDUHD": {
         "name": "USP PDU HD",
         "names": {
             "abbreviation": "USP PDU HD",
-            "fullName": "SmartPower PDU HD",
+            "fullName": "Power Distribution Hi-Density",
             "sku": "USP-PDU-HD"
         },
         "type": "usw",
@@ -5394,7 +8339,124 @@
                 30,
                 31,
                 32
-            ]
+            ],
+            "meta": {
+                "01": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "02": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "03": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "04": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "05": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "06": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "07": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "08": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "09": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "10": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "11": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "12": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "13": {
+                    "rotation": "-90deg"
+                },
+                "14": {
+                    "rotation": "-90deg"
+                },
+                "15": {
+                    "rotation": "-90deg"
+                },
+                "16": {
+                    "rotation": "-90deg"
+                },
+                "17": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "18": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "19": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "20": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "21": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "22": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "23": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "24": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "25": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "26": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "27": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "28": {
+                    "center": true,
+                    "rotation": "-90deg"
+                },
+                "29": {
+                    "nonClickable": true,
+                    "portIdx": 29
+                },
+                "30": {
+                    "center": true
+                }
+            }
         },
         "outletsDiagram": [
             "01 __ 02 03 04 05 06 07 08 09 10 11 12 __ 29 14 16 30 32 __ 17 18 19 20 21 22 23 24 25 26 27 __ 28",
@@ -5406,7 +8468,7 @@
         "name": "USP PDU Pro",
         "names": {
             "abbreviation": "USP PDU Pro",
-            "fullName": "SmartPower PDU Pro",
+            "fullName": "Power Distribution Pro",
             "sku": "USP-PDU-Pro"
         },
         "type": "usw",
@@ -5429,7 +8491,57 @@
         "primaryOutletGroupCount": 32,
         "outlets": {
             "standard": "5-20",
-            "usb": "1-4"
+            "usb": "1-4",
+            "meta": {
+                "05": {
+                    "rotation": "-90deg"
+                },
+                "06": {
+                    "rotation": "-90deg"
+                },
+                "07": {
+                    "rotation": "-90deg"
+                },
+                "08": {
+                    "rotation": "-90deg"
+                },
+                "09": {
+                    "rotation": "-90deg"
+                },
+                "10": {
+                    "rotation": "-90deg"
+                },
+                "11": {
+                    "rotation": "-90deg"
+                },
+                "12": {
+                    "rotation": "-90deg"
+                },
+                "13": {
+                    "rotation": "-90deg"
+                },
+                "14": {
+                    "rotation": "-90deg"
+                },
+                "15": {
+                    "rotation": "-90deg"
+                },
+                "16": {
+                    "rotation": "-90deg"
+                },
+                "17": {
+                    "marginLeft": "16px"
+                },
+                "18": {
+                    "marginLeft": "54px"
+                },
+                "19": {
+                    "marginLeft": "54px"
+                },
+                "20": {
+                    "marginLeft": "54px"
+                }
+            }
         },
         "outletsDiagram": [
             "01 03 __ 05 06 07 08 09 10 11 12 13 14 15 16",
@@ -5441,7 +8553,7 @@
         "name": "USP RPS",
         "names": {
             "abbreviation": "USP RPS",
-            "fullName": "SmartPower Redundant Power System",
+            "fullName": "Power Backup",
             "sku": "USP-RPS"
         },
         "type": "usw",
@@ -5455,14 +8567,20 @@
                 "02 04 06"
             ]
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "diagram": [
+            "1"
+        ],
+        "ports": {
+            "standard": 1
+        }
     },
     "USPRPSP": {
-        "name": "USP RPS PRO",
+        "name": "USP RPS Pro",
         "names": {
             "abbreviation": "USP RPS Pro",
-            "fullName": "SmartPower Redundant Power System Pro",
-            "sku": "USP-RPS"
+            "fullName": "Power Backup Pro",
+            "sku": "USP-RPS-Pro"
         },
         "type": "usw",
         "deviceCapabilities": [
@@ -5496,8 +8614,1175 @@
         },
         "adoptability": "adoptable"
     },
+    "USWDA23": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SMART_POWER"
+        ],
+        "diagram": [],
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED"
+        ],
+        "outlets": {
+            "lan": [
+                11
+            ],
+            "meta": {
+                "01": {
+                    "marginLeft": "0px",
+                    "rotation": "90deg",
+                    "tooltipPlacement": "left",
+                    "vertical": true
+                },
+                "06": {
+                    "rotation": "-90deg",
+                    "tooltipPlacement": "right",
+                    "vertical": true
+                },
+                "11": {
+                    "marginLeft": "0px",
+                    "portIdx": 1,
+                    "tooltipPlacement": "top"
+                },
+                "12": {
+                    "surgeType": "out",
+                    "tooltipPlacement": "bottom"
+                },
+                "13": {
+                    "surgeType": "in",
+                    "tooltipPlacement": "bottom"
+                }
+            },
+            "rj45": [
+                12,
+                13
+            ],
+            "standard": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "surge": [
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "outletsDiagram": [
+            "11",
+            "01-02-03-04-05 06-07-08-09-10",
+            "12 13"
+        ],
+        "outletsDiagramMobile": [
+            "11 __ 06-07-08-09-__-10 __ 12",
+            "__ __ 01-02-03-04-__-05 __ 13"
+        ],
+        "ports": {
+            "standard": [
+                1
+            ]
+        },
+        "primaryOutletGroupCount": 32,
+        "primaryPortGroupCount": 32,
+        "type": "usw",
+        "name": "UPS Tower",
+        "names": {
+            "abbreviation": "UPS Tower",
+            "fullName": "UPS Tower",
+            "sku": "UPS-Tower-US"
+        }
+    },
+    "USWDA24": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SMART_POWER"
+        ],
+        "diagram": [],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED"
+        ],
+        "outlets": {
+            "lan": [
+                11
+            ],
+            "meta": {
+                "01": {
+                    "marginLeft": "0px",
+                    "tooltipPlacement": "left",
+                    "vertical": true
+                },
+                "06": {
+                    "tooltipPlacement": "right",
+                    "vertical": true
+                },
+                "11": {
+                    "marginLeft": "0px",
+                    "portIdx": 1,
+                    "tooltipPlacement": "top"
+                },
+                "12": {
+                    "surgeType": "out",
+                    "tooltipPlacement": "bottom"
+                },
+                "13": {
+                    "surgeType": "in",
+                    "tooltipPlacement": "bottom"
+                }
+            },
+            "rj45": [
+                12,
+                13
+            ],
+            "standard": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
+            "surge": [
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "outletsDiagram": [
+            "11",
+            "01-02-03-04-05 06-07-08-09-10",
+            "12 13"
+        ],
+        "outletsDiagramMobile": [
+            "11 __ 06-07-08-09-10 __ 12",
+            "__ __ 01-02-03-04-05 __ 13"
+        ],
+        "ports": {
+            "standard": 1
+        },
+        "primaryOutletGroupCount": 32,
+        "primaryPortGroupCount": 32,
+        "type": "usw",
+        "name": "UPS Tower",
+        "names": {
+            "abbreviation": "UPS Tower",
+            "fullName": "UPS Tower",
+            "sku": "UPS-Tower-EU"
+        }
+    },
+    "USWDA25": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SMART_POWER"
+        ],
+        "diagram": [],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED"
+        ],
+        "outlets": {
+            "lan": [
+                11
+            ],
+            "meta": {
+                "01": {
+                    "rotation": "180deg",
+                    "tooltipPlacement": "top"
+                },
+                "05": {
+                    "tooltipPlacement": "bottom"
+                },
+                "11": {
+                    "portIdx": 1,
+                    "tooltipPlacement": "top"
+                },
+                "12": {
+                    "surgeType": "out",
+                    "tooltipPlacement": "top"
+                },
+                "13": {
+                    "surgeType": "in",
+                    "tooltipPlacement": "bottom"
+                }
+            },
+            "rj45": [
+                12,
+                13
+            ],
+            "standard": [
+                1,
+                2,
+                3,
+                4
+            ],
+            "surge": [
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        "outletsDiagram": [
+            "01-02-03-04 __ 12 13",
+            "05-06-07-08 __ __ 11"
+        ],
+        "ports": {
+            "standard": [
+                1
+            ]
+        },
+        "primaryOutletGroupCount": 32,
+        "primaryPortGroupCount": 32,
+        "type": "usw",
+        "name": "UPS 2U",
+        "names": {
+            "abbreviation": "UPS 2U",
+            "fullName": "UPS 2U",
+            "sku": "UPS-2U-US"
+        }
+    },
+    "USWDA26": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SMART_POWER"
+        ],
+        "diagram": [],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "knownUnsupportedFeatures": [
+            "SWITCH_CAP_DOT1X",
+            "SWITCH_CAP_STP",
+            "SWITCH_CAP_LLDP_MED"
+        ],
+        "outlets": {
+            "lan": [
+                11
+            ],
+            "meta": {
+                "01": {
+                    "rotation": "-90deg",
+                    "tooltipPlacement": "top"
+                },
+                "05": {
+                    "rotation": "-90deg",
+                    "tooltipPlacement": "bottom"
+                },
+                "11": {
+                    "marginLeft": "0px",
+                    "portIdx": 1,
+                    "tooltipPlacement": "top"
+                },
+                "12": {
+                    "surgeType": "out",
+                    "tooltipPlacement": "top"
+                },
+                "13": {
+                    "surgeType": "in",
+                    "tooltipPlacement": "bottom"
+                }
+            },
+            "rj45": [
+                12,
+                13
+            ],
+            "standard": [
+                1,
+                2,
+                3,
+                4
+            ],
+            "surge": [
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        "outletsDiagram": [
+            "01-02-03-04 __ 12 13",
+            "05-06-07-08 __ __ 11"
+        ],
+        "ports": {
+            "standard": 1
+        },
+        "primaryOutletGroupCount": 32,
+        "primaryPortGroupCount": 32,
+        "type": "usw",
+        "name": "UPS 2U",
+        "names": {
+            "abbreviation": "UPS 2U",
+            "fullName": "UPS 2U",
+            "sku": "UPS-2U-EU"
+        }
+    },
+    "USWED05": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "__ __ __ __ __ __ __ __ __ 09",
+            "01 02 03 04 05 06 07 08 __ 10"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ],
+        "ports": {
+            "standard": 10
+        },
+        "power": {
+            "capacity": 450
+        },
+        "type": "usw",
+        "name": "USW Industrial",
+        "names": {
+            "abbreviation": "USW Industrial",
+            "fullName": "Switch Industrial",
+            "sku": "USW-Industrial"
+        }
+    },
+    "USWED06": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ports": {
+            "standard": 16
+        },
+        "type": "usw",
+        "name": "USW Lite 16 PoE",
+        "names": {
+            "abbreviation": "USW Lite 16 PoE",
+            "fullName": "Switch Lite 16 PoE",
+            "sku": "USW-Lite-16-PoE"
+        }
+    },
+    "USWED08": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp": [
+                25,
+                26
+            ],
+            "standard": 24
+        },
+        "type": "usw",
+        "name": "USW 24 PoE",
+        "names": {
+            "abbreviation": "USW 24 PoE",
+            "fullName": "Switch 24 PoE",
+            "sku": "USW-24-PoE"
+        }
+    },
+    "USWED35": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ports": {
+            "standard": 5
+        },
+        "type": "usw",
+        "name": "USW Flex 2.5G 5",
+        "names": {
+            "abbreviation": "USW Flex 2.5G 5",
+            "fullName": "Switch Flex 2.5G 5",
+            "sku": "USW-Flex-2.5G-5"
+        }
+    },
+    "USWED36": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 __ 09 10"
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ports": {
+            "meta": {
+                "09": {
+                    "combo": [
+                        "09",
+                        "10"
+                    ]
+                }
+            },
+            "standard": 10
+        },
+        "type": "usw",
+        "name": "USW Flex 2.5G 8",
+        "names": {
+            "abbreviation": "USW Flex 2.5G 8",
+            "fullName": "Switch Flex 2.5G 8",
+            "sku": "USW-Flex-2.5G-8"
+        }
+    },
+    "USWED37": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 __ 09 10"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ports": {
+            "meta": {
+                "09": {
+                    "combo": [
+                        "09",
+                        "10"
+                    ]
+                }
+            },
+            "standard": 10
+        },
+        "type": "usw",
+        "name": "USW Flex 2.5G 8 PoE",
+        "names": {
+            "abbreviation": "USW Flex 2.5G 8 PoE",
+            "fullName": "Switch Flex 2.5G 8 PoE",
+            "sku": "USW-Flex-2.5G-8-POE"
+        }
+    },
+    "USWED42": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 03 05 07 09 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 __ 49 51",
+            "02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 __ 50 52"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp28": "49-52",
+            "standard": 48
+        },
+        "type": "usw",
+        "name": "USW Pro XG 48 PoE",
+        "names": {
+            "abbreviation": "USW Pro XG 48 PoE",
+            "fullName": "Switch Pro XG 48 PoE",
+            "sku": "USW-Pro-XG-48-PoE"
+        }
+    },
+    "USWED43": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 03 05 07 09 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 __ 49 51",
+            "02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 __ 50 52"
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp28": "49-52",
+            "standard": 48
+        },
+        "type": "usw",
+        "name": "USW Pro XG 48",
+        "names": {
+            "abbreviation": "USW Pro XG 48",
+            "fullName": "Switch Pro XG 48",
+            "sku": "USW-Pro-XG-48"
+        }
+    },
+    "USWED44": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 25 26"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp28": [
+                25,
+                26
+            ],
+            "standard": 24
+        },
+        "type": "usw",
+        "name": "USW Pro XG 24 PoE",
+        "names": {
+            "abbreviation": "USW Pro XG 24 PoE",
+            "fullName": "Switch Pro XG 24 PoE",
+            "sku": "USW-Pro-XG-24-PoE"
+        }
+    },
+    "USWED45": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 25 26"
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp28": [
+                25,
+                26
+            ],
+            "standard": 24
+        },
+        "type": "usw",
+        "name": "USW Pro XG 24",
+        "names": {
+            "abbreviation": "USW Pro XG 24",
+            "fullName": "Switch Pro XG 24",
+            "sku": "USW-Pro-XG-24"
+        }
+    },
+    "USWED72": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "__ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ 25 27",
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 26 28"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": [
+                25,
+                26,
+                27,
+                28
+            ],
+            "standard": 24
+        },
+        "type": "usw",
+        "name": "USW Pro HD 24 PoE",
+        "names": {
+            "abbreviation": "USW Pro HD 24 PoE",
+            "fullName": "Switch Pro HD 24 PoE",
+            "sku": "USW-Pro-HD-24-PoE"
+        }
+    },
+    "USWED73": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "__ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ 25 27",
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 26 28"
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": [
+                25,
+                26,
+                27,
+                28
+            ],
+            "standard": 24
+        },
+        "type": "usw",
+        "name": "USW Pro HD 24",
+        "names": {
+            "abbreviation": "USW Pro HD 24",
+            "fullName": "Switch Pro HD 24",
+            "sku": "USW-Pro-HD-24"
+        }
+    },
+    "USWED74": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "USW_WAN"
+        ],
+        "diagram": [
+            "01 02 __ 03 __ 04"
+        ],
+        "features": {
+            "poe": false,
+            "uplinkPort": 3
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": [
+                1,
+                2,
+                3
+            ],
+            "standard": 4,
+            "wan": [
+                1,
+                2,
+                3
+            ]
+        },
+        "type": "usw",
+        "name": "USW WAN",
+        "names": {
+            "abbreviation": "USW WAN",
+            "fullName": "Switch WAN Relay SFP+",
+            "sku": "USW-WAN"
+        }
+    },
+    "USWED75": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "USW_WAN"
+        ],
+        "diagram": [
+            "01 02 __ 03 __ 04"
+        ],
+        "features": {
+            "poe": false,
+            "uplinkPort": 3
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": [],
+            "standard": [
+                1,
+                2,
+                3,
+                4
+            ],
+            "wan": [
+                1,
+                2,
+                3
+            ]
+        },
+        "type": "usw",
+        "name": "USW WAN RJ45",
+        "names": {
+            "abbreviation": "USW WAN RJ45",
+            "fullName": "Switch WAN Relay RJ45",
+            "sku": "USW-WAN-RJ45"
+        }
+    },
+    "USWED76": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 __ 09 10"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ],
+        "ports": {
+            "plus": [
+                9,
+                10
+            ],
+            "standard": 8
+        },
+        "type": "usw",
+        "name": "USW Pro XG 8 PoE",
+        "names": {
+            "abbreviation": "USW Pro XG 8 PoE",
+            "fullName": "Switch Pro XG 8 PoE",
+            "sku": "USW-Pro-XG-8-PoE"
+        }
+    },
+    "USWED77": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10 __ 11 12"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DESKTOP",
+            "WALL"
+        ],
+        "ports": {
+            "plus": [
+                11,
+                12
+            ],
+            "standard": 10
+        },
+        "type": "usw",
+        "name": "USW Pro XG 10 PoE",
+        "names": {
+            "abbreviation": "USW Pro XG 10 PoE",
+            "fullName": "Switch Pro XG 10 PoE",
+            "sku": "USW-Pro-XG-10-PoE"
+        }
+    },
+    "USWED97": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "02 04 06 08 __ __ __",
+            "01 03 05 07 __ 09 10"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "DIN"
+        ],
+        "ports": {
+            "sfp": [
+                9,
+                10
+            ],
+            "standard": 8
+        },
+        "type": "usw",
+        "name": "USW Industrial DIN 8 PoE",
+        "names": {
+            "abbreviation": "USW Industrial DIN 8 PoE",
+            "fullName": "Switch Industrial DIN 8 PoE",
+            "sku": "USW-Industrial-DIN-8-PoE"
+        }
+    },
+    "USWED98": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "02 04 06 08 __ __ __",
+            "01 03 05 07 __ 09 10"
+        ],
+        "formFactor": [
+            "DIN"
+        ],
+        "ports": {
+            "sfp": [
+                9,
+                10
+            ],
+            "standard": 8
+        },
+        "type": "usw",
+        "name": "USW Industrial DIN 8",
+        "names": {
+            "abbreviation": "USW Industrial DIN 8",
+            "fullName": "Switch Industrial DIN 8",
+            "sku": "USW-Industrial-DIN-8"
+        }
+    },
+    "USWED99": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "meta": {
+                "09": {
+                    "combo": [
+                        "09",
+                        "10"
+                    ]
+                }
+            },
+            "standard": 10
+        },
+        "type": "usw",
+        "name": "USW LR 8 PoE",
+        "names": {
+            "abbreviation": "USW LR 8 PoE",
+            "fullName": "Switch LR 8 PoE",
+            "sku": "USW-LR-Switch-8-PoE"
+        }
+    },
+    "USWF001": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "__ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ 25 27 __ 29",
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 26 28 __ __"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp28": "25-28",
+            "standard": "1-24"
+        },
+        "type": "usw",
+        "name": "EAV XG 24 PoE",
+        "names": {
+            "abbreviation": "EAV XG 24 PoE",
+            "fullName": "Switch Enterprise AV XG 24 PoE",
+            "sku": "EAV-XG-24-PoE"
+        }
+    },
+    "USWF002": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 __ 21 22 __ 23"
+        ],
+        "features": {
+            "poe": false
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": "1-20",
+            "sfp28": "21-22"
+        },
+        "type": "usw",
+        "name": "EAV Fiber",
+        "names": {
+            "abbreviation": "EAV Fiber",
+            "fullName": "Switch Enterprise AV Fiber",
+            "sku": "EAV-Fiber"
+        }
+    },
+    "USWF003": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 03 05 07 09 11 13 15 17 19 21 23 25 27 29 31",
+            "02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32"
+        ],
+        "features": {
+            "poe": false
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp28": "1-32"
+        },
+        "type": "usw",
+        "name": "USW Pro XG Aggregation",
+        "names": {
+            "abbreviation": "USW Pro XG Aggregation",
+            "fullName": "Switch Pro XG Aggregation",
+            "sku": "USW-Pro-XG-Aggregation"
+        }
+    },
+    "USWF004": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "__ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ 25 27 __ 29 __ 31",
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 26 28 __ 30 __ __"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": "1-24",
+            "qsfp28": "29-30",
+            "sfp28": "25-28"
+        },
+        "type": "usw",
+        "name": "ECS 24S PoE",
+        "names": {
+            "abbreviation": "ECS 24S PoE",
+            "fullName": "Switch Enterprise Campus 24S PoE",
+            "sku": "ECS-24S-PoE"
+        }
+    },
+    "USWF005": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "__ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ 25 27 __ 29 __ 31",
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 26 28 __ 30 __ __"
+        ],
+        "features": {
+            "poe": false
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "plus": "1-24",
+            "qsfp28": "29-30",
+            "sfp28": "25-28"
+        },
+        "type": "usw",
+        "name": "ECS 24S",
+        "names": {
+            "abbreviation": "ECS 24S",
+            "fullName": "Switch Enterprise Campus 24S",
+            "sku": "ECS-24S"
+        }
+    },
+    "USWF006": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 03 05 07 09 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 __ 49 51 __ 53 __ 55",
+            "02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 __ 50 52 __ 54 __ __"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "qsfp28": "53-54",
+            "sfp28": "49-52",
+            "standard": 48
+        },
+        "type": "usw",
+        "name": "ECS 48S PoE",
+        "names": {
+            "abbreviation": "ECS 48S PoE",
+            "fullName": "Switch Enterprise Campus 48S PoE",
+            "sku": "ECS-48S-PoE"
+        }
+    },
+    "USWF007": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 03 05 07 09 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 __ 49 51 __ 53 __ 55",
+            "02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 __ 50 52 __ 54 __ __"
+        ],
+        "features": {
+            "poe": false
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "qsfp28": "53-54",
+            "sfp28": "49-52",
+            "standard": 48
+        },
+        "type": "usw",
+        "name": "ECS 48S",
+        "names": {
+            "abbreviation": "ECS 48S",
+            "fullName": "Switch Enterprise Campus 48S",
+            "sku": "ECS-48S"
+        }
+    },
+    "USWF066": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 03 05 07 09 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 __ 49 51 53",
+            "02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 __ 50 52 54"
+        ],
+        "features": {
+            "poe": false
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "qsfp28": "49-54",
+            "sfp28": "1-48"
+        },
+        "type": "usw",
+        "name": "ECS Aggregation",
+        "names": {
+            "abbreviation": "ECS Aggregation",
+            "fullName": "Switch Enterprise Campus Aggregation",
+            "sku": "ECS-Aggregation"
+        }
+    },
+    "USWF067": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 25 26"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp28": [
+                25,
+                26
+            ],
+            "standard": 24
+        },
+        "type": "usw",
+        "name": "ECS 24 PoE",
+        "names": {
+            "abbreviation": "ECS 24 PoE",
+            "fullName": "Switch Enterprise Campus 24 PoE",
+            "sku": "ECS-24-PoE"
+        }
+    },
+    "USWF069": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 03 05 07 09 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 __ 49 51",
+            "02 04 06 08 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 __ 50 52"
+        ],
+        "features": {
+            "poe": true
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "sfp28": "49-52",
+            "standard": 48
+        },
+        "type": "usw",
+        "name": "ECS 48 PoE",
+        "names": {
+            "abbreviation": "ECS 48 PoE",
+            "fullName": "Switch Enterprise Campus 48 PoE",
+            "sku": "ECS-48-PoE"
+        }
+    },
+    "USWF07D": {
+        "adoptability": "adoptable",
+        "deviceCapabilities": [
+            "SWITCH"
+        ],
+        "diagram": [
+            "01 03 __ 05 07 __ 09 11 __ 13 15 __ 17 19 __ 21 23 __ 25 27 __ 29 31 __ 33",
+            "02 04 __ 06 08 __ 10 12 __ 14 16 __ 18 20 __ 22 24 __ 26 28 __ 30 32 __ __"
+        ],
+        "features": {
+            "poe": false
+        },
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ports": {
+            "qsfp28": 32
+        },
+        "type": "usw",
+        "name": "ECS Core",
+        "names": {
+            "abbreviation": "ECS Core",
+            "fullName": "Switch Enterprise Campus Core",
+            "sku": "ECS-Core"
+        }
+    },
     "USXG": {
-        "name": "US 16 XG",
+        "name": "US XG 16",
         "names": {
             "abbreviation": "US XG 16",
             "fullName": "Switch XG 16",
@@ -5520,13 +9805,16 @@
             "01 03 05 07 09 11 __ __ __ __ __",
             "02 04 06 08 10 12 __ 13 14 15 16"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
     },
     "USXG24": {
         "name": "USW EnterpriseXG 24",
         "names": {
-            "abbreviation": "USW Enterprise XG 24",
-            "fullName": "Switch Enterprise XG 24",
+            "abbreviation": "USW EnterpriseXG 24",
+            "fullName": "Switch EnterpriseXG 24",
             "sku": "USW-EnterpriseXG-24"
         },
         "type": "usw",
@@ -5545,7 +9833,48 @@
         "diagram": [
             "01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 __ 25 26"
         ],
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "RACK_1U"
+        ]
+    },
+    "UTREA06": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "f1d3710a-cc01-43ee-b433-340d79b8effb",
+                "default": "69b6a9f0-b7fa-4f67-b188-1d001bd30123"
+            }
+        ],
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "type": "utr",
+        "name": "UTR",
+        "names": {
+            "abbreviation": "UTR",
+            "fullName": "Travel Router",
+            "sku": "UTR"
+        }
+    },
+    "UTREA08": {
+        "adoptability": "standalone",
+        "bleServices": [
+            {
+                "configured": "0048f117-48e1-40bc-9da0-5544fc383f8d",
+                "default": "34aa91eb-a289-4655-a4f8-0a5571e5b208"
+            }
+        ],
+        "deviceCapabilities": [
+            "ACCESS_POINT"
+        ],
+        "type": "utr",
+        "name": "UTR LR",
+        "names": {
+            "abbreviation": "UTR LR",
+            "fullName": "Travel Router Long-Range",
+            "sku": "UTR-LR"
+        }
     },
     "UX": {
         "name": "Express",
@@ -5621,13 +9950,20 @@
         "adoptability": "standalone",
         "bleServices": [
             {
-                "default": "3243e044-ad0b-4872-a6d4-ab457f1afdcf",
-                "configured": "73fff104-20bd-40a7-b1ad-0a67d332a37b"
+                "configured": "73fff104-20bd-40a7-b1ad-0a67d332a37b",
+                "default": "3243e044-ad0b-4872-a6d4-ab457f1afdcf"
             }
-        ]
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "mdnsLimits": {
+            "hard": 2,
+            "soft": 1
+        }
     },
     "UXBSDM": {
-        "name": "UWB XG BK",
+        "name": "UWB XG",
         "names": {
             "abbreviation": "UWB XG",
             "fullName": "WiFi BaseStation XG",
@@ -5653,14 +9989,17 @@
                 "gain": 10
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "UXG": {
         "name": "UXG Lite",
         "names": {
             "abbreviation": "UXG Lite",
-            "fullName": "Next-Generation Gateway Lite",
-            "sku": "UXG"
+            "fullName": "Gateway Lite",
+            "sku": "UXG-Lite"
         },
         "type": "uxg",
         "deviceCapabilities": [
@@ -5700,21 +10039,190 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "d778bd0f-7e04-4291-a6df-2c1fca78dd67",
-                "configured": "dc6b2b9a-4563-42bc-a7c1-e0b4f600bd2a"
+                "configured": "dc6b2b9a-4563-42bc-a7c1-e0b4f600bd2a",
+                "default": "d778bd0f-7e04-4291-a6df-2c1fca78dd67"
             }
-        ]
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        }
+    },
+    "UXGA6AA": {
+        "adoptability": "adoptable",
+        "bleServices": [
+            {
+                "configured": "0b1eba00-cc65-4eb8-94c6-aab05e0b423c",
+                "default": "3cc83114-538f-4289-ae89-87beb5b077cc"
+            }
+        ],
+        "deviceCapabilities": [
+            "GATEWAY"
+        ],
+        "diagram": [
+            "01 02 03 04 05 06 07"
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 69
+        },
+        "linkNegotiation": {
+            "eth0": {
+                "portIdx": 1,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth1": {
+                "portIdx": 2,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth2": {
+                "portIdx": 3,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth3": {
+                "portIdx": 4,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth4": {
+                "portIdx": 5,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "5000 FDX",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth5": {
+                "portIdx": 6,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            },
+            "eth6": {
+                "portIdx": 7,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            }
+        },
+        "mdnsLimits": {
+            "hard": 50,
+            "soft": 20
+        },
+        "networkGroups": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "LAN",
+            "eth4": "WAN",
+            "eth5": "LAN",
+            "eth6": "WAN2"
+        },
+        "ports": {
+            "eth0": "LAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "LAN",
+            "eth4": "WAN",
+            "eth5": "LAN",
+            "eth6": "WAN2",
+            "plus": [
+                6,
+                7
+            ],
+            "standard": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        "subtypes": [
+            "ugw"
+        ],
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "type": "uxg",
+        "name": "UXG Fiber",
+        "names": {
+            "abbreviation": "UXG Fiber",
+            "fullName": "Gateway Fiber",
+            "sku": "UXG-Fiber"
+        }
     },
     "UXGB": {
-        "name": "UXG",
+        "name": "UXG Max",
         "names": {
-            "abbreviation": "UXG",
-            "fullName": "Next-Generation Gateway",
-            "sku": "UXGB"
+            "abbreviation": "UXG Max",
+            "fullName": "Gateway Max",
+            "sku": "UXG-Max"
         },
         "type": "uxg",
         "deviceCapabilities": [
-            "GATEWAY"
+            "GATEWAY",
+            "SWITCH"
         ],
         "subtypes": [
             "ugw"
@@ -5752,21 +10260,201 @@
                     "10 FDX",
                     "10 HDX"
                 ]
+            },
+            "eth3": {
+                "portIdx": 4,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
             }
         },
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "bb7808f0-24ee-40ac-9e9f-ba227a47e8ad",
-                "configured": "8d75e543-0e64-40b1-b243-87d15dacb4ca"
+                "configured": "8d75e543-0e64-40b1-b243-87d15dacb4ca",
+                "default": "bb7808f0-24ee-40ac-9e9f-ba227a47e8ad"
             }
+        ],
+        "formFactor": [
+            "DESKTOP"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 65
+        },
+        "mdnsLimits": {
+            "hard": 30,
+            "soft": 10
+        },
+        "optionalWanPortNumbers": [
+            4
+        ],
+        "switchPorts": [
+            1,
+            2,
+            3,
+            4
         ]
+    },
+    "UXGENT": {
+        "adoptability": "adoptable",
+        "bleServices": [
+            {
+                "configured": "28298ace-9ebe-4265-804f-c35b0ee82bbc",
+                "default": "7a3ea6ec-b22b-4290-b665-8bdaa8d237da"
+            }
+        ],
+        "deviceCapabilities": [
+            "GATEWAY"
+        ],
+        "diagram": [
+            "01 03 05",
+            "02 04 06"
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "full": {
+                    "hard": 25,
+                    "soft": 20
+                },
+                "open": {
+                    "hard": 25,
+                    "soft": 20
+                },
+                "performance": {
+                    "hard": 25,
+                    "soft": 20
+                }
+            }
+        },
+        "linkNegotiation": {
+            "eth0": {
+                "portIdx": 1,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth1": {
+                "portIdx": 2,
+                "supportedValues": [
+                    "autoneg",
+                    "2500 FDX",
+                    "1000 FDX",
+                    "100 FDX",
+                    "100 HDX",
+                    "10 FDX",
+                    "10 HDX"
+                ]
+            },
+            "eth2": {
+                "portIdx": 3,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            },
+            "eth3": {
+                "portIdx": 4,
+                "supportedValues": [
+                    "autoneg",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            },
+            "eth4": {
+                "portIdx": 5,
+                "supportedValues": [
+                    "autoneg",
+                    "25000 FDX",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            },
+            "eth5": {
+                "portIdx": 6,
+                "supportedValues": [
+                    "autoneg",
+                    "25000 FDX",
+                    "10000 FDX",
+                    "1000 FDX"
+                ]
+            }
+        },
+        "mdnsLimits": {
+            "hard": 60,
+            "soft": 25
+        },
+        "networkGroups": {
+            "eth0": "WAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "LAN",
+            "eth4": "WAN2",
+            "eth5": "LAN"
+        },
+        "ports": {
+            "eth0": "WAN",
+            "eth1": "LAN",
+            "eth2": "LAN",
+            "eth3": "LAN",
+            "eth4": "WAN2",
+            "eth5": "LAN",
+            "plus": [
+                3,
+                4
+            ],
+            "sfp28": [
+                5,
+                6
+            ],
+            "standard": 2
+        },
+        "shadowMode": {
+            "interconnectPortInterface": "eth1",
+            "interconnectPortNumber": 2
+        },
+        "subtypes": [
+            "ugw",
+            "usw"
+        ],
+        "type": "uxg",
+        "name": "UXG Enterprise",
+        "names": {
+            "abbreviation": "UXG Enterprise",
+            "fullName": "Gateway Enterprise",
+            "sku": "UXG-Enterprise"
+        }
     },
     "UXGPRO": {
         "name": "UXG Pro",
         "names": {
             "abbreviation": "UXG Pro",
-            "fullName": "Next-Generation Gateway Pro",
+            "fullName": "Gateway Pro",
             "sku": "UXG-Pro"
         },
         "type": "uxg",
@@ -5852,10 +10540,30 @@
         "adoptability": "adoptable",
         "bleServices": [
             {
-                "default": "ae1655d6-86ec-4d42-a92d-42cf6a219e76",
-                "configured": "3d8bac06-22b2-4cf0-a974-bb256b4810f5"
+                "configured": "3d8bac06-22b2-4cf0-a974-bb256b4810f5",
+                "default": "ae1655d6-86ec-4d42-a92d-42cf6a219e76"
             }
-        ]
+        ],
+        "formFactor": [
+            "RACK_1U"
+        ],
+        "ipsLimits": {
+            "etOptionsLimits": {
+                "open": {
+                    "hard": 20,
+                    "soft": 10
+                },
+                "performance": {
+                    "hard": 20,
+                    "soft": 10
+                }
+            },
+            "memoryWarningPercentage": 70
+        },
+        "mdnsLimits": {
+            "hard": 50,
+            "soft": 20
+        }
     },
     "UXSDM": {
         "name": "UWB XG",
@@ -5885,13 +10593,16 @@
                 "gain": 10
             }
         },
-        "adoptability": "adoptable"
+        "adoptability": "adoptable",
+        "formFactor": [
+            "DESKTOP"
+        ]
     },
     "p2N": {
         "name": "PICOM2HP",
         "names": {
-            "abbreviation": "PicoStation HP",
-            "fullName": "PicoStation M2 HP",
+            "abbreviation": "PICOM2HP",
+            "fullName": "airMAX PicoStation M2",
             "sku": "PICOM2HP"
         },
         "type": "uap",

@@ -93,6 +93,14 @@ served from. Read those files, not the console's own JavaScript or guessed file 
 private note of the version and file hashes you looked at, and don't publish the app list: it needs a signed-in
 session.
 
+## Updating device names
+
+`model_name` comes from `unifi_controller_api/device-models.json`, which is generated from Ubiquiti's public device
+data rather than edited by hand.
+[Refreshing the bundled device catalogue](https://github.com/tnware/unifi-controller-api/blob/main/tools/device-models/README.md)
+covers running the generator, the offline check CI runs, models that don't have a name yet, and the workflow that
+opens a refresh PR. The package only reads the bundled file; it never downloads device data at runtime.
+
 ## Working on the docs
 
 The site is [Astro Starlight](https://starlight.astro.build/). The API reference is generated at build time by
