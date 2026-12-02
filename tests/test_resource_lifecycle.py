@@ -22,6 +22,11 @@ CASES = [
 ]
 
 
+def returned(case, body):
+    """Port-profile methods return the data list, like the other /api/s methods."""
+    return body['data'] if case[0].endswith('port_profile') else body
+
+
 def invoke(client, case, site='selected-site', identifier='example-id', payload=None):
     name, _, _, kind = case
     if payload is None:
@@ -45,7 +50,7 @@ def test_exact_method_path_payload_csrf_and_existing_transport(case, is_os):
     client.session.cookies.set('TOKEN', 'header.'+encoded+'.signature', domain='controller.example')
     payload = {'_id': 'example-id', 'enabled': False, 'future': {'items': [None, 0]}}
     before = copy.deepcopy(payload)
-    assert invoke(client, case, payload=payload) == expected
+    assert invoke(client, case, payload=payload) == returned(case, expected)
     assert payload == before
     assert len(client.session.calls) == 1
     method, url, kwargs = client.session.calls[0]
@@ -146,17 +151,17 @@ def test_create_and_update_require_objects_but_do_not_invent_schemas(case, data)
         invoke(client, case)
 
 
-@pytest.mark.parametrize('case', [case for case in CASES if case[3] == 'delete'])
+@pytest.mark.parametrize('case', [case for case in CASES if case[3] in ['delete', 'batch']])
 @pytest.mark.parametrize('status', [200, 204])
 def test_known_empty_deletion_success_needs_no_json_or_second_request(case, status):
     reply = response(status=status)
     reply._content = b''
     client = controller([reply])
-    assert invoke(client, case) is None
+    assert invoke(client, case) == ([] if case[0] == 'delete_port_profile' else None)
     assert len(client.session.calls) == 1
 
 
-@pytest.mark.parametrize('case', [case for case in CASES if case[3] == 'delete'])
+@pytest.mark.parametrize('case', [case for case in CASES if case[3] in ['delete', 'batch']])
 def test_nonempty_whitespace_deletion_body_is_not_accepted_as_empty(case):
     reply = response()
     reply._content = b' '
@@ -179,12 +184,19 @@ def test_qos_preserves_controller_normalization_and_assigned_fields():
     assert sent['source']['port_matching_type'] == 'ANY'
 
 
-def test_filter_engine_array_and_legacy_port_envelopes_are_not_coerced():
+def test_filter_engine_array_and_port_profile_records_are_not_coerced():
     policy = {'enabled': False, 'safe_search': [], 'future': {'retained': 1}}
     envelope = {'meta': {'rc': 'ok', 'future': True}, 'data': [{'_id': 'profile-id', 'forward': 'normalized', 'future': []}]}
     client = controller([response(policy), response(envelope)])
     assert client.create_content_filtering_policy_v2('selected-site', policy) == policy
-    assert client.create_port_profile('selected-site', {'name': 'example'}) == envelope
+    assert client.create_port_profile('selected-site', {'name': 'example'}) == envelope['data']
+
+
+@pytest.mark.parametrize('case', [case for case in CASES if case[0].endswith('port_profile') and case[3] != 'delete'])
+@pytest.mark.parametrize('body', [{'meta': {'rc': 'ok'}}, {'meta': {'rc': 'ok'}, 'data': {'_id': 'x'}}])
+def test_port_profile_writes_need_a_data_list(case, body):
+    with pytest.raises(UnifiDataError, match='may still have been applied'):
+        invoke(controller([response(body)]), case)
 
 
 @pytest.mark.parametrize('case', CASES)

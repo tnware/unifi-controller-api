@@ -763,221 +763,258 @@ class UnifiController:
         if resource_id is not None and '_id' in payload and payload['_id'] != resource_id:
             raise ValueError("Payload _id does not match the target resource ID")
 
-    def _delete_configuration_resource(self, path: str) -> Any:
-        """Decode a deletion response, including the qualified empty HTTP-200 body."""
-        response = self.request('DELETE', path)
+    def _send_deletion(self, method: str, path: str, json_payload: Any = None) -> Any:
+        """Send a deletion and decode the response, treating an empty HTTP 200 body as success."""
+        response = self.request(method, path, json_payload=json_payload)
         if response.status_code == 204 or (response.status_code == 200 and not response.content):
             return None
         try:
             data = response.json()
         except ValueError as error:
             raise UnifiDataError("Controller deletion response is not valid JSON") from error
-        self._raise_for_api_error(data, response, response.url or self.controller_url.rstrip('/') + path, 'DELETE')
+        self._raise_for_api_error(data, response, response.url or self.controller_url.rstrip('/') + path, method)
+        return data
+
+    @staticmethod
+    def _written_object(data: Any, what: str) -> Dict[str, Any]:
+        """Return the object a v2 write sent back, or explain that the write may still have been applied."""
+        if not isinstance(data, dict):
+            raise UnifiDataError(
+                f"The controller's response isn't a {what} object. The change may still have been applied; "
+                "read it back before trying again."
+            )
+        return data
+
+    @staticmethod
+    def _written_records(envelope: Any, what: str) -> List[Dict[str, Any]]:
+        """Return the data list from an /api/s write response, like the other /api/s methods do."""
+        data = envelope.get('data') if isinstance(envelope, dict) else None
+        if not isinstance(data, list):
+            raise UnifiDataError(
+                f"The controller's response has no {what} list. The change may still have been applied; "
+                "read it back before trying again."
+            )
         return data
 
     def create_qos_rule_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        """Create a QoS rule; this changes controller state and can affect traffic.
+        """Create a QoS rule.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            payload: Complete controller configuration, including explicit selectors
-                and enabled state. Rate fields are in kbps; no conversion is applied.
+            site_name: The site's internal name, such as ``default``.
+            payload: The complete rule, including what it applies to and ``enabled``.
+                Rates are in kbps and are sent as given.
 
         Returns:
-            Complete raw controller object, including assigned ID and ordering index.
+            The rule the controller stored, with its new ``_id`` and ``index``.
+
+        Raises:
+            UnifiDataError: If the response isn't a rule. The rule may still have been
+                created, so read the rules back before trying again.
 
         Note:
-            Disabled-object lifecycle checked against Network 11.0.104, not enabled
-            shaping. Use auth_retry_enabled=False when writes must not be replayed;
-            reconcile an uncertain outcome before another create.
+            Checked against Network 11.0.104 with disabled rules.
         """
         self._validate_configuration_payload(payload)
         path = self._site_resource_path_v2(site_name, 'qos-rules')
-        data = self.request_json('POST', path, json_payload=payload)
-        if not isinstance(data, dict):
-            raise UnifiDataError("Expected a QoS rule object")
-        return data
+        return self._written_object(self.request_json('POST', path, json_payload=payload), 'QoS rule')
 
     def update_qos_rule_v2(self, site_name: str, rule_id: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        """Replace an existing QoS rule's configuration; this can affect traffic.
+        """Replace a QoS rule.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            rule_id: Exact stored rule _id, not a client MAC or display name.
-            payload: Complete current raw object with the intended edits. Preserve
-                unknown fields; this is PUT, not a field-merge or PATCH operation.
+            site_name: The site's internal name, such as ``default``.
+            rule_id: The rule's ``_id``.
+            payload: The whole rule with your changes. It replaces the stored rule
+                rather than merging into it, so start from the rule as read. An
+                ``_id`` in it must match ``rule_id``.
 
         Returns:
-            Complete raw controller object, with controller normalization retained.
+            The rule as the controller stored it.
+
+        Raises:
+            UnifiDataError: If the response isn't a rule. The change may still have
+                been applied, so read the rule back before trying again.
 
         Note:
-            Disabled-object lifecycle checked against Network 11.0.104. The source
-            port-matching field is omitted by that controller for CLIENT sources.
+            Checked against Network 11.0.104 with disabled rules. The controller can
+            drop fields that don't apply, such as source port matching on a rule for
+            clients.
         """
         self._validate_resource_id(rule_id)
         self._validate_configuration_payload(payload, rule_id)
         path = self._site_resource_path_v2(site_name, 'qos-rules') + f'/{rule_id}'
-        data = self.request_json('PUT', path, json_payload=payload)
-        if not isinstance(data, dict):
-            raise UnifiDataError("Expected a QoS rule object")
-        return data
+        return self._written_object(self.request_json('PUT', path, json_payload=payload), 'QoS rule')
 
     def delete_qos_rules_v2(self, site_name: str, rule_ids: List[str]) -> Any:
-        """Delete the selected QoS rules using the controller's destructive batch POST.
+        """Delete QoS rules by ID.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            rule_ids: Nonempty list of exact stored rule IDs; never inferred from names.
+            site_name: The site's internal name, such as ``default``.
+            rule_ids: The ``_id`` of each rule to delete; at least one.
 
         Returns:
-            Complete decoded controller JSON, or None for HTTP 204.
+            The controller's decoded response, or None if it sent an empty one.
 
         Note:
-            Single-rule deletion checked against Network 11.0.104. The API accepts
-            an ID array; multi-rule effects were not live-qualified. Verify absence
-            after deletion and reconcile errors before retrying.
+            The controller deletes rules with a POST to ``qos-rules/batch-delete``.
+            Deleting one rule was checked against Network 11.0.104. Read the rules
+            back to confirm they are gone.
         """
         if not isinstance(rule_ids, list) or not rule_ids:
             raise ValueError("Expected a nonempty list of QoS rule IDs")
         for rule_id in rule_ids:
             self._validate_resource_id(rule_id)
         path = self._site_resource_path_v2(site_name, 'qos-rules/batch-delete')
-        return self.request_json('POST', path, json_payload=rule_ids)
+        return self._send_deletion('POST', path, json_payload=rule_ids)
 
     def create_content_filtering_policy_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        """Create a content-filtering policy; this can change DNS and traffic behavior.
+        """Create a content filtering policy.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            payload: Complete configuration with explicit selectors and enabled
-                state. safe_search is an engine-name array, not a boolean.
+            site_name: The site's internal name, such as ``default``.
+            payload: The complete policy, including the clients or networks it
+                applies to and ``enabled``. ``safe_search`` is a list of search
+                engine names, not a boolean.
 
         Returns:
-            Complete raw controller policy object with unknown fields retained.
+            The policy the controller stored, with its new ``_id``.
+
+        Raises:
+            UnifiDataError: If the response isn't a policy. The policy may still have
+                been created, so read the policies back before trying again.
 
         Note:
-            Disabled-object lifecycle checked against Network 11.0.104. Creation
-            uses the /create action, not POST to the listing endpoint. Disable
-            authentication replay and reconcile uncertain outcomes before retrying.
+            Checked against Network 11.0.104 with disabled policies. The controller
+            creates policies with a POST to ``content-filtering/create``.
         """
         self._validate_configuration_payload(payload)
         path = self._site_resource_path_v2(site_name, 'content-filtering/create')
-        data = self.request_json('POST', path, json_payload=payload)
-        if not isinstance(data, dict):
-            raise UnifiDataError("Expected a content-filtering policy object")
-        return data
+        return self._written_object(
+            self.request_json('POST', path, json_payload=payload), 'content filtering policy')
 
     def update_content_filtering_policy_v2(
         self, site_name: str, policy_id: str, payload: Dict[str, Any]
     ) -> Dict[str, Any]:
-        """Replace a content-filtering policy's configuration; this can affect traffic.
+        """Replace a content filtering policy.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            policy_id: Exact stored policy _id.
-            payload: Complete current raw policy with intended edits, preserving
-                unrelated and unknown fields. This is PUT, not PATCH.
+            site_name: The site's internal name, such as ``default``.
+            policy_id: The policy's ``_id``.
+            payload: The whole policy with your changes. It replaces the stored
+                policy rather than merging into it, so start from the policy as read.
+                An ``_id`` in it must match ``policy_id``.
 
         Returns:
-            Complete raw controller policy object.
+            The policy as the controller stored it.
+
+        Raises:
+            UnifiDataError: If the response isn't a policy. The change may still have
+                been applied, so read the policy back before trying again.
 
         Note:
-            Disabled-object lifecycle checked against Network 11.0.104; enabled
-            filtering, schedules and safe-search enforcement were not qualified.
+            Checked against Network 11.0.104 with disabled policies.
         """
         self._validate_resource_id(policy_id)
         self._validate_configuration_payload(payload, policy_id)
         path = self._site_resource_path_v2(site_name, 'content-filtering') + f'/{policy_id}'
-        data = self.request_json('PUT', path, json_payload=payload)
-        if not isinstance(data, dict):
-            raise UnifiDataError("Expected a content-filtering policy object")
-        return data
+        return self._written_object(
+            self.request_json('PUT', path, json_payload=payload), 'content filtering policy')
 
     def delete_content_filtering_policy_v2(self, site_name: str, policy_id: str) -> Any:
-        """Delete a content-filtering policy; this is destructive and can affect traffic.
+        """Delete a content filtering policy.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            policy_id: Exact stored policy _id to delete.
+            site_name: The site's internal name, such as ``default``.
+            policy_id: The policy's ``_id``.
 
         Returns:
-            None for empty HTTP 200 or HTTP 204; otherwise complete decoded JSON.
-            Nonempty malformed JSON and recognized application errors still raise.
+            None if the controller sent an empty response, as Network 11.0.104 does;
+            otherwise its decoded response.
 
         Note:
-            Checked against Network 11.0.104, which returned empty HTTP 200 after
-            deletion. Read back the collection to verify the exact ID is absent.
+            Read the policies back to confirm it's gone.
         """
         self._validate_resource_id(policy_id)
         path = self._site_resource_path_v2(site_name, 'content-filtering') + f'/{policy_id}'
-        return self._delete_configuration_resource(path)
+        return self._send_deletion('DELETE', path)
 
-    def create_port_profile(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        """Create a switch port profile without assigning it to any device port.
+    def create_port_profile(self, site_name: str, payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """Create a switch port profile.
+
+        Creating a profile doesn't assign it to any port.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            payload: Complete profile configuration, without a copied record ID.
+            site_name: The site's internal name, such as ``default``.
+            payload: The complete profile. Don't copy ``_id`` or ``site_id`` from
+                another profile.
 
         Returns:
-            Complete legacy meta/data envelope, not an unwrapped profile object.
+            The controller's data list, holding the stored profile.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The profile may still
+                have been created, so read the profiles back before trying again.
 
         Note:
-            Unassigned-profile lifecycle checked against Network 11.0.104. Native
-            and tagged-VLAN settings can normalize the legacy forward field.
-            Creation changes controller state; it is not a device-assignment call.
+            Checked against Network 11.0.104 with an unassigned profile. The
+            controller can change ``forward`` to match the native and tagged
+            network settings.
         """
         self._validate_site_name(site_name)
         self._validate_configuration_payload(payload)
         path = f'/api/s/{site_name}/rest/portconf'
-        data = self.request_json('POST', path, json_payload=payload)
-        if not isinstance(data, dict):
-            raise UnifiDataError("Expected a port-profile response envelope")
-        return data
+        return self._written_records(self.request_json('POST', path, json_payload=payload), 'port profile')
 
-    def update_port_profile(self, site_name: str, profile_id: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        """Replace a port profile's configuration; assigned ports may be affected.
+    def update_port_profile(
+        self, site_name: str, profile_id: str, payload: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        """Replace a switch port profile.
+
+        Every port that uses the profile picks up the change.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            profile_id: Exact stored profile _id, not a physical port number.
-            payload: Complete current raw profile with intended edits, preserving
-                unrelated and unknown fields. This is PUT, not PATCH.
+            site_name: The site's internal name, such as ``default``.
+            profile_id: The profile's ``_id``, not a port number.
+            payload: The whole profile with your changes. It replaces the stored
+                profile rather than merging into it, so start from the profile as
+                read. An ``_id`` in it must match ``profile_id``.
 
         Returns:
-            Complete legacy meta/data envelope with unknown fields retained.
+            The controller's data list, holding the stored profile.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The change may still
+                have been applied, so read the profile back before trying again.
 
         Note:
-            Unassigned-profile lifecycle checked against Network 11.0.104. This
-            does not assign profiles to ports or establish behavior on assigned ports.
+            Checked against Network 11.0.104 with an unassigned profile.
         """
         self._validate_site_name(site_name)
         self._validate_resource_id(profile_id)
         self._validate_configuration_payload(payload, profile_id)
         path = f'/api/s/{site_name}/rest/portconf/{profile_id}'
-        data = self.request_json('PUT', path, json_payload=payload)
-        if not isinstance(data, dict):
-            raise UnifiDataError("Expected a port-profile response envelope")
-        return data
+        return self._written_records(self.request_json('PUT', path, json_payload=payload), 'port profile')
 
-    def delete_port_profile(self, site_name: str, profile_id: str) -> Any:
-        """Delete a switch port profile; this is destructive and may be refused if in use.
+    def delete_port_profile(self, site_name: str, profile_id: str) -> List[Dict[str, Any]]:
+        """Delete a switch port profile.
 
         Args:
-            site_name: Exact internal site name from site discovery.
-            profile_id: Exact stored profile _id to delete.
+            site_name: The site's internal name, such as ``default``.
+            profile_id: The profile's ``_id``.
 
         Returns:
-            Complete legacy response JSON, or None for an empty success response.
+            The controller's data list, usually empty.
 
         Note:
-            Unassigned-profile deletion checked against Network 11.0.104. This
-            never unassigns device ports or broadens deletion after an in-use error.
+            The controller may refuse to delete a profile that ports still use, and
+            this method doesn't unassign them. Checked against Network 11.0.104 with
+            an unassigned profile.
         """
         self._validate_site_name(site_name)
         self._validate_resource_id(profile_id)
         path = f'/api/s/{site_name}/rest/portconf/{profile_id}'
-        return self._delete_configuration_resource(path)
+        envelope = self._send_deletion('DELETE', path)
+        return [] if envelope is None else self._written_records(envelope, 'port profile')
 
     def _extract_csrf_token(self) -> Optional[str]:
         """Extracts the CSRF token from the session cookies if available."""

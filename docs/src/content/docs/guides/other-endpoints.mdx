@@ -39,10 +39,10 @@ controller answers HTTP 200 with `"rc": "error"`. A body that isn't JSON raises
 <Api name="exceptions.UnifiDataError" />. Redirects are refused rather than followed, including after a session
 renewal.
 
-Some deletion endpoints return an empty HTTP 200 body. The resource-specific
-[configuration deletion helpers](/unifi-controller-api/guides/configuration-lifecycle/#deletion-and-uncertain-outcomes)
-handle that known contract. Generic `request_json()` remains strict: empty HTTP 200 is not JSON and raises
-`UnifiDataError`, even if the controller already applied the deletion. Reconcile the exact resource before retrying.
+Some endpoints answer a successful delete with an empty HTTP 200 body. `request_json()` raises `UnifiDataError`
+for that even though the object is already gone, so read it back before trying again. The
+[delete methods for configuration objects](/unifi-controller-api/guides/configuration-changes/#deletes-and-unclear-outcomes)
+accept an empty body.
 
 <Aside type="caution" title="Writes are still writes">
   Both methods accept any HTTP method, including `POST`, `PUT` and `DELETE`, and session renewal retries apply to

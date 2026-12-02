@@ -42,8 +42,12 @@ const rows = catalog.map((g) => ({
                   {g.writes} {g.writes === 1 ? 'write' : 'writes'}
                 </span>
               )}
+              {g.destructive > 0 && (
+                <span class="count count--destructive">
+                  {g.destructive} {g.destructive === 1 ? 'delete' : 'deletes'}
+                </span>
+              )}
               {g.local > 0 && <span class="count count--local">{g.local} local</span>}
-              {g.destructive > 0 && <span class="count count--destructive">{g.destructive} destructive</span>}
             </span>
           </a>
         </li>
@@ -134,10 +138,7 @@ const rows = catalog.map((g) => ({
   .count--write::before {
     background: var(--uc-pending);
   }
-  .count--destructive {
-    color: var(--sl-color-red-high);
-  }
   .count--destructive::before {
-    background: var(--sl-color-red-high);
+    background: var(--uc-offline);
   }
 </style>

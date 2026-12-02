@@ -21,11 +21,11 @@ for (const [name, row] of rows) {
     : ['authenticate', 'devices_report'].includes(name) || /^(get|list|count|invoke_get)_/.test(name) ? 'read'
     : 'write';
   assert.equal(row.effect, expected, `${name} effect`);
-  if (expected === 'destructive') assert(row.text.includes('Destructive: deletes controller data'), name);
+  if (expected === 'destructive') assert(row.text.includes('Deletes controller data'), name);
   if (expected === 'write') assert(row.text.includes(
     ['request', 'request_json'].includes(name) ? 'Can change or delete controller data' : 'Changes controller state'
   ), name);
-  if (expected === 'read') assert(!row.text.includes('Destructive: deletes controller data'), name);
+  if (expected === 'read') assert(!/Changes controller state|Deletes controller data/.test(row.text), name);
 }
 const lifecycle = {
   create_qos_rule_v2: ['POST', '/v2/api/site/{site_name}/qos-rules'],
@@ -49,5 +49,5 @@ const home = plain(await load('../dist/index.html'));
 assert(home.includes(`${rows.size} public methods`), 'Homepage total must match rendered catalog');
 const homepageHtml = await load('../dist/index.html');
 const group = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-configuration-commands"[^>]*>([\s\S]*?)<\/a>/)?.[1];
-assert(group && plain(group).includes('6 writes') && plain(group).includes('3 destructive'), 'Lifecycle capability counts must retain destructive calls');
+assert(group && plain(group).includes('6 writes') && plain(group).includes('3 deletes'), 'Lifecycle capability counts must retain destructive calls');
 console.log(`Verified ${rows.size} rendered method labels, nine lifecycle endpoints and homepage counts.`);

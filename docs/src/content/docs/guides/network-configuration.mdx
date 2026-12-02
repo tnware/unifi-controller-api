@@ -6,9 +6,9 @@ description: Read Wi-Fi networks, LAN and VLAN networks, switch port profiles, r
 import { Aside } from '@astrojs/starlight/components';
 import Api from '../../../components/Api.astro';
 
-The methods on this page read a site's configuration. They don't change anything. Most return the controller's stored
-objects, so the same fields you would edit in the UI are here, with the controller's names. Authorized QoS,
-content-filter and port-profile changes are covered separately in [Configuration changes](/unifi-controller-api/guides/configuration-lifecycle/).
+These methods read a site's configuration. They don't change anything. Most return the controller's stored objects,
+so the same fields you would edit in the UI are here, with the controller's names. To change QoS rules, content
+filtering policies or port profiles, see [Configuration changes](/unifi-controller-api/guides/configuration-changes/).
 
 ## Wi-Fi networks
 
@@ -69,10 +69,10 @@ routes = controller.get_traffic_routes_v2("default")
 print(f"{len(routes)} traffic routes")
 ```
 
-An empty firewall rule list or static route list doesn't mean none of these policies exist. These methods only read;
-the separate [configuration-change helpers](/unifi-controller-api/guides/configuration-lifecycle/) manage QoS rules and
-content-filtering policies. Traffic-rule and traffic-route management is not included. These readers were checked
-against Network 11.0.104, and other versions may not have every resource.
+An empty firewall rule list or static route list doesn't mean none of these policies exist. These methods only read.
+[Configuration changes](/unifi-controller-api/guides/configuration-changes/) covers changing QoS rules and content
+filtering policies; the client can't change traffic rules or routes yet. These readers were checked against Network
+11.0.104, and other versions may not have every resource.
 
 ## Switch ACLs, NAT and static DNS
 

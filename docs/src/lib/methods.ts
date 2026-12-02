@@ -210,7 +210,7 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
   {
     id: 'configuration-commands',
     label: 'Configuration changes',
-    guide: 'guides/configuration-lifecycle/',
+    guide: 'guides/configuration-changes/',
     names: [
       'create_qos_rule_v2',
       'update_qos_rule_v2',
@@ -306,12 +306,11 @@ function normaliseEndpoint(path: string): string {
 /** HTTP verbs and endpoints a method calls, read from its source. */
 function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   const verbs = new Set<string>();
-  for (const m of body.matchAll(/method=['"](GET|POST|PUT|DELETE|PATCH)['"]|(?:_invoke_api_call|request(?:_json)?)\(\s*['"](GET|POST|PUT|DELETE|PATCH)['"]/g)) {
+  for (const m of body.matchAll(/method=['"](GET|POST|PUT|DELETE|PATCH)['"]|(?:_invoke_api_call|request(?:_json)?|_send_deletion)\(\s*['"](GET|POST|PUT|DELETE|PATCH)['"]/g)) {
     verbs.add(m[1] ?? m[2]);
   }
   if (/\binvoke_get_rest_api_call\(/.test(body)) verbs.add('GET');
   if (/\bsession\.post\(/.test(body)) verbs.add('POST');
-  if (/\bself\._delete_configuration_resource\(/.test(body)) verbs.add('DELETE');
 
   const endpoints = new Set<string>();
   // The additive V2 helpers pass literal resource names into a shared path
@@ -320,7 +319,8 @@ function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
     if (m[1] !== 'site_resource_path') verbs.add('GET');
     endpoints.add(`/v2/api/site/{site_name}/${m[2]}${m[3] ?? ''}`);
   }
-  for (const m of body.matchAll(/f['"](\/(?:api|v2)\/[^'"]+)['"]/g)) {
+  // Paths built inline as `path = f'/api/...'`; other f-strings (URL rewrites and the like) aren't endpoints.
+  for (const m of body.matchAll(/\bpath\s*=\s*f['"](\/(?:api|v2)\/[^'"]+)['"]/g)) {
     endpoints.add(normaliseEndpoint(m[1]));
   }
   for (const m of body.matchAll(BASE_PREFIX)) {

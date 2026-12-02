@@ -1,0 +1,127 @@
+---
+title: Configuration changes
+description: Create, replace and delete QoS rules, content filtering policies and switch port profiles.
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import MethodGroup from '../../../components/MethodGroup.astro';
+
+<Badge text="writes" variant="caution" /> These methods change a site's stored configuration, and the network picks
+up the change straight away. The [method index](/unifi-controller-api/reference/methods/) marks them **Changes
+controller state**, and the delete methods **Deletes controller data**. To read the same configuration, see
+[Network configuration](/unifi-controller-api/guides/network-configuration/).
+
+<Aside type="caution" title="Know what a change does before you send it">
+  Pick the site and the object by ID, read the object, and work out what the change will do to traffic. Even a
+  disabled rule or an unassigned profile can make the gateway reprovision. A deleted object can't be restored.
+</Aside>
+
+## How these methods work
+
+- `site_name` is the site's internal name, such as `default`, not its display name. Objects are picked by their
+  `_id`, never by name.
+- Payloads are dicts, sent as given. The client doesn't fill in defaults, convert units or drop fields it doesn't
+  know, so set what a rule applies to and whether it's `enabled` yourself.
+- Updates replace the stored object rather than merging into it. Start from the object as you read it, change only
+  what you mean to, and send all of it back. An `_id` in the payload must match the ID you pass.
+- They use the same session, TLS settings, timeouts and errors as every other method, including
+  [session renewal](/unifi-controller-api/getting-started/connecting/#session-renewal): after a `401`, the client
+  signs in again and resends the request. Use a client with `auth_retry_enabled=False` if you'd rather handle that
+  yourself.
+- Keep the `_id` the controller returns, and read the object back after every write. A timeout or an unreadable
+  response doesn't mean the controller rejected the change, so check before you create anything again.
+
+## QoS rules
+
+<Api name="UnifiController.create_qos_rule_v2" /> and <Api name="UnifiController.update_qos_rule_v2" /> take a
+complete rule and return the rule the controller stored, with its `_id` and its position in `index`. Rates such as
+`download_limit_kbps` and `upload_limit_kbps` are in kbps.
+
+```python
+from copy import deepcopy
+
+rules = controller.get_qos_rules_v2("default")
+current = next(r for r in rules if r["_id"] == rule_id)
+changed = deepcopy(current)
+changed["download_limit_kbps"] = 50_000
+stored = controller.update_qos_rule_v2("default", rule_id, changed)
+```
+
+The controller can drop fields that don't apply: on Network 11.0.104, a rule for clients comes back without
+`port_matching_type`. Use the rule it returns rather than the one you sent.
+
+<Badge text="deletes" variant="danger" /> <Api name="UnifiController.delete_qos_rules_v2" /> takes a list of rule
+IDs and sends them in one `POST` to `qos-rules/batch-delete`, which is how the controller deletes QoS rules. It
+returns the controller's response, or `None` if that's empty. Deleting one rule at a time was checked; deleting
+several in one call wasn't.
+
+## Content filtering policies
+
+<Api name="UnifiController.create_content_filtering_policy_v2" /> posts to `content-filtering/create`, and
+<Api name="UnifiController.update_content_filtering_policy_v2" /> replaces a policy by ID. Both return the policy the
+controller stored.
+
+These policies are separate from the content-filtering switches in the site settings. A policy applies to the
+clients in `client_macs` and the networks in `network_ids`, and `safe_search` is a list of search engine names, not a
+boolean.
+
+```python
+from copy import deepcopy
+
+policies = controller.get_content_filtering_policies_v2("default")
+current = next(p for p in policies if p["_id"] == policy_id)
+changed = deepcopy(current)
+changed["enabled"] = False
+stored = controller.update_content_filtering_policy_v2("default", policy_id, changed)
+```
+
+<Badge text="deletes" variant="danger" /> <Api name="UnifiController.delete_content_filtering_policy_v2" /> deletes
+one policy. Network 11.0.104 answers with an empty body, so the method returns `None`. That means it worked; don't
+send the delete again.
+
+## Switch port profiles
+
+<Api name="UnifiController.create_port_profile" /> and <Api name="UnifiController.update_port_profile" /> return the
+controller's `data` list holding the stored profile, as the other `/api/s` methods do. Read profiles with
+<Api name="UnifiController.get_unifi_site_portconf" /> and `raw=True`, so you have every field to send back.
+
+```python
+from copy import deepcopy
+
+profiles = controller.get_unifi_site_portconf("default", raw=True)
+current = next(p for p in profiles if p["_id"] == profile_id)
+changed = deepcopy(current)
+changed["egress_rate_limit_kbps_enabled"] = True
+changed["egress_rate_limit_kbps"] = 100_000
+stored = controller.update_port_profile("default", profile_id, changed)[0]
+```
+
+Creating a profile doesn't assign it to any port; don't copy `_id` or `site_id` from another profile when you create
+one. Updating a profile changes every port that uses it. The controller can change `forward` to match the native
+and tagged network settings, so read the profile back rather than relying on that field.
+
+<Badge text="deletes" variant="danger" /> <Api name="UnifiController.delete_port_profile" /> deletes one profile and
+returns the `data` list, usually empty. The controller may refuse to delete a profile that ports still use, and the
+method doesn't unassign them for you.
+
+## Deletes and unclear outcomes
+
+The delete methods treat an empty HTTP 200 response or an HTTP 204 as success. Any other response must be JSON: a
+body that isn't raises <Api name="exceptions.UnifiDataError" />, and a controller error raises
+<Api name="exceptions.UnifiAPIError" />. <Api name="UnifiController.request_json" /> doesn't accept empty bodies this
+way.
+
+After a delete, read the collection back and check the ID is gone. When a create or update fails without a clear
+answer, read back before trying again, so you don't end up with two copies.
+
+## What was checked
+
+On Network 11.0.104, each method was run through create, read, update, read and delete with disabled QoS rules and
+content filtering policies and an unassigned port profile, and the rest of the configuration was compared before and
+after. That covers storing, changing and removing the objects. It doesn't cover what an enabled rule does to traffic,
+schedules, safe search, assigned ports or other Network versions.
+
+## Methods
+
+<MethodGroup id="configuration-commands" />
