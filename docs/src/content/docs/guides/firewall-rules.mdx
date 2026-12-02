@@ -29,6 +29,10 @@ print(f"{len(policies)} policies across {len(zones)} zones")
 
 These methods only read, and the firewall rule methods below don't change zone-based policies.
 
+Policy records can also include live `hits` and `last_hit` usage fields. A whole-record comparison can therefore
+change even when the policy settings haven't. Keep usage data separate when comparing configuration; the reader
+returns both rather than dropping those fields.
+
 ## Firewall rules
 
 The firewall rule methods work on the controller's rule collection at

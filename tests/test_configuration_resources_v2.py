@@ -1,4 +1,4 @@
-"""Synthetic preservation contracts; not captured nonempty ACL/NAT/DNS schemas."""
+"""Synthetic fixtures for raw configuration preservation, not complete controller schemas."""
 import pytest
 
 from unifi_controller_api.exceptions import UnifiAPIError, UnifiDataError
@@ -119,3 +119,15 @@ def test_non_json_is_not_fabricated_configuration(helper, resource):
     with pytest.raises(UnifiDataError):
         getattr(client, helper)("default")
     assert len(client.session.calls) == 1
+
+
+def test_static_dns_a_records_preserve_uuid_ttl_and_enabled_fields():
+    record = {'_id': '11111111-2222-4333-8444-555555555555',
+              'key': 'example.invalid', 'record_type': 'A', 'value': '192.0.2.10',
+              'ttl': 60, 'enabled': True, 'future': {'kept': [False, None]}}
+    changed = {**record, 'value': '192.0.2.11'}
+    client = controller([response([record]), response([changed]), response([])])
+    assert client.get_static_dns_records_v2('default') == [record]
+    assert client.get_static_dns_records_v2('default') == [changed]
+    assert client.get_static_dns_records_v2('default') == []
+    assert len(client.session.calls) == 3

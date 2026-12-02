@@ -186,6 +186,19 @@ def test_matrix_and_roaming_graph_are_not_flattened():
     assert client.get_wifi_roaming_topology_v2('default', QUERY) == graph
 
 
+def test_firewall_policy_usage_counters_are_preserved_and_can_change_between_reads():
+    policy = {'_id': 'example-policy', 'enabled': True, 'action': 'ALLOW', 'index': 1,
+              'source': {'zone_id': 'example-source'}, 'destination': {'zone_id': 'example-destination'},
+              'hits': 7, 'last_hit': None, 'future': {'kept': False}}
+    later = {**policy, 'hits': 8, 'last_hit': 1234}
+    client = controller([response([policy]), response([later])])
+    first = client.get_firewall_policies_v2('default')
+    second = client.get_firewall_policies_v2('default')
+    assert first == [policy] and second == [later] and first != second
+    assert {k: v for k, v in first[0].items() if k not in ['hits', 'last_hit']} == {
+        k: v for k, v in second[0].items() if k not in ['hits', 'last_hit']}
+
+
 @pytest.mark.parametrize('case', [COLLECTIONS[-2], COLLECTIONS[-1], QUERIES[0], QUERIES[1]])
 def test_sensitive_results_are_returned_intact_but_not_logged(case, caplog):
     canary = 'synthetic-sensitive-value'

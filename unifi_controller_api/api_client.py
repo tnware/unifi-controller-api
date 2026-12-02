@@ -735,8 +735,9 @@ class UnifiController:
             site_name: The site's internal name, such as ``default``.
 
         Returns:
-            The controller's policies as dicts, including selectors, ordering and
-            unknown fields. An empty list is valid.
+            The controller's policies as dicts, including selectors, ordering,
+            usage fields such as hits and last_hit, and unknown fields. Usage can
+            change between reads without a policy edit. An empty list is valid.
         """
         return self._get_site_collection_v2(site_name, 'firewall-policies')
 

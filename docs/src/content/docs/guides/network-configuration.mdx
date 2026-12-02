@@ -103,6 +103,11 @@ Switch ACL rules are separate from the gateway's [firewall rules](/unifi-control
 list holds the rules you added, not the translations the gateway sets up on its own, and the DNS records are the ones
 the UniFi gateway serves, not those of another DNS server on your network.
 
+An A record includes its `_id`, `key` (the DNS name), `value` (the address), `record_type`, `ttl` in seconds and
+`enabled`. IDs can be UUIDs; keep them as returned. Stored DNS configuration can change before the gateway starts
+serving the new answer, or stops serving a deleted record. Query the gateway over UDP and TCP when you need to
+confirm the DNS effect rather than just the stored configuration.
+
 ## Defaults and Wi-Fi capabilities
 
 The controller keeps defaults that it fills in when you create a Wi-Fi network, port profile or WAN. Reading them
