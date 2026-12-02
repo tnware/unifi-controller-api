@@ -246,11 +246,11 @@ def test_committed_snapshots_regenerate_current_json_and_sdk_loads_without_login
     candidate, report = updater.generate(current, hw, products)
     assert candidate == current
     assert report["appended"] == report["updated"] == []
-    assert current["UDMA67A"]["names"]["fullName"] == "Dream Router 7"
-    assert current["UDMB"]["names"]["fullName"] == "Access Point BeaconHD"
-    assert current["U7LR"]["names"]["fullName"] == "Access Point AC Long-Range"
-    assert current["UALR6v2"]["names"]["fullName"] == "Access Point U6 Long-Range"
-    assert all(code not in current for code in ("USPDA2B", "USPDA2C", "USPED18"))
+    # Derived from the snapshots, so a refresh that resolves a conflict or rewords a
+    # name still passes; the binding rules themselves are covered by the synthetic tests.
+    withheld = {entry["code"] for entry in report["pending"] if not entry["existing"]}
+    assert not withheld & set(current)
+    assert {"UDMA67A", "UDMB", "U7LR", "UALR6v2"} <= set(current)
     from unifi_controller_api import UnifiController
     controller = object.__new__(UnifiController)
     controller._device_models = None
@@ -297,7 +297,7 @@ def test_download_bounds_and_transport_policy(monkeypatch, failure):
         def __exit__(self, *args):
             closed.append(True)
 
-        def read(self, size):
+        def read1(self, size):
             assert size == 65536
             return next(self.chunks)
 

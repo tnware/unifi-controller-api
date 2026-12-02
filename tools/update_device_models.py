@@ -241,7 +241,9 @@ def download(url):
                 raise CatalogueError("Source did not return HTTP 200")
             chunks, size = [], 0
             while True:
-                chunk = response.read(65536)
+                # read1 returns whatever has arrived, so the socket timeout bounds
+                # each call and this loop enforces the overall deadline.
+                chunk = response.read1(65536)
                 if time.monotonic() > deadline:
                     raise CatalogueError("Source exceeded download deadline")
                 if not chunk:
