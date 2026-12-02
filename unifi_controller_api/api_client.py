@@ -1338,6 +1338,12 @@ class UnifiController:
             UnifiDataError: If the site devices data cannot be parsed.
             UnifiModelError: If the device models cannot be loaded.
         """
+        # get_unifi_site_device() already fills model_name from the client's own
+        # database; a different database passed here must replace those names.
+        use_custom_models = (
+            device_models_json_path is not None
+            and device_models_json_path != self.model_db_path
+        )
         if device_models_json_path is None:
             device_models_json_path = self.model_db_path
 
@@ -1353,7 +1359,7 @@ class UnifiController:
 
             try:
                 devices = self.get_unifi_site_device(
-                    site_name=site_id, detailed=True)
+                    site_name=site_id, detailed=True, raw=False)
 
                 for device in devices:
                     if isinstance(device, UnifiDevice) and not device.unifi_id:
@@ -1378,6 +1384,9 @@ class UnifiController:
                     f"Error getting devices for site {site_name}: {e}")
 
         if report_data and self.auto_model_mapping:
+            if use_custom_models:
+                for device in report_data:
+                    device.model_name = None
             try:
                 resolve_model_names(report_data, device_models_json_path)
             except Exception as e:
