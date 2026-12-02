@@ -1,0 +1,76 @@
+---
+title: Typed models or raw dicts
+description: What raw=True and raw=False return, which methods support models, and what the models leave out.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import RawModels from '../../../components/RawModels.astro';
+
+Most read methods return the controller's JSON as it arrives: a list of dicts taken from the response's `data`
+field. Methods that take a `raw` argument can map those dicts onto dataclasses instead.
+
+```python
+# Default: the controller's own JSON
+devices = controller.get_unifi_site_device("default")
+print(devices[0]["model"], devices[0].get("uptime"))
+
+# raw=False: dataclasses with attributes, IDE completion and model names
+devices = controller.get_unifi_site_device("default", raw=False)
+print(devices[0].model_name, devices[0].uptime)
+```
+
+## Which to use
+
+Use **dicts** when you need everything the controller sent, pass the data straight on (to JSON, a database, another
+API), or work against a controller version newer than the models.
+
+Use **models** when you read a handful of well-known fields and want attribute access, type hints and the
+friendly `model_name` on devices.
+
+## Methods that return models
+
+Only these methods take `raw`. Everything else always returns dicts.
+
+<RawModels />
+
+## What the models leave out
+
+The models describe fields commonly seen in controller responses. They are not a schema, and the controller's JSON
+changes between Network application versions. Three things follow from that:
+
+- **Missing fields are `None`.** A field the controller didn't send keeps its default, which is almost always `None`.
+  Check before you format or compare.
+- **Unknown fields go to `_extra_fields`.** Anything the model doesn't define is kept in a dict on the instance,
+  and `to_dict()` merges it back in. <Api name="UnifiClient" /> is the exception: it has no `_extra_fields`, so
+  unknown client fields are dropped. Use `raw=True` if you need them.
+- **Records that don't fit are skipped.** If a record lacks a field the model requires, the client logs an error and
+  leaves that record out of the list rather than raising. When counts matter, compare against a `raw=True` call or
+  watch the `unifi_controller_api` logger.
+
+```python
+device = controller.get_unifi_site_device("default", detailed=True, raw=False)[0]
+print(sorted(device._extra_fields))  # fields this controller sends that the model doesn't define
+```
+
+<Aside type="caution" title="Wi-Fi passwords">
+  <Api name="UnifiWlanConf" /> keeps the network's passphrase in `x_passphrase`. Its `to_dict()` masks the value,
+  but the attribute itself and the `raw=True` dicts contain it in clear text. Don't log either.
+</Aside>
+
+## Field names
+
+Python attributes can't contain hyphens, so fields such as `tx_bytes-r` and `user-num_sta` become `tx_bytes_r`
+and `user_num_sta`. The dicts keep the controller's spelling.
+
+## Converting back to dicts
+
+Most models have `to_dict()`, and <Api name="export.to_dict_list" /> converts a list of them. The
+[export helpers](/unifi-controller-api/guides/exporting/) accept those models and plain dicts alike.
+
+<Aside type="caution" title="Clients and port profiles">
+  <Api name="UnifiClient" /> and <Api name="UnifiPortConf" /> have no `to_dict()`. `to_dict_list()` and the export
+  helpers skip objects they can't convert without an error, so exporting a list of them writes an empty file. Fetch
+  clients and port profiles with `raw=True` when you plan to export them, or convert them yourself with
+  `dataclasses.asdict()`.
+</Aside>

@@ -1,0 +1,117 @@
+---
+title: Quick start
+description: Connect to a UniFi controller, list its sites, and print the devices on one of them.
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+
+This page takes you from an empty virtual environment to a script that prints every device on a site. It assumes a
+controller you can reach from your machine and permission to create a local account on it.
+
+<Steps>
+
+1. **Install the package.**
+
+   ```sh
+   $ python -m pip install unifi-controller-api
+   ```
+
+2. **Create a local account for your script.**
+
+   In the controller, add an admin that signs in with a username and password, not a UI.com account. A read-only
+   role is enough for everything on this page; give it more only when a script needs to
+   [change things](/unifi-controller-api/guides/device-commands/).
+
+3. **Put the connection details in the environment.**
+
+   Keeping the password out of the script means you can commit the script. These names match the repository's
+   `.env.example`:
+
+   ```sh title=".env"
+   UNIFI_CONTROLLER_URL=https://192.168.1.1
+   UNIFI_USERNAME=api-reader
+   UNIFI_PASSWORD=change-me
+   UNIFI_IS_UDM_PRO=true
+   ```
+
+4. **Connect.**
+
+   Creating a <Api name="UnifiController" /> signs in straight away, so a wrong password fails here rather than on
+   the first request.
+
+   ```python title="inventory.py"
+   import os
+
+   from unifi_controller_api import UnifiController
+
+   controller = UnifiController(
+       controller_url=os.environ["UNIFI_CONTROLLER_URL"],
+       username=os.environ["UNIFI_USERNAME"],
+       password=os.environ["UNIFI_PASSWORD"],
+       is_udm_pro=os.environ["UNIFI_IS_UDM_PRO"] == "true",
+       verify_ssl=False,  # self-signed console certificate
+       request_timeout=30,
+   )
+   ```
+
+   [Connecting to a controller](/unifi-controller-api/getting-started/connecting/) explains each of these settings.
+
+5. **List your sites.**
+
+   Every site has a short `name` (often `default`), which is what the other methods take as `site_name`, and a
+   human-readable `desc`.
+
+   ```python title="inventory.py"
+   sites = controller.get_unifi_site(include_health=False, raw=False)
+   for site in sites:
+       print(f"{site.name:<12} {site.desc}")
+   ```
+
+6. **Print the devices on a site.**
+
+   With `raw=False` you get <Api name="UnifiDevice" /> objects, and `model_name` is filled in from the device
+   database bundled with the package.
+
+   ```python title="inventory.py"
+   for d in controller.get_unifi_site_device("default", detailed=True, raw=False):
+       print(f"{d.name or d.mac:<16} {d.model_name or '?':<28} {d.ip}")
+   ```
+
+   ```txt frame="none"
+   gateway          Cloud Gateway Fiber          192.168.1.1
+   core-sw          Switch Pro Max 24 PoE        192.168.1.2
+   office           Access Point WiFi 7 Pro      192.168.1.20
+   ```
+
+</Steps>
+
+<Aside title="Dicts by default">
+  Methods return the controller's JSON as a list of dicts unless you pass `raw=False`. Both are fine;
+  [Typed models or raw dicts](/unifi-controller-api/guides/models-and-raw-data/) covers when to use which.
+</Aside>
+
+## Next steps
+
+<CardGrid>
+  <LinkCard
+    title="Sites and devices"
+    description="Health, LLDP neighbours, MAC filters and multi-site reports."
+    href="/unifi-controller-api/guides/sites-and-devices/"
+  />
+  <LinkCard
+    title="Clients"
+    description="Who is connected, their history, and blocking or renaming them."
+    href="/unifi-controller-api/guides/clients/"
+  />
+  <LinkCard
+    title="Method index"
+    description="All UnifiController methods with the endpoint each one calls."
+    href="/unifi-controller-api/reference/methods/"
+  />
+  <LinkCard
+    title="Errors and logging"
+    description="What can go wrong and how to see what the client sent."
+    href="/unifi-controller-api/guides/errors-and-logging/"
+  />
+</CardGrid>

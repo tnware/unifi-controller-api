@@ -1,0 +1,175 @@
+---
+/**
+ * One group of UnifiController methods, generated from the package source:
+ * link, HTTP verb and endpoint, summary, and whether the call changes
+ * controller state. Put the group's heading in the page so it reaches the
+ * table of contents: `## Sites` then `<MethodGroup id="sites" />`.
+ */
+import { getMethodCatalog } from '../lib/methods';
+import Endpoint from './Endpoint.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const catalog = await getMethodCatalog();
+const group = catalog.find((g) => g.id === id);
+if (!group) {
+  throw new Error(`[docs] <MethodGroup id="${id}"> is not a group. Groups: ${catalog.map((g) => g.id).join(', ')}`);
+}
+const guideHref = group.guide ? `${import.meta.env.BASE_URL}${group.guide}` : undefined;
+---
+
+<div class="method-group not-content" id={`group-${group.id}`}>
+  <ul>
+    {
+      group.methods.map((m) => (
+        <li data-effect={m.effect}>
+          <div class="head">
+            <a class="name" href={m.href}>
+              <code>{m.name}</code>
+            </a>
+            <div class="calls">
+              {m.endpoints.length > 0 ? (
+                m.endpoints.map((path) => <Endpoint method={m.verbs.join(' | ') || '—'} path={path} />)
+              ) : m.via.length > 0 ? (
+                <span class="none">
+                  via{' '}
+                  {m.via.map((v, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={v.href}>
+                        <code>{v.name}()</code>
+                      </a>
+                    </>
+                  ))}
+                </span>
+              ) : (
+                <span class="none">
+                  {m.name === 'invoke_get_rest_api_call' ? 'GET to any URL you pass' : 'no controller call'}
+                </span>
+              )}
+            </div>
+          </div>
+          <p class="summary">
+            {m.summary}
+            {m.effect === 'write' && <span class="effect">Changes controller state</span>}
+            {m.effect === 'local' && <span class="effect effect--local">Runs locally</span>}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    guideHref && (
+      <p class="guide">
+        Walkthrough: <a href={guideHref}>{group.label}</a>
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .method-group {
+    margin-top: 1rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius);
+    overflow: hidden;
+  }
+  li {
+    padding: 0.7rem 0.9rem 0.75rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  li:last-child {
+    border-bottom: 0;
+  }
+  li[data-effect='write'] {
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--uc-pending) 70%, transparent);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+  }
+  .name {
+    text-decoration: none;
+    min-width: 0;
+  }
+  .name code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--sl-color-text-accent);
+    overflow-wrap: anywhere;
+  }
+  .name:hover code {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .calls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    max-width: 100%;
+  }
+  .none {
+    color: var(--sl-color-gray-3);
+    font-size: 0.8rem;
+  }
+  .none a {
+    text-decoration: none;
+  }
+  .none code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.78rem;
+    color: var(--sl-color-text-accent);
+  }
+  .summary {
+    margin: 0.3rem 0 0;
+    font-size: var(--sl-text-sm);
+    line-height: 1.55;
+    color: var(--sl-color-gray-2);
+  }
+  .effect {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-inline-start: 0.6rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: var(--sl-color-orange-high);
+  }
+  .effect::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--uc-pending);
+  }
+  .effect--local {
+    color: var(--sl-color-gray-3);
+  }
+  .effect--local::before {
+    background: var(--sl-color-gray-4);
+  }
+  .guide {
+    margin-top: 0.6rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  @media (max-width: 40rem) {
+    .calls {
+      align-items: flex-start;
+    }
+  }
+</style>

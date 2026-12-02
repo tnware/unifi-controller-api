@@ -1,0 +1,118 @@
+---
+title: Device commands
+description: Adopt, restart, provision, locate, rename and reconfigure UniFi devices, and cycle PoE ports.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import Endpoint from '../../../components/Endpoint.astro';
+
+These methods send the same commands as the device actions in the controller UI. Every one of them acts on real
+hardware immediately, and most can drop clients off the network while they run.
+
+<Aside type="caution" title="Test on one device first">
+  Run a new script against a single device, at a quiet time, before looping over a site. The controller accepts a
+  command and returns before the device has finished, so check the result with
+  <Api name="UnifiController.get_unifi_site_device" /> rather than trusting the return value.
+</Aside>
+
+## MAC address or device ID?
+
+Commands sent to the device manager, <Endpoint method="POST" path="/api/s/{site_name}/cmd/devmgr" />, take MAC
+addresses. Calls that edit the device's stored record take its `_id` as `device_id`:
+
+```python
+devices = controller.get_unifi_site_device("default", raw=False)
+office = next(d for d in devices if d.name == "office")
+office.mac  # for restart_device, locate_device, adopt_device, …
+office._id  # for set_device_name, disable_device, set_device_led_override, …
+```
+
+[The method index](/unifi-controller-api/reference/methods/#device-commands) shows which endpoint each
+command uses.
+
+## Find a device
+
+Flash its LED so someone on site can spot it, then turn the flashing off:
+
+```python
+controller.locate_device("default", office.mac)
+controller.locate_device("default", office.mac, enable=False)
+```
+
+## Restart and provision
+
+```python
+# A normal restart of one or more devices
+controller.restart_device("default", [office.mac, "f4:e2:c6:bb:bb:bb"])
+
+# Power-cycle over PoE instead (the device must be powered by a UniFi switch)
+controller.restart_device("default", office.mac, reboot_type="hard")
+
+# Push the current configuration again without restarting
+controller.force_provision_device("default", office.mac)
+```
+
+`reboot_type` must be `"soft"` or `"hard"`; anything else raises `ValueError` before a request is sent.
+
+To cycle one switch port, for example to restart a camera it powers, give the switch's MAC address and the port
+number:
+
+```python
+controller.power_cycle_switch_port("default", switch_mac="f4:e2:c6:12:34:56", port_index=7)
+```
+
+## Rename and reconfigure
+
+```python
+controller.set_device_name("default", office._id, "office-ap")
+controller.set_device_led_override("default", office._id, "off")  # "on", "off" or "default"
+controller.disable_device("default", office._id)                  # disable=False turns it back on
+```
+
+<Api name="UnifiController.set_device_radio_settings" /> and
+<Api name="UnifiController.set_device_wlan_group" /> change an access point's radios. The radio call is documented
+as possibly behaving differently on newer controllers, so check the result. For anything else, send the fields
+yourself with
+<Api name="UnifiController.set_device_settings_base" />, which `PUT`s your dict to the device record.
+
+## Adopt and move devices
+
+<Steps>
+
+1. **Adopt** a device that shows as pending in the controller:
+
+   ```python
+   controller.adopt_device("default", "f4:e2:c6:cc:cc:cc")
+   ```
+
+   A device that can't reach the controller on its own can be adopted over SSH with
+   <Api name="UnifiController.adopt_device_advanced" />, which sets its inform URL using SSH credentials you supply.
+
+2. **Move** an adopted device to another site. The target is the site's `_id`, not its short name:
+
+   ```python
+   target = next(s for s in controller.get_unifi_site(include_health=False, raw=False) if s.name == "branch")
+   controller.move_device_to_site("default", office.mac, target._id)
+   ```
+
+3. **Migrate** devices to a different controller by pointing them at its inform URL with
+   <Api name="UnifiController.migrate_device" />, or call
+   <Api name="UnifiController.cancel_migrate_device" /> to stop.
+
+</Steps>
+
+## Spectrum scans
+
+An RF scan takes the access point's radios off their channels while it runs, so its clients drop off:
+
+```python
+controller.start_spectrum_scan("default", office.mac)
+state = controller.get_spectrum_scan_state("default", office.mac)
+```
+
+<Aside type="danger" title="Commands with no undo">
+  <Api name="UnifiController.delete_device" /> removes a device from the site; it must be adopted again to come back.
+  <Api name="UnifiController.reboot_cloudkey" /> restarts the console the controller runs on, which takes the whole
+  controller, and this client's session, offline until it is back.
+</Aside>

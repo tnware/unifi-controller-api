@@ -1,0 +1,357 @@
+---
+/**
+ * Home page hero: the copy on the left, and on the right a small site
+ * topology beside the Python session that lists it. On load the links draw
+ * and each device comes online as its row prints (skipped under reduced
+ * motion). Other pages with a `hero` get Starlight's default.
+ */
+import { LinkButton } from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/Hero.astro';
+
+const route = Astro.locals.starlightRoute;
+const isHome = route.id === '';
+const { title = route.entry.data.title, tagline, actions = [] } = route.entry.data.hero ?? {};
+
+const devices = [
+  { id: 'gw', name: 'gateway', model: 'UCG Fiber', full: 'Cloud Gateway Fiber', ip: '192.168.1.1', x: 220, y: 14 },
+  { id: 'sw', name: 'core-sw', model: 'USW Pro Max 24 PoE', full: 'Switch Pro Max 24 PoE', ip: '192.168.1.2', x: 220, y: 88 },
+  { id: 'ap1', name: 'office', model: 'U7 Pro', full: 'Access Point WiFi 7 Pro', ip: '192.168.1.20', x: 112, y: 162 },
+  { id: 'ap2', name: 'patio', model: 'U6+', full: 'Access Point WiFi 6+', ip: '192.168.1.21', x: 328, y: 162 },
+];
+const W = 148;
+const H = 38;
+const pad = (s: string, n: number) => s.padEnd(n, ' ');
+---
+
+{
+  isHome ? (
+    <div class="uc-hero">
+      <div class="copy">
+        <h1 id="_top" data-page-title set:html={title} />
+        {tagline && <p class="tagline" set:html={tagline} />}
+        {actions.length > 0 && (
+          <div class="actions">
+            {actions.map(({ text, link, variant, icon }) => (
+              <LinkButton href={link} variant={variant} icon={icon?.name}>
+                {text}
+              </LinkButton>
+            ))}
+          </div>
+        )}
+        <div class="install">
+          <code>
+            <span class="prompt" aria-hidden="true">$</span> pip install unifi-controller-api
+          </code>
+          <button type="button" data-copy="pip install unifi-controller-api">
+            <span class="label">Copy</span>
+          </button>
+          <span class="sr-only" role="status" aria-live="polite" />
+        </div>
+      </div>
+
+      <figure class="console">
+        <svg
+          class="topology"
+          viewBox="0 0 440 236"
+          role="img"
+          aria-labelledby="topology-title"
+        >
+          <title id="topology-title">
+            Example site: a UCG Fiber gateway uplinked to a USW Pro Max 24 PoE switch, which feeds a U7 Pro and a U6+
+            access point with wireless clients.
+          </title>
+          <g class="links">
+            <path class="link l1" d="M220 52 V88" pathLength="1" />
+            <path class="link l2" d="M220 126 V146 H112 V162" pathLength="1" />
+            <path class="link l2" d="M220 126 V146 H328 V162" pathLength="1" />
+            {[84, 112, 140].map((cx) => (
+              <path class="link wifi" d={`M112 200 L${cx} 222`} pathLength="1" />
+            ))}
+            {[308, 348].map((cx) => (
+              <path class="link wifi" d={`M328 200 L${cx} 222`} pathLength="1" />
+            ))}
+          </g>
+          <text class="speed" x="228" y="74">10 GbE</text>
+          <text class="speed" x="228" y="139">2.5 GbE</text>
+          {devices.map((d, i) => (
+            <g class={`node n${i}`}>
+              <rect x={d.x - W / 2} y={d.y} width={W} height={H} rx="6" />
+              <circle class="status" cx={d.x - W / 2 + 15} cy={d.y + H / 2} r="4" />
+              <text x={d.x - W / 2 + 27} y={d.y + H / 2 + 4}>
+                {d.model}
+              </text>
+            </g>
+          ))}
+          {[84, 112, 140, 308, 348].map((cx) => (
+            <circle class="client" cx={cx} cy="226" r="3.5" />
+          ))}
+        </svg>
+        <pre
+          class="session"
+          aria-label="Python session that lists the devices on the site"
+        ><code><span class="p">&gt;&gt;&gt; </span>devices = controller.<span class="fn">get_unifi_site_device</span>(<span class="s">"default"</span>, raw=<span class="k">False</span>)
+<span class="p">&gt;&gt;&gt; </span><span class="k">for</span> d <span class="k">in</span> devices:
+<span class="p">... </span>    <span class="fn">print</span>(<span class="s">f"</span>{'{'}d.name:&lt;8{'}'} {'{'}d.model_name:&lt;24{'}'} {'{'}d.ip{'}'}<span class="s">"</span>)
+{devices.map((d, i) => <span class={`out o${i}`}>{pad(d.name, 8)} {pad(d.full, 24)} {d.ip}{'\n'}</span>)}</code></pre>
+      </figure>
+    </div>
+  ) : (
+    <Default><slot /></Default>
+  )
+}
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.uc-hero [data-copy]')) {
+    const status = button.parentElement?.querySelector('[role="status"]');
+    const label = button.querySelector('.label');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied';
+        if (status) status.textContent = 'Install command copied to clipboard';
+        setTimeout(() => {
+          if (label) label.textContent = 'Copy';
+          if (status) status.textContent = '';
+        }, 1800);
+      } catch {
+        if (label) label.textContent = 'Select and copy';
+      }
+    });
+  }
+</script>
+
+<style>
+  .uc-hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 2rem 1rem;
+    align-items: center;
+  }
+  @media (min-width: 62rem) {
+    .uc-hero {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 3.5rem;
+      padding-block: 4.5rem 2rem;
+    }
+  }
+
+  /* ---- copy ---- */
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 1.4rem + 4.2vw, 4.4rem);
+    line-height: 0.98;
+    font-weight: 720;
+    font-stretch: 68%;
+    letter-spacing: -0.015em;
+    color: var(--sl-color-white);
+    text-wrap: balance;
+  }
+  .tagline {
+    margin-top: 1.25rem;
+    font-size: var(--sl-text-lg);
+    line-height: 1.55;
+    color: var(--sl-color-gray-2);
+    max-width: 44ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .install {
+    position: relative;
+    margin-top: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius);
+    background: var(--uc-panel);
+    font-family: var(--__sl-font-mono);
+    font-size: 0.85rem;
+  }
+  .install code {
+    padding: 0.5rem 0.8rem;
+    color: var(--sl-color-gray-1);
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .install .prompt {
+    color: var(--sl-color-gray-4);
+    user-select: none;
+  }
+  .install button {
+    align-self: stretch;
+    padding: 0 0.8rem;
+    border: 0;
+    border-inline-start: 1px solid var(--sl-color-hairline-light);
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .install button:hover {
+    color: var(--sl-color-white);
+    background: var(--uc-panel-raised);
+  }
+
+  /* ---- console ---- */
+  .console {
+    margin: 0;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius-lg);
+    overflow: hidden;
+    background:
+      linear-gradient(var(--uc-grid) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, var(--uc-grid) 1px, transparent 1px) 0 0 / 22px 22px,
+      var(--uc-panel);
+  }
+  .topology {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 1.25rem 1rem 0.75rem;
+  }
+  .link {
+    fill: none;
+    stroke: var(--uc-wire);
+    stroke-width: 1.5;
+  }
+  .link.l1 {
+    stroke: color-mix(in srgb, var(--uc-blue) 70%, var(--uc-wire));
+    stroke-width: 2;
+  }
+  .link.wifi {
+    stroke-dasharray: 0.06 0.05;
+  }
+  .speed {
+    font-family: var(--__sl-font-mono);
+    font-size: 9.5px;
+    fill: var(--sl-color-gray-3);
+  }
+  .node rect {
+    fill: var(--uc-panel-raised);
+    stroke: var(--sl-color-hairline-light);
+  }
+  .node text {
+    font-family: var(--__sl-font);
+    font-stretch: 88%;
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--sl-color-gray-1);
+  }
+  .status {
+    fill: var(--uc-online);
+  }
+  .client {
+    fill: var(--sl-color-gray-4);
+  }
+  .session {
+    margin: 0;
+    padding: 0.9rem 1.1rem 1rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    background: color-mix(in srgb, var(--sl-color-black) 55%, var(--uc-panel));
+    font-family: var(--__sl-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: var(--sl-color-gray-2);
+    overflow-x: auto;
+  }
+  .session code {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .session .p {
+    color: var(--sl-color-gray-4);
+    user-select: none;
+  }
+  .session .k {
+    color: var(--sl-color-text-accent);
+  }
+  .session .fn {
+    color: var(--sl-color-gray-1);
+  }
+  .session .s {
+    color: var(--sl-color-green-high);
+  }
+  .session .out {
+    color: var(--sl-color-white);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /*
+   * The one orchestrated moment on the site: links draw from the gateway out,
+   * and each device turns green as its line prints in the session below.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .link {
+      stroke-dasharray: 1;
+      animation: draw 600ms ease-out both;
+    }
+    .link.l1 {
+      animation-delay: 250ms;
+    }
+    .link.l2 {
+      animation-delay: 700ms;
+    }
+    .link.wifi {
+      stroke-dasharray: 0.06 0.05;
+      animation: fade 400ms ease-out both 1700ms;
+    }
+    .client {
+      animation: fade 400ms ease-out both 1800ms;
+    }
+    .status {
+      animation: come-online 300ms ease-out both;
+    }
+    .out {
+      animation: fade 250ms ease-out both;
+    }
+    .n0 .status,
+    .o0 {
+      animation-delay: 300ms;
+    }
+    .n1 .status,
+    .o1 {
+      animation-delay: 750ms;
+    }
+    .n2 .status,
+    .o2 {
+      animation-delay: 1250ms;
+    }
+    .n3 .status,
+    .o3 {
+      animation-delay: 1450ms;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes come-online {
+    from {
+      fill: var(--sl-color-gray-4);
+    }
+  }
+</style>

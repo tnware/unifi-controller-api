@@ -1,0 +1,145 @@
+---
+title: Sites and devices
+description: List sites and their health, fetch devices with model names and LLDP neighbours, and read events and alarms.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import Endpoint from '../../../components/Endpoint.astro';
+
+A controller manages one or more sites, and almost every other call is scoped to one of them. This guide covers the
+site list, site health, the devices on a site, and the events and alarms they raise.
+
+## Sites
+
+<Api name="UnifiController.get_unifi_site" /> lists the sites your account can see. Its `include_health` argument has
+no default, so always pass it:
+
+```python
+sites = controller.get_unifi_site(include_health=False, raw=False)
+for site in sites:
+    print(site.name, site.desc, site.device_count)
+```
+
+Each site has two names. `name` is the short ID (`default` for the first site) that every `site_name` argument takes.
+`desc` is the name people see in the UI. Use `name` in code and `desc` in output.
+
+## Site health
+
+There are two ways to get health data, depending on whether you need it for one site or all of them.
+
+**Every site at once.** `include_health=True` switches to <Endpoint method="GET" path="/api/stat/sites" />, and each
+<Api name="UnifiSite" /> carries its subsystems as a list of dicts. Its helpers find one for you:
+
+```python
+for site in controller.get_unifi_site(include_health=True, raw=False):
+    www = site.get_subsystem("www") or {}
+    clients = site.get_wlan_metric("num_user")
+    print(f"{site.desc}: internet {www.get('status', 'unknown')}, {clients} Wi-Fi clients")
+```
+
+**One site, typed.** <Api name="UnifiController.get_unifi_site_health" /> with `raw=False` returns a
+<Api name="UnifiHealth" /> whose `subsystems` dict maps names such as `wan`, `www`, `lan` and `wlan` to
+<Api name="UnifiSubsystemHealth" /> objects:
+
+```python
+health = controller.get_unifi_site_health("default", raw=False)
+for name, subsystem in health.subsystems.items():
+    print(f"{name:<5} {subsystem.status}")
+```
+
+Which subsystems appear depends on the hardware on the site; a site without a gateway has no `wan`.
+
+## Devices
+
+<Api name="UnifiController.get_unifi_site_device" /> lists the UniFi devices adopted on a site: gateways, switches
+and access points.
+
+```python
+devices = controller.get_unifi_site_device("default", detailed=True, raw=False)
+for d in devices:
+    status = "online" if d.state == 1 else f"state {d.state}"
+    print(f"{d.name or d.mac:<18} {d.model_name or '?':<26} {d.version or '?':<12} {status}")
+```
+
+`detailed` picks the endpoint. The default, `False`, uses
+<Endpoint method="GET" path="/api/s/{site_name}/stat/device-basic" />, which is quick and returns little more
+than identity and state. `True` uses <Endpoint method="GET" path="/api/s/{site_name}/stat/device" />, which adds
+ports, radios, uplinks, LLDP neighbours and counters.
+
+### Filter by MAC address
+
+Pass one MAC address or a list. Any common format works; the client normalises them to lowercase with colons
+before sending, as <Api name="UnifiController.normalize_mac" /> does.
+
+```python
+core = controller.get_unifi_site_device("default", mac="F4-E2-C6-12-34-56", raw=False)
+aps = controller.get_unifi_site_device("default", mac=["f4e2c6aaaaaa", "f4e2c6bbbbbb"], raw=False)
+```
+
+### LLDP neighbours
+
+With `detailed=True`, a device's `lldp_info` lists what each of its ports sees on the other end, as
+<Api name="LLDPEntry" /> objects:
+
+```python
+for d in controller.get_unifi_site_device("default", detailed=True, raw=False):
+    for n in d.lldp_info:
+        print(f"{d.name} port {n.local_port_idx} -> {n.chassis_descr} ({n.port_id})")
+```
+
+### Model names
+
+Devices report a model code such as `U7PRO`. With `raw=False` and the default `auto_model_mapping=True`, the client
+looks it up in the device database bundled with the package and fills in `model_name` ("Access Point WiFi 7 Pro").
+Codes it doesn't know are copied through unchanged, so `model_name` is never empty when `model` is set.
+
+## Devices across every site
+
+Loop over the sites and tag each device with the site it came from:
+
+```python
+inventory = []
+for site in controller.get_unifi_site(include_health=False, raw=False):
+    for device in controller.get_unifi_site_device(site.name, detailed=True, raw=False):
+        inventory.append(device)  # device.site_name is already set to site.name
+
+print(f"{len(inventory)} devices on {len({d.site_name for d in inventory})} sites")
+```
+
+Hand the result to <Api name="export.export_csv" /> to get a spreadsheet; see
+[Exporting data](/unifi-controller-api/guides/exporting/).
+
+## Events and alarms
+
+Events are the controller's activity log: devices connecting, clients roaming, settings changing. Alarms are the
+subset that needs attention, and they can be archived.
+
+```python
+# The last 24 hours of events, newest first, at most 500
+events = controller.get_unifi_site_event("default", history_hours=24, limit=500, raw=False)
+for e in events:
+    print(e.datetime, e.key, e.msg)
+
+# Alarms nobody has archived yet
+for alarm in controller.get_unifi_site_alarm("default", archived=False, raw=False):
+    print(alarm.datetime, alarm.msg)
+
+print(controller.count_alarms("default", archived=False))
+```
+
+Neighbouring access points the site's radios can hear, including ones that aren't yours, come from
+<Api name="UnifiController.get_unifi_site_rogueap" />:
+
+```python
+for ap in controller.get_unifi_site_rogueap("default", within_hours=6, raw=False):
+    print(f"{ap.essid or '(hidden)':<24} ch {ap.channel:<4} {ap.rssi} dBm  {ap.bssid}")
+```
+
+<Aside>
+  `get_unifi_site_event` pages with `start_index` and `limit`. The controller caps how much history it keeps, so a
+  large `history_hours` returns whatever it still has rather than an error.
+</Aside>
+
+Intrusion-prevention detections have their own call, <Api name="UnifiController.get_ips_events" />, which takes a
+time window in milliseconds like the [statistics methods](/unifi-controller-api/guides/statistics/).

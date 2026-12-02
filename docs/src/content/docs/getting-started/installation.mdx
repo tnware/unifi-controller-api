@@ -1,0 +1,59 @@
+---
+title: Installation
+description: Install unifi-controller-api from PyPI with pip, uv or Poetry.
+---
+
+import { Aside, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components';
+
+The package is published on [PyPI](https://pypi.org/project/unifi-controller-api/) as `unifi-controller-api` and
+imports as `unifi_controller_api`. It needs Python 3.9 or newer, and its only runtime dependency is
+[`requests`](https://requests.readthedocs.io/).
+
+<Tabs syncKey="installer">
+  <TabItem label="pip">
+
+```sh
+$ python -m pip install unifi-controller-api
+```
+
+  </TabItem>
+  <TabItem label="uv">
+
+```sh
+$ uv add unifi-controller-api
+```
+
+  </TabItem>
+  <TabItem label="Poetry">
+
+```sh
+$ poetry add unifi-controller-api
+```
+
+  </TabItem>
+</Tabs>
+
+Check that it imports:
+
+```sh
+$ python -c "from unifi_controller_api import UnifiController; print('ok')"
+ok
+```
+
+<Aside type="tip" title="Pin a version">
+  The client talks to undocumented controller endpoints, and its own API is still settling before 1.0. Pin the
+  version you tested against (for example `unifi-controller-api==0.3.2`) and read the
+  [changelog](/unifi-controller-api/project/changelog/) before upgrading.
+</Aside>
+
+## Network access
+
+Your script must be able to reach the controller over HTTPS: port 443 on a UniFi OS console, usually port 8443 on a
+self-hosted Network application. The client does not go through UniFi's cloud, so a script running outside your
+network needs a VPN or similar route in.
+
+<LinkCard
+  title="Next: quick start"
+  description="Connect, list your sites and print the devices on one of them."
+  href="/unifi-controller-api/getting-started/quick-start/"
+/>

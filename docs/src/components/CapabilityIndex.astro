@@ -1,0 +1,135 @@
+---
+/**
+ * What the client can reach, counted from the code: one row per method group
+ * with its read and write calls, linking into the method index.
+ */
+import { getMethodCatalog } from '../lib/methods';
+
+const catalog = await getMethodCatalog();
+const base = import.meta.env.BASE_URL;
+const total = catalog.reduce((n, g) => n + g.methods.length, 0);
+const rows = catalog.map((g) => ({
+  ...g,
+  reads: g.methods.filter((m) => m.effect === 'read').length,
+  writes: g.methods.filter((m) => m.effect === 'write').length,
+  local: g.methods.filter((m) => m.effect === 'local').length,
+}));
+---
+
+<section class="capabilities not-content" aria-labelledby="capabilities-title">
+  <header>
+    <h2 id="capabilities-title">What the client covers</h2>
+    <p>
+      {total} public methods on <code>UnifiController</code>, grouped the way the controller UI groups them. Counts are
+      read from the package when this site is built.
+    </p>
+  </header>
+  <ul>
+    {
+      rows.map((g) => (
+        <li>
+          <a href={`${base}reference/methods/#group-${g.id}`}>
+            <span class="label">{g.label}</span>
+            <span class="counts">
+              {g.reads > 0 && (
+                <span class="count count--read">
+                  {g.reads} {g.reads === 1 ? 'read' : 'reads'}
+                </span>
+              )}
+              {g.writes > 0 && (
+                <span class="count count--write">
+                  {g.writes} {g.writes === 1 ? 'write' : 'writes'}
+                </span>
+              )}
+              {g.local > 0 && <span class="count count--local">{g.local} local</span>}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .capabilities {
+    margin-block: 3rem;
+  }
+  header h2 {
+    font-size: var(--sl-text-h2);
+    font-stretch: var(--uc-stretch-heading);
+    font-weight: 650;
+    color: var(--sl-color-white);
+    margin: 0;
+  }
+  header p {
+    margin-top: 0.4rem;
+    color: var(--sl-color-gray-3);
+    max-width: 60ch;
+  }
+  header code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.9em;
+    color: var(--sl-color-gray-1);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--uc-radius-lg);
+    overflow: hidden;
+    background: var(--uc-panel);
+  }
+  /* Dividers drawn per cell, so an unfilled last row stays panel-coloured */
+  li {
+    box-shadow:
+      1px 0 0 var(--sl-color-hairline),
+      0 1px 0 var(--sl-color-hairline);
+  }
+  li a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+    color: var(--sl-color-gray-1);
+    height: 100%;
+  }
+  li a:hover {
+    background: color-mix(in srgb, var(--uc-blue) 8%, var(--uc-panel));
+  }
+  li a:hover .label {
+    color: var(--sl-color-text-accent);
+  }
+  .label {
+    font-weight: 600;
+    font-stretch: 92%;
+  }
+  .counts {
+    display: flex;
+    gap: 0.9rem;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-3);
+  }
+  .count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .count::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--sl-color-gray-4);
+  }
+  .count--read::before {
+    background: var(--uc-online);
+  }
+  .count--write::before {
+    background: var(--uc-pending);
+  }
+</style>

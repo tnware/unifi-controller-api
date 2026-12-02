@@ -1,0 +1,111 @@
+/*
+ * Generated API reference (starlight-pydocs). Its colours already follow the
+ * Starlight tokens; this layer adjusts type, badges and the linked-target
+ * highlight to match the rest of the theme.
+ */
+
+@layer uc.api {
+  :root {
+    --pyd-radius: var(--uc-radius);
+    --pyd-surface: var(--uc-panel);
+    --pyd-border: var(--sl-color-hairline-light);
+    --pyd-target: var(--uc-blue);
+  }
+
+  .pyd-member {
+    border-inline-start-width: 1px;
+    padding-inline-start: 1rem;
+  }
+  .pyd-member:hover {
+    border-inline-start-color: var(--uc-blue);
+  }
+
+  h2.pyd-heading,
+  .sl-markdown-content h2.pyd-heading {
+    font-size: 1.4rem;
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 2.5rem;
+  }
+  h3.pyd-heading,
+  .sl-markdown-content h3.pyd-heading {
+    font-size: 1.075rem;
+  }
+  .pyd-heading .pyd-member-name {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--sl-color-white);
+  }
+
+  .pyd-badge {
+    border-radius: var(--uc-radius-sm);
+    font-size: 0.6875rem;
+  }
+  .pyd-badge--kind {
+    background: color-mix(in srgb, var(--uc-blue) 14%, transparent);
+    border-color: color-mix(in srgb, var(--uc-blue) 45%, transparent);
+    color: var(--sl-color-text-accent);
+  }
+
+  .pyd-signature {
+    border-color: var(--sl-color-hairline-light);
+    background: var(--uc-panel);
+    font-size: 0.84rem;
+  }
+
+  /* Sentence-case section labels instead of tracked-out capitals */
+  .pyd-section-title,
+  .pyd-params thead th,
+  .pyd-summary-table thead th {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.8125rem;
+    font-stretch: 90%;
+    color: var(--sl-color-gray-3);
+  }
+  .pyd-section-title {
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .pyd-params,
+  .pyd-summary-table {
+    font-size: 0.9rem;
+  }
+  .pyd-param-name,
+  .pyd-param-default {
+    white-space: nowrap;
+  }
+  .pyd-param-name code {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .pyd-param-type {
+    min-width: 8rem;
+  }
+
+  /* Inline code in docstring prose keeps a quiet box; in tables and signatures it is plain */
+  .pyd-member :not(pre) > code:not(.pyd-member-name) {
+    font-size: 0.86em;
+    padding: 0.05em 0.3em;
+    border-radius: var(--uc-radius-sm);
+    background: var(--sl-color-bg-inline-code);
+    color: var(--sl-color-gray-1);
+  }
+  .pyd-member :is(.pyd-section, .pyd-summary-table) :not(pre) > code,
+  .pyd-summary-table :not(pre) > code {
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .sl-markdown-content .pyd-params :is(th, td),
+  .sl-markdown-content .pyd-summary-table :is(th, td) {
+    background: transparent;
+    border-inline: 0;
+  }
+  .sl-markdown-content table.pyd-params,
+  .sl-markdown-content table.pyd-summary-table {
+    border: 0;
+    border-radius: 0;
+  }
+}

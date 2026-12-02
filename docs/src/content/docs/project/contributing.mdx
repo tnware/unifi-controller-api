@@ -1,0 +1,147 @@
+---
+title: Contributing
+description: Set up a development environment, run the checks, and work on this documentation site.
+---
+
+import { Aside, FileTree, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+
+Bug reports, fixes and new endpoints are welcome on [GitHub](https://github.com/tnware/unifi-controller-api). For
+anything bigger than a small fix, open an issue first so we can agree on the approach.
+
+## Set up
+
+<Steps>
+
+1. Fork the repository and clone your fork.
+
+   ```sh
+   $ git clone https://github.com/<you>/unifi-controller-api.git
+   $ cd unifi-controller-api
+   ```
+
+2. Install the package in editable mode with the development tools.
+
+   ```sh
+   $ python -m pip install -e ".[dev]"
+   ```
+
+3. Create a branch for your change.
+
+   ```sh
+   $ git switch -c fix/describe-the-change
+   ```
+
+</Steps>
+
+## Run the checks
+
+CI runs these on Python 3.9 through 3.13; run them before you push.
+
+```sh
+$ ruff check .
+$ pytest -q
+```
+
+Tests mock the controller, so they don't need one. To try a change against real hardware, copy `.env.example` to
+`.env` and fill in a test controller's details; `.env` is ignored by git.
+
+## Writing docstrings
+
+The [Python API reference](/unifi-controller-api/api/unifi_controller_api/) is generated from docstrings, so they are
+the documentation. Use Google style:
+
+```python
+def get_widget(self, site_name: str, widget_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Fetch widgets for a site.
+
+    Uses the undocumented endpoint `/api/s/{site_name}/rest/widget`.
+
+    Args:
+        site_name: The short name (ID) of the site.
+        widget_id: Fetch a single widget by its `_id` instead of all of them.
+
+    Returns:
+        The controller's widget objects.
+
+    Raises:
+        UnifiAPIError: If the request fails.
+    """
+```
+
+The first line becomes the method's summary in the [method index](/unifi-controller-api/reference/methods/), so
+keep it to one sentence.
+
+## Adding a method
+
+New public methods on <Api name="UnifiController" /> must be added to a group in `docs/src/lib/methods.ts`. The
+method index is built from that grouping, and the docs build stops with the method's name if it's missing, so CI
+will tell you.
+
+## Working on the docs
+
+The site is [Astro Starlight](https://starlight.astro.build/). The API reference is generated at build time by
+[starlight-pydocs](https://github.com/ewels/starlight-pydocs), which reads the package with
+[Griffe](https://mkdocstrings.github.io/griffe/) without importing it.
+
+<FileTree>
+
+- docs/
+  - astro.config.mjs site, sidebar and API reference settings
+  - src/
+    - content/docs/ hand-written pages (MDX)
+    - components/
+      - Api.astro inline links to API symbols, checked at build time
+      - MethodGroup.astro generated method index tables
+      - overrides/ Starlight components replaced by this site (Hero, Footer)
+    - lib/
+      - methods.ts method grouping, endpoint extraction
+    - styles/ theme, component and API reference CSS
+    - themes/ code highlighting themes
+- unifi_controller_api/ the package the reference is generated from
+- CHANGELOG.md rendered on the changelog page
+
+</FileTree>
+
+You need Node.js 22.23.4 or newer, and either [uv](https://docs.astral.sh/uv/) or Griffe installed in your Python
+environment.
+
+<Tabs syncKey="installer">
+  <TabItem label="pip">
+
+```sh
+$ python -m pip install -e ".[docs]"   # installs Griffe
+$ cd docs
+$ npm ci
+$ npm run dev
+```
+
+  </TabItem>
+  <TabItem label="uv">
+
+```sh
+$ cd docs   # Griffe runs through uvx; nothing else to install
+$ npm ci
+$ npm run dev
+```
+
+  </TabItem>
+</Tabs>
+
+The dev server regenerates the API reference when you save a `.py` file. Before opening a pull request, run a full
+build: it also checks every internal link and anchor.
+
+```sh
+$ npm run build
+```
+
+<Aside type="tip" title="Linking to the API from a page">
+  Write `<Api name="UnifiController.get_unifi_site" />` instead of pasting a URL. It renders as code with a hover
+  card, and fails the build if the name stops existing.
+</Aside>
+
+## Releases
+
+Releases are cut by [Release Please](https://github.com/googleapis/release-please) from conventional commit messages
+(`feat:`, `fix:`, …), which also write the [changelog](/unifi-controller-api/project/changelog/). Publishing a
+release deploys this site.

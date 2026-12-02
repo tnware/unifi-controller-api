@@ -1,0 +1,76 @@
+---
+title: Exporting data
+description: Write devices, sites and other controller data to CSV or JSON, flatten nested fields, and pick columns.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+
+The `unifi_controller_api.export` module turns lists of models or dicts into files. It uses only the standard
+library.
+
+```python
+from unifi_controller_api import export_csv, export_json
+
+devices = controller.get_unifi_site_device("default", detailed=True, raw=False)
+export_json(devices, "devices.json")
+export_csv(devices, "devices.csv", fields=["name", "model_name", "ip", "mac", "version"])
+```
+
+## JSON
+
+<Api name="export.export_json" /> writes a JSON array with two-space indentation (`indent` changes it). Nested
+values stay nested, and anything JSON can't represent is written as its string form.
+
+## CSV
+
+<Api name="export.export_csv" /> writes one row per item.
+
+- **Columns** come from `fields` in the order you give them. Without `fields`, they are the keys of the first item,
+  so later items' extra keys are dropped. Pass `fields` whenever the items might differ.
+- **Nested values** are written as Python reprs by default. `flatten_nested=True` spreads them into columns instead:
+  `uplink` becomes `uplink_type`, `uplink_speed` and so on, and a list of dicts becomes `port_table_0_name`,
+  `port_table_1_name`, …. Lists of plain values become one comma-separated cell.
+
+```python
+export_csv(devices, "devices-flat.csv", flatten_nested=True)
+```
+
+<Aside type="caution" title="Some models are skipped">
+  The export helpers convert items with their `to_dict()` method. <Api name="UnifiClient" /> and
+  <Api name="UnifiPortConf" /> don't have one, so lists of them are written out empty. Fetch clients and port
+  profiles with `raw=True` to export them.
+</Aside>
+
+## Dicts for your own pipeline
+
+<Api name="export.to_dict_list" /> does the conversion step on its own, for when the data goes to a database, a
+DataFrame or another API rather than a file:
+
+```python
+import pandas as pd
+from unifi_controller_api import to_dict_list
+
+frame = pd.DataFrame(to_dict_list(devices))
+```
+
+Model objects are converted with their own `to_dict()`, and dicts pass through unchanged. Models differ slightly in
+what they include: devices merge `_extra_fields` into the result, while WLANs leave them out.
+
+## A multi-site device report
+
+Combine the [multi-site loop](/unifi-controller-api/guides/sites-and-devices/#devices-across-every-site) with
+`export_csv` to get one spreadsheet for the whole controller:
+
+```python
+inventory = [
+    device
+    for site in controller.get_unifi_site(include_health=False, raw=False)
+    for device in controller.get_unifi_site_device(site.name, detailed=True, raw=False)
+]
+export_csv(
+    inventory,
+    "inventory.csv",
+    fields=["site_name", "name", "model_name", "version", "ip", "mac", "model_in_eol", "uptime"],
+)
+```

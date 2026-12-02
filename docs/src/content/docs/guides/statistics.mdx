@@ -1,0 +1,78 @@
+---
+title: Statistics
+description: Time-series reports for sites, access points, clients and gateways, plus speed tests and DPI.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import StatsMatrix from '../../../components/StatsMatrix.astro';
+
+The controller keeps traffic and client counts as time series at four granularities. Each combination of scope and
+interval has its own method, and all of them return dicts: one per interval, with a `time` key.
+
+<StatsMatrix />
+
+Each method is named `get_<scope>_stats_<interval>`, so the hourly site report is
+<Api name="UnifiController.get_site_stats_hourly" />. The table is built from the package itself, so the default
+windows are the ones the code uses.
+
+## Choose a time window
+
+Times are Unix timestamps in **milliseconds**. Leave `end_ms` out for "now" and `start_ms` out for the default
+window shown above.
+
+```python
+import time
+from datetime import datetime, timezone
+
+now_ms = int(time.time() * 1000)
+day_ms = 24 * 60 * 60 * 1000
+
+rows = controller.get_site_stats_hourly("default", start_ms=now_ms - 2 * day_ms)
+for row in rows:
+    when = datetime.fromtimestamp(row["time"] / 1000, tz=timezone.utc)
+    gigabytes = row.get("bytes", 0) / 1e9
+    print(f"{when:%a %H:%M}  {row.get('num_sta', 0):>4} clients  {gigabytes:6.2f} GB")
+```
+
+<Aside type="caution" title="Retention decides what exists">
+  The controller only returns intervals it still stores. Five-minute and hourly data are kept for a limited time,
+  set under the controller's data retention settings, so an older window comes back short or empty rather than
+  raising an error.
+</Aside>
+
+## Pick the attributes
+
+Each method asks for a sensible default set of attributes. Pass `attributes` to ask for others; `time` is always
+added:
+
+```python
+rows = controller.get_site_stats_5minutes(
+    "default",
+    attributes=["wan-tx_bytes", "wan-rx_bytes", "lan-num_sta", "wlan-num_sta"],
+)
+```
+
+Attribute names are the controller's, hyphens included, and an attribute it doesn't know is simply missing from the
+rows.
+
+## One access point or client
+
+Access point and client reports take `mac` to narrow the result to one device:
+
+```python
+office = controller.get_aps_stats_hourly("default", mac="f4:e2:c6:aa:aa:aa")
+laptop = controller.get_client_stats_daily("default", mac="a4:83:e7:12:34:56")
+```
+
+## Speed tests, DPI and port forwards
+
+| What                                                   | Call                                                      |
+| ------------------------------------------------------ | --------------------------------------------------------- |
+| Gateway speed test results in a window                 | <Api name="UnifiController.get_speedtest_results" />      |
+| Traffic by application category (DPI)                  | <Api name="UnifiController.get_dpi_stats" />              |
+| DPI grouped `by_cat` or `by_app`, optionally filtered  | <Api name="UnifiController.get_dpi_stats_filtered" />     |
+| Hit counts for port forwarding rules                   | <Api name="UnifiController.get_port_forward_stats" />     |
+| The numbers on the controller's dashboard              | <Api name="UnifiController.get_dashboard_metrics" />      |
+
+DPI data only exists if traffic identification is turned on for the site.

@@ -1,13 +1,13 @@
-# Sphinx build directory
-_build/
-
-# Generated API documentation
-_autosummary/
-
-# Python bytecode
-__pycache__/
-*.py[cod]
-*$py.class
-
+# build output
+dist/
+# generated types
+.astro/
+# dependencies
+node_modules/
+# logs
+npm-debug.log*
+# environment variables
+.env
+.env.production
 # macOS
 .DS_Store

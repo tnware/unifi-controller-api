@@ -1,0 +1,111 @@
+---
+title: Clients
+description: List connected and offline clients, look one up by MAC, and block, rename, reconnect or authorize clients.
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+
+"Clients" are the phones, laptops and other devices using the network, as opposed to the UniFi devices that run it.
+The controller keeps two views of them: who is connected now, and a record of every client it has ever seen.
+
+## Who is connected now
+
+<Api name="UnifiController.get_unifi_site_client" /> returns the clients connected at this moment, with their
+current IP address:
+
+```python
+for c in controller.get_unifi_site_client("default", raw=False):
+    kind = "wired" if c.is_wired else "Wi-Fi"
+    print(f"{c.name or c.hostname or c.mac:<24} {c.ip or '-':<15} {kind}")
+```
+
+<Api name="UnifiClient" /> models only the identity fields (MAC, IP, names, group, fixed IP). Signal strength,
+the access point a client is on, and traffic counters are in the dicts from `raw=True`.
+
+Newer Network applications also serve a v2 endpoint that includes traffic usage and, optionally, UniFi devices:
+
+```python
+active = controller.get_active_clients_v2("default", include_unifi_devices=False)
+```
+
+## Clients that have left
+
+| You want                                        | Call                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------- |
+| Everything the controller remembers             | <Api name="UnifiController.get_all_known_clients" />          |
+| Clients seen in the last _n_ hours              | <Api name="UnifiController.get_all_clients_history" />        |
+| Offline clients, v2 endpoint                    | <Api name="UnifiController.get_offline_clients_v2" />         |
+| Guest clients                                   | <Api name="UnifiController.get_guests" />                     |
+| Connection sessions in a time window            | <Api name="UnifiController.get_client_sessions" />            |
+| The last few sessions of one client             | <Api name="UnifiController.get_client_sessions_latest" />     |
+| Hotspot authorizations in a time window         | <Api name="UnifiController.get_authorizations" />             |
+
+These all return dicts. Session and authorization windows are Unix timestamps in **seconds** (`start_s`, `end_s`),
+unlike the statistics methods, which use milliseconds.
+
+## One client by MAC address
+
+```python
+details = controller.get_client_details("default", "a4:83:e7:12:34:56")
+record = details[0] if details else None
+client_id = record["_id"] if record else None
+```
+
+Methods that edit a client's record take that `_id` as `client_id`, not the MAC address. Methods that act on a
+connection (block, reconnect, authorize) take the MAC address.
+
+## Changing clients
+
+<Badge text="writes" variant="caution" /> Everything below changes the controller's state immediately. MAC addresses
+are normalised for you.
+
+```python
+# Cut a device off, and let it back on
+controller.block_client("default", "a4:83:e7:12:34:56")
+controller.unblock_client("default", "a4:83:e7:12:34:56")
+
+# Make a Wi-Fi client reconnect, for example after changing its group
+controller.reconnect_client("default", "a4:83:e7:12:34:56")
+
+# Name it and leave a note for whoever looks next
+controller.set_client_name("default", client_id, name="Front desk printer")
+controller.set_client_note("default", client_id, note="Leased; return in March")
+
+# Reserve an address on one of the site's networks
+controller.set_client_fixed_ip("default", client_id, True, network_id=lan_id, fixed_ip="192.168.1.50")
+```
+
+`network_id` is the `_id` of a network from
+[`get_unifi_site_networkconf`](/unifi-controller-api/guides/network-configuration/). Pass `False` as the third
+argument to remove the reservation.
+
+### Guest access
+
+On a site with a hotspot portal, authorize a guest for a number of minutes, optionally with speed and data limits:
+
+```python
+controller.authorize_client_guest(
+    "default",
+    "a4:83:e7:12:34:56",
+    minutes=120,
+    up_kbps=2_000,
+    down_kbps=10_000,
+    megabytes=500,
+)
+controller.unauthorize_client_guest("default", "a4:83:e7:12:34:56")
+```
+
+### User groups
+
+User groups carry bandwidth limits that apply to every client in them. A limit of `-1` means unlimited.
+
+```python
+group = controller.create_user_group("default", "Guests 10M", qos_rate_max_down_kbps=10_000)
+controller.assign_client_to_group("default", client_id, group[0]["_id"])
+```
+
+<Aside type="danger" title="Forgetting is permanent">
+  <Api name="UnifiController.forget_client" /> deletes the controller's history for the given MAC addresses,
+  such as connection logs and DPI statistics. There is no undo, and on large controllers it can take a while.
+</Aside>

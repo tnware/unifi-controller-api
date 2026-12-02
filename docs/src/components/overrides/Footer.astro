@@ -1,0 +1,22 @@
+---
+/**
+ * Starlight's default footer, plus a line stating that this is an unofficial
+ * project. Wraps the default per Starlight's overriding-components guide.
+ */
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="unofficial">
+  unifi-controller-api is an independent open-source project. It is not affiliated with or endorsed by Ubiquiti Inc.
+  UniFi is a trademark of Ubiquiti Inc.
+</p>
+
+<style>
+  .unofficial {
+    margin-top: 1.25rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    max-width: 68ch;
+  }
+</style>

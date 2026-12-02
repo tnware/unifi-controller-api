@@ -1,0 +1,88 @@
+---
+title: Firewall rules
+description: List, create, update and delete legacy firewall rules, and diagnose rejected payloads.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import Endpoint from '../../../components/Endpoint.astro';
+
+The firewall rule methods work on the controller's rule collection at
+<Endpoint method="GET" path="/api/s/{site_name}/rest/firewallrule[/{id}]" />. They are the only configuration you
+can both read and write with typed models.
+
+<Aside type="caution" title="Legacy rules only">
+  Newer Network application versions manage traffic with zone-based firewall policies, stored separately from these
+  rules. An empty or short rule list doesn't mean the site has no policies. Field names, valid values and how
+  `rule_index` is assigned also vary between versions, so read before you write.
+</Aside>
+
+## Read the rules
+
+```python
+for rule in controller.get_unifi_site_firewallrule("default", raw=False):
+    print(f"{rule.ruleset or '-':<10} {rule.rule_index!s:<6} {rule.action or '-':<7} {rule.protocol or 'all':<5} {rule.name}")
+```
+
+Pass `firewall_rule_id` to fetch a single rule. Fields the <Api name="UnifiFirewallRule" /> model doesn't define are
+kept in `_extra_fields`, and the model's `to_dict()` puts them back, so a rule you read can be sent back
+in full.
+
+Rules usually point at firewall groups (address and port lists) by ID. Look those up with
+<Api name="UnifiController.get_firewall_groups" />.
+
+## Change a rule
+
+<Steps>
+
+1. **Start from a rule that already exists** on the same controller, so you send the fields and values that version
+   expects. Copy one, or read the one you mean to change.
+
+2. **Send the change.** Pass the fields as a dict, as keyword arguments, or both. Keyword arguments win when a key
+   appears in both.
+
+   ```python
+   created = controller.create_unifi_site_firewallrule(
+       "default",
+       {
+           "name": "Block outbound SMTP",
+           "enabled": True,
+           "action": "drop",
+           "ruleset": "WAN_OUT",
+           "protocol": "tcp",
+           "dst_port": "25",
+       },
+       raw=False,
+   )
+   rule_id = created[0]._id
+
+   controller.update_unifi_site_firewallrule("default", rule_id, enabled=False)
+   ```
+
+3. **Remove it** when you're done:
+
+   ```python
+   controller.delete_unifi_site_firewallrule("default", rule_id)
+   ```
+
+</Steps>
+
+Updates go out as `PUT` with only the fields you pass. If your controller version expects the whole object, read the
+rule with `raw=False`, change the attributes you need, and send `rule.to_dict()`.
+
+## When the controller says no
+
+A rejected payload raises <Api name="exceptions.UnifiAPIError" />. The controller's reason is in the message, and
+the full response body is on the exception:
+
+```python
+from unifi_controller_api import UnifiAPIError
+
+try:
+    controller.create_unifi_site_firewallrule("default", name="Bad rule", ruleset="WAN_OUT", action="drop")
+except UnifiAPIError as err:
+    print(err.status_code)    # 400
+    print(err.response_json)  # {'meta': {'rc': 'error', 'msg': 'api.err.…'}, 'data': [...]}
+```
+
+[Errors and logging](/unifi-controller-api/guides/errors-and-logging/) lists everything the exception carries.

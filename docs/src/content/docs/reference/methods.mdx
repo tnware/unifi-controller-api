@@ -1,0 +1,65 @@
+---
+title: Method index
+description: Every public UnifiController method, grouped by what it touches, with the controller endpoint it calls.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import MethodGroup from '../../../components/MethodGroup.astro';
+
+Every public method on <Api name="UnifiController" />, grouped by what it touches. Each row shows the private
+endpoint the method calls and whether it changes controller state. Method names link to their full entry in the
+[Python API reference](/unifi-controller-api/api/unifi_controller_api/api_client/).
+
+<Aside>
+  This page is generated from the package source when the site is built: summaries come from the docstrings, and
+  verbs and endpoints come from each method's body. If a method is added or renamed without updating the grouping,
+  the docs build fails.
+</Aside>
+
+Path segments in braces are method arguments. `[/{id}]` marks an optional trailing ID: pass one to fetch a single
+object instead of the whole collection.
+
+## Session and controller
+
+<MethodGroup id="session" />
+
+## Sites
+
+<MethodGroup id="sites" />
+
+## Devices
+
+<MethodGroup id="devices" />
+
+## Device commands
+
+<MethodGroup id="device-commands" />
+
+## Clients
+
+<MethodGroup id="clients" />
+
+## Client commands
+
+<MethodGroup id="client-commands" />
+
+## Network configuration
+
+<MethodGroup id="network" />
+
+## Firewall
+
+<MethodGroup id="firewall" />
+
+## Events and alarms
+
+<MethodGroup id="events" />
+
+## Statistics
+
+<MethodGroup id="statistics" />
+
+## Hotspot
+
+<MethodGroup id="hotspot" />
