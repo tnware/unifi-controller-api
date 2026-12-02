@@ -83,7 +83,9 @@ inspect the installed implementation before relying on these helpers:
 
 Releases up to and including 0.4.0 also skip a whole device in typed reads
 (`raw=False`) when its LLDP table holds a field the model doesn't define; the skip
-is logged at ERROR. Where every device must appear, read with `raw=True`.
+is logged at ERROR. Where every device must appear, read with `raw=True`. Their
+`to_dict()` and exports also include devices' `x_authkey` and `x_vwirekey` and
+WLANs' `x_iapp_key` in clear text; later releases mask them.
 
 ## HTTP is only one success layer
 

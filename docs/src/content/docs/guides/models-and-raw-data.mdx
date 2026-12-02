@@ -56,9 +56,10 @@ device = controller.get_unifi_site_device("default", detailed=True, raw=False)[0
 print(sorted(device._extra_fields))  # fields this controller sends that the model doesn't define
 ```
 
-<Aside type="caution" title="Wi-Fi passwords">
-  <Api name="UnifiWlanConf" /> keeps the network's passphrase in `x_passphrase`. Its `to_dict()` masks the value,
-  but the attribute itself and the `raw=True` dicts contain it in clear text. Don't log either.
+<Aside type="caution" title="Passwords and keys">
+  <Api name="UnifiWlanConf" /> keeps the network's passphrase in `x_passphrase` and its IAPP key in `x_iapp_key`;
+  <Api name="UnifiDevice" /> keeps the device's adoption and uplink keys in `x_authkey` and `x_vwirekey`. `to_dict()`
+  masks all four, but the attributes and the `raw=True` dicts contain them in clear text. Don't log either.
 </Aside>
 
 ## Field names
@@ -71,3 +72,21 @@ and `user_num_sta`. The dicts keep the controller's spelling.
 Every model returned with `raw=False` has `to_dict()`, and <Api name="export.to_dict_list" /> converts a list of
 models, dicts or any other dataclasses. The [export helpers](/unifi-controller-api/guides/exporting/) use it, so
 they accept all of these.
+
+The models' `to_dict()` output isn't uniform. Each keeps the shape it has always had, so code reading it doesn't
+break:
+
+| Model                         | Unknown fields             | `None` values | `_id`        |
+| ----------------------------- | -------------------------- | ------------- | ------------ |
+| Sites                         | nested in `_extra_fields`  | left out      | included     |
+| Devices                       | merged in                  | kept          | not included |
+| Clients                       | left out                   | left out      | included     |
+| Events and alarms             | merged in                  | kept          | included     |
+| Wi-Fi networks                | left out                   | kept          | included     |
+| Rogue access points           | left out                   | kept          | included     |
+| Networks                      | left out                   | left out      | included     |
+| Firewall rules, port profiles | merged in                  | left out      | included     |
+| Health subsystems             | left out                   | left out      | none         |
+
+For the same handling of unknown fields across models, pass `extra_fields` to the
+[export helpers](/unifi-controller-api/guides/exporting/#unknown-fields).

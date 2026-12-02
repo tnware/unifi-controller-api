@@ -55,8 +55,8 @@ treat every model the same way:
 export_json(devices + clients, "inventory.json", extra_fields="merge")
 ```
 
-Dicts from `raw=True` calls always pass through untouched, and masking a model already does (a Wi-Fi network's
-`x_passphrase`) applies in every mode.
+Dicts from `raw=True` calls always pass through untouched, and the masking models already do (Wi-Fi passphrases and
+IAPP keys, device adoption and uplink keys) applies in every mode.
 
 ## Dicts for your own pipeline
 
