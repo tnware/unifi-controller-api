@@ -37,6 +37,9 @@ const endpoints = {
   create_port_profile: ['POST', '/api/s/{site_name}/rest/portconf'],
   update_port_profile: ['PUT', '/api/s/{site_name}/rest/portconf/{profile_id}'],
   delete_port_profile: ['DELETE', '/api/s/{site_name}/rest/portconf/{profile_id}'],
+  create_static_dns_record_v2: ['POST', '/v2/api/site/{site_name}/static-dns'],
+  update_static_dns_record_v2: ['PUT', '/v2/api/site/{site_name}/static-dns/{record_id}'],
+  delete_static_dns_record_v2: ['DELETE', '/v2/api/site/{site_name}/static-dns/{record_id}'],
   get_firewall_policies_v2: ['GET', '/v2/api/site/{site_name}/firewall-policies'],
   get_firewall_policy_defaults_v2: ['GET', '/v2/api/site/{site_name}/firewall-policies/defaults'],
   get_firewall_zones_v2: ['GET', '/v2/api/site/{site_name}/firewall/zone'],
@@ -64,7 +67,7 @@ const home = plain(await load('../dist/index.html'));
 assert(home.includes(`${rows.size} public methods`), 'Homepage total must match rendered catalog');
 const homepageHtml = await load('../dist/index.html');
 const group = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-configuration-commands"[^>]*>([\s\S]*?)<\/a>/)?.[1];
-assert(group && plain(group).includes('6 writes') && plain(group).includes('3 deletes'), 'Lifecycle capability counts must retain destructive calls');
+assert(group && plain(group).includes('8 writes') && plain(group).includes('4 deletes'), 'Lifecycle capability counts must retain destructive calls');
 const wifi = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-wifi-diagnostics"[^>]*>([\s\S]*?)<\/a>/)?.[1];
 assert(wifi && plain(wifi).includes('4 reads') && !/writes|deletes/.test(plain(wifi)), 'Wi-Fi query POSTs must count as reads');
 console.log(`Verified ${rows.size} rendered method labels, ${Object.keys(endpoints).length} endpoints and homepage counts.`);

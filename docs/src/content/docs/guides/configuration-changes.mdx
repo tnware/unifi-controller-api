@@ -1,14 +1,14 @@
 ---
 title: Configuration changes
-description: Create, replace and delete QoS rules, content filtering policies and switch port profiles.
+description: Create, replace and delete QoS rules, content filtering policies, switch port profiles and static DNS records.
 ---
 
 import { Aside, Badge } from '@astrojs/starlight/components';
 import Api from '../../../components/Api.astro';
 import MethodGroup from '../../../components/MethodGroup.astro';
 
-<Badge text="writes" variant="caution" /> These methods change a site's stored configuration, and the network picks
-up the change straight away. The [method index](/unifi-controller-api/reference/methods/) marks them **Changes
+<Badge text="writes" variant="caution" /> These methods change a site's stored configuration and can affect traffic
+straight away. The [method index](/unifi-controller-api/reference/methods/) marks them **Changes
 controller state**, and the delete methods **Deletes controller data**. To read the same configuration, see
 [Network configuration](/unifi-controller-api/guides/network-configuration/).
 
@@ -103,6 +103,41 @@ and tagged network settings, so read the profile back rather than relying on tha
 <Badge text="deletes" variant="danger" /> <Api name="UnifiController.delete_port_profile" /> deletes one profile and
 returns the `data` list, usually empty. The controller may refuse to delete a profile that ports still use, and the
 method doesn't unassign them for you.
+
+## Static DNS records
+
+<Api name="UnifiController.create_static_dns_record_v2" /> and
+<Api name="UnifiController.update_static_dns_record_v2" /> return the full stored record. Read records with
+<Api name="UnifiController.get_static_dns_records_v2" />. These are records served by the UniFi gateway, not zones
+on another DNS server or the site's upstream resolver settings.
+
+For an A record, `key` is the DNS name, `value` is the address, `record_type` is `"A"`, `ttl` is in seconds and
+`enabled` controls whether the record is enabled. The client sends fields as given; it doesn't choose defaults or
+validate the payload for each record type.
+
+```python
+from copy import deepcopy
+
+record = controller.create_static_dns_record_v2("default", {
+    "key": "example.invalid",
+    "value": "192.0.2.10",
+    "record_type": "A",
+    "ttl": 60,
+    "enabled": True,
+})
+record_id = record["_id"]
+current = next(r for r in controller.get_static_dns_records_v2("default") if r["_id"] == record_id)
+changed = deepcopy(current)
+changed["value"] = "192.0.2.11"
+stored = controller.update_static_dns_record_v2("default", record_id, changed)
+```
+
+Use the returned `_id` for edits and deletion, not the DNS name in `key`. IDs can be UUIDs; keep them as returned.
+
+<Badge text="deletes" variant="danger" /> <Api name="UnifiController.delete_static_dns_record_v2" /> deletes one
+record and returns `None` for an empty response, otherwise the controller's decoded JSON. Read the records back to
+check the ID is gone. Stored changes can precede the gateway's DNS answers, and a deleted record can keep answering
+briefly.
 
 ## Deletes and unclear outcomes
 

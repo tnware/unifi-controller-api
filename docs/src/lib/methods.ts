@@ -223,6 +223,9 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
       'create_port_profile',
       'update_port_profile',
       'delete_port_profile',
+      'create_static_dns_record_v2',
+      'update_static_dns_record_v2',
+      'delete_static_dns_record_v2',
     ],
   },
   {
