@@ -23,13 +23,33 @@ from model_samples import EXTRAS, samples
 SNAPSHOT = json.loads((Path(__file__).parent / "fixtures" / "model_to_dict_v0_4_0.json").read_text(encoding="utf-8"))
 MASK = "********"
 
+# Deliberate changes from v0.4.0 output. Anything else must match the snapshot.
+INTENTIONAL_CHANGES = {
+    "UnifiDevice": {"x_authkey": MASK},  # device keys are masked by default after 0.4.0
+}
+
 
 # ----------------------------------------------------------- default shapes
 
 
 @pytest.mark.parametrize("name", sorted(SNAPSHOT))
 def test_default_to_dict_matches_v0_4_0(name):
-    assert json.loads(json.dumps(samples()[name].to_dict())) == SNAPSHOT[name]
+    expected = {**SNAPSHOT[name], **INTENTIONAL_CHANGES.get(name, {})}
+    assert json.loads(json.dumps(samples()[name].to_dict())) == expected
+
+
+def test_device_and_wlan_keys_are_masked_without_touching_the_model():
+    device = UnifiDevice(mac="f4:e2:c6:00:00:01", x_authkey="adopt-key", x_vwirekey="uplink-key", x_fingerprint="ab:cd")
+    data = device.to_dict()
+    assert data["x_authkey"] == data["x_vwirekey"] == MASK
+    assert data["x_fingerprint"] == "ab:cd"  # a public fingerprint, not a secret
+    assert device.x_authkey == "adopt-key"  # attributes keep the real values
+
+    wlan = samples()["UnifiWlanConf"]
+    wlan.x_iapp_key = "iapp-key"
+    assert wlan.to_dict()["x_iapp_key"] == wlan.to_dict()["x_passphrase"] == MASK
+    assert UnifiDevice(mac="f4:e2:c6:00:00:02").to_dict()["x_authkey"] is None  # unset stays None
+    assert to_dict_list([device], extra_fields="merge")[0]["x_authkey"] == MASK
 
 
 def test_default_export_mode_is_each_models_own_output():

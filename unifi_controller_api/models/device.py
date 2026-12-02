@@ -210,6 +210,10 @@ class UnifiDevice:
         """
         Convert the UnifiDevice to a dictionary.
 
+        The device's adoption and wireless-uplink keys (`x_authkey`,
+        `x_vwirekey`) are masked; read the attributes, or use `raw=True`, if
+        you need them.
+
         Returns:
             Dictionary representation of the device with all fields.
         """
@@ -224,5 +228,9 @@ class UnifiDevice:
         # Add any extra fields
         if hasattr(self, '_extra_fields'):
             result.update(self._extra_fields)
+
+        for key in ('x_authkey', 'x_vwirekey'):
+            if result.get(key):
+                result[key] = '********'
 
         return result
