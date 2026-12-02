@@ -729,7 +729,7 @@ class UnifiController:
     def get_firewall_policies_v2(self, site_name: str) -> List[Dict[str, Any]]:
         """List the site's zone-based firewall policies.
 
-        These are separate from the legacy firewall rules.
+        These are separate from the firewall rules from get_unifi_site_firewallrule().
 
         Args:
             site_name: The site's internal name, such as ``default``.

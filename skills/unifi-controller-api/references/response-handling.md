@@ -112,19 +112,22 @@ URLs, authentication reflections and configuration secrets can be embedded there
 Return fixed failure categories and approved numeric status values, not `str(error)`
 or full tracebacks. Treat permission failures as failures, not empty success.
 
-## Missing helpers and modern resources
+## Endpoints without a helper
 
-Prefer a first-class package helper. If none exists, first verify the endpoint,
-method and payload for the target Network version. Similar official API resources
-need not have equivalent local/private semantics. Legacy settings also may not
-represent modern content-filter or traffic policies; false legacy flags are not
-proof that no modern policy is active.
+Prefer a package helper. If none exists, first verify the endpoint, method and
+payload for the target Network version. Similar official API resources need not
+have equivalent local/private semantics. Site settings flags don't describe every
+policy: content filtering, traffic rules, QoS and zone-based firewall policies are
+separate resources, so a disabled flag or an empty firewall rule list is not proof
+that no policy is active.
 
-The private `_invoke_api_call` is an unstable, version-bound escape hatch, not a
-promised public request interface. If its use is necessary, inspect that exact
-implementation, constrain the operation, and keep the integration isolated and
-regression-tested. Do not write a second authentication stack or substitute bare
-Session writes that omit the SDK's CSRF handling. Missing helper support is a
+From 0.5.0, `request()` and `request_json()` send any request through the client's
+signed-in session, with its CSRF handling, timeouts and session renewal. Before
+0.5.0, the only route was the private `_invoke_api_call`, an unstable,
+version-bound escape hatch: inspect that exact implementation, constrain the
+operation, and keep the integration isolated and regression-tested. Do not write a
+second authentication stack or substitute bare Session writes that omit the SDK's
+CSRF handling. Missing helper support is a
 package improvement candidate, not a reason to expand live scope.
 
 ## Model names

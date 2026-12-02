@@ -1,6 +1,6 @@
 ---
 title: Firewall rules
-description: Read zone-based firewall policies and zones, or list, create, update and delete legacy firewall rules.
+description: Read zone-based firewall policies and zones, and list, create, update and delete firewall rules.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -9,8 +9,9 @@ import Endpoint from '../../../components/Endpoint.astro';
 
 ## Zone-based policies and zones
 
-Newer controllers keep zone-based firewall policies separately from legacy rules. These readers return the
-controller's dicts, unknown fields included, and don't change policies or network assignments:
+Zone-based firewall policies and zones are stored separately from the [firewall rules](#firewall-rules) below.
+These readers return the controller's dicts, unknown fields included, and don't change policies or network
+assignments:
 
 - <Api name="UnifiController.get_firewall_policies_v2" /> lists policies with their source/destination selectors
   and ordering fields.
@@ -26,18 +27,18 @@ zones = controller.get_firewall_zones_v2("default")
 print(f"{len(policies)} policies across {len(zones)} zones")
 ```
 
-These methods only read. The legacy write methods below don't edit zone-based policies.
+These methods only read, and the firewall rule methods below don't change zone-based policies.
 
-## Legacy firewall rules
+## Firewall rules
 
-The legacy firewall rule methods work on the controller's rule collection at
+The firewall rule methods work on the controller's rule collection at
 <Endpoint method="GET" path="/api/s/{site_name}/rest/firewallrule[/{id}]" />. They are the only configuration you
 can both read and write with typed models.
 
-<Aside type="caution" title="Legacy rules only">
-  Newer Network application versions manage traffic with zone-based firewall policies, stored separately from these
-  rules. An empty or short rule list doesn't mean the site has no policies. Field names, valid values and how
-  `rule_index` is assigned also vary between versions, so read before you write.
+<Aside type="caution" title="Rules, not policies">
+  Zone-based firewall policies are stored separately from these rules, so an empty or short rule list doesn't mean
+  the site has no policies. Field names, valid values and how `rule_index` is assigned vary between Network
+  versions, so read before you write.
 </Aside>
 
 ## Read the rules
