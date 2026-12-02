@@ -36,7 +36,8 @@ Some calls interrupt service at once or cannot be undone:
 - `forget_client()` deletes the controller's history for those clients.
 - `delete_device()` removes a device from the site until it is adopted again.
 - The `delete_*` methods for QoS rules, content filtering policies, port profiles,
-  firewall rules and user groups can't be undone; `delete_qos_rules_v2()` deletes with a POST.
+  static DNS records, firewall rules and user groups can't be undone;
+  `delete_qos_rules_v2()` deletes with a POST.
 - `update_port_profile()` changes every port that uses the profile.
 - `reboot_cloudkey()` restarts the console that hosts the controller, ending the session.
 - `restart_device(reboot_type="hard")` and `power_cycle_switch_port()` cut PoE power to

@@ -654,6 +654,70 @@ class UnifiController:
         """
         return self._get_site_collection_v2(site_name, 'static-dns')
 
+    def create_static_dns_record_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Create a static DNS record.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The complete record. For an A record, ``key`` is the DNS
+                name, ``value`` is the address, and ``ttl`` is in seconds. Set
+                ``record_type`` and ``enabled`` explicitly. Fields are sent as given.
+
+        Returns:
+            The record the controller stored, with its new ``_id`` and all fields
+            retained.
+
+        Raises:
+            UnifiDataError: If the response isn't a record. The record may still
+                have been created, so read the records back before trying again.
+        """
+        self._validate_configuration_payload(payload)
+        path = self._site_resource_path_v2(site_name, 'static-dns')
+        return self._written_object(self.request_json('POST', path, json_payload=payload), 'static DNS record')
+
+    def update_static_dns_record_v2(
+        self, site_name: str, record_id: str, payload: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """Replace a static DNS record.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            record_id: The record's ``_id``, not its DNS name in ``key``.
+            payload: The whole record with your changes. Start from the record as
+                read and keep its other fields. An ``_id`` in the payload must
+                match ``record_id``.
+
+        Returns:
+            The record as the controller stored it, with all fields retained.
+
+        Raises:
+            UnifiDataError: If the response isn't a record. The change may still
+                have been applied, so read the record back before trying again.
+        """
+        self._validate_resource_id(record_id)
+        self._validate_configuration_payload(payload, record_id)
+        path = self._site_resource_path_v2(site_name, 'static-dns') + f'/{record_id}'
+        return self._written_object(self.request_json('PUT', path, json_payload=payload), 'static DNS record')
+
+    def delete_static_dns_record_v2(self, site_name: str, record_id: str) -> Any:
+        """Delete a static DNS record.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            record_id: The record's ``_id``, not its DNS name in ``key``.
+
+        Returns:
+            None if the controller sent an empty response; otherwise its decoded
+            response.
+
+        Note:
+            Read the records back to confirm it's gone. The gateway can keep
+            answering with the old record briefly after deletion.
+        """
+        self._validate_resource_id(record_id)
+        path = self._site_resource_path_v2(site_name, 'static-dns') + f'/{record_id}'
+        return self._send_deletion('DELETE', path)
+
     def get_wlan_defaults_v2(self, site_name: str) -> List[Dict[str, Any]]:
         """List the defaults the controller uses for new Wi-Fi networks, one per variant.
 

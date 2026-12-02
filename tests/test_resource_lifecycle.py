@@ -19,6 +19,9 @@ CASES = [
     ('create_port_profile', 'POST', '/api/s/selected-site/rest/portconf', 'create'),
     ('update_port_profile', 'PUT', '/api/s/selected-site/rest/portconf/example-id', 'update'),
     ('delete_port_profile', 'DELETE', '/api/s/selected-site/rest/portconf/example-id', 'delete'),
+    ('create_static_dns_record_v2', 'POST', '/v2/api/site/selected-site/static-dns', 'create'),
+    ('update_static_dns_record_v2', 'PUT', '/v2/api/site/selected-site/static-dns/example-id', 'update'),
+    ('delete_static_dns_record_v2', 'DELETE', '/v2/api/site/selected-site/static-dns/example-id', 'delete'),
 ]
 
 
