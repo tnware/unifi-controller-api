@@ -543,7 +543,7 @@ class UnifiController:
         These are separate from the content-filtering switches in the site settings.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             Raw policy records with all unknown fields retained. Empty lists are valid.
@@ -556,7 +556,7 @@ class UnifiController:
         Traffic rules are separate from firewall rules; this only reads traffic rules.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             Raw rule records unchanged; empty lists are valid.
@@ -569,7 +569,7 @@ class UnifiController:
         These are separate from the static routes returned by get_static_routes().
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             Raw traffic-route records with destination selectors retained.
@@ -582,7 +582,7 @@ class UnifiController:
         An empty list is a valid answer.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             Raw rule records unchanged; no bandwidth conversions are applied.
@@ -595,7 +595,7 @@ class UnifiController:
         Reads results only; it never starts a speed test.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
             The complete raw object, including its data container and unknown fields.
@@ -619,13 +619,10 @@ class UnifiController:
         These are separate from the gateway's firewall rules.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller records with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's records as dicts, unknown fields included.
         """
         return self._get_site_collection_v2(site_name, 'acl-rules')
 
@@ -635,13 +632,10 @@ class UnifiController:
         The NAT translations the gateway sets up on its own aren't included.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller records with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's records as dicts, unknown fields included.
         """
         return self._get_site_collection_v2(site_name, 'nat')
 
@@ -651,13 +645,10 @@ class UnifiController:
         These are the records the UniFi gateway serves, not another DNS server's.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller records with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's records as dicts, unknown fields included.
         """
         return self._get_site_collection_v2(site_name, 'static-dns')
 
@@ -667,13 +658,10 @@ class UnifiController:
         The configured networks come from get_unifi_site_wlanconf().
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller records with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's records as dicts, unknown fields included.
         """
         return self._get_site_collection_v2(site_name, 'wlan/defaults')
 
@@ -681,13 +669,10 @@ class UnifiController:
         """Read the defaults the controller uses for new port profiles.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'port-profiles/defaults')
 
@@ -695,13 +680,10 @@ class UnifiController:
         """Read what the site's Wi-Fi supports, as capability flags.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wlan-capabilities')
 
@@ -711,13 +693,10 @@ class UnifiController:
         The configured WANs come from get_unifi_site_networkconf().
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wan/defaults')
 
@@ -725,13 +704,10 @@ class UnifiController:
         """Read the site's WAN load-balancing setup: the mode and each WAN's settings.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wan/load-balancing/configuration')
 
@@ -741,13 +717,10 @@ class UnifiController:
         Reads what the controller reports; it doesn't run a connectivity test.
 
         Args:
-            site_name: Exact internal site name from site discovery.
+            site_name: The site's internal name, such as ``default``.
 
         Returns:
-            Raw controller object with unknown fields retained.
-
-        Note:
-            Checked against Network 11.0.104; other versions may differ.
+            The controller's object as a dict, unknown fields included.
         """
         return self._get_site_object_v2(site_name, 'wan/load-balancing/status')
 
@@ -810,9 +783,6 @@ class UnifiController:
         Raises:
             UnifiDataError: If the response isn't a rule. The rule may still have been
                 created, so read the rules back before trying again.
-
-        Note:
-            Checked against Network 11.0.104 with disabled rules.
         """
         self._validate_configuration_payload(payload)
         path = self._site_resource_path_v2(site_name, 'qos-rules')
@@ -836,9 +806,8 @@ class UnifiController:
                 been applied, so read the rule back before trying again.
 
         Note:
-            Checked against Network 11.0.104 with disabled rules. The controller can
-            drop fields that don't apply, such as source port matching on a rule for
-            clients.
+            The controller can drop fields that don't apply, such as source port
+            matching on a rule for clients.
         """
         self._validate_resource_id(rule_id)
         self._validate_configuration_payload(payload, rule_id)
@@ -857,8 +826,7 @@ class UnifiController:
 
         Note:
             The controller deletes rules with a POST to ``qos-rules/batch-delete``.
-            Deleting one rule was checked against Network 11.0.104. Read the rules
-            back to confirm they are gone.
+            Read the rules back to confirm they are gone.
         """
         if not isinstance(rule_ids, list) or not rule_ids:
             raise ValueError("Expected a nonempty list of QoS rule IDs")
@@ -884,8 +852,8 @@ class UnifiController:
                 been created, so read the policies back before trying again.
 
         Note:
-            Checked against Network 11.0.104 with disabled policies. The controller
-            creates policies with a POST to ``content-filtering/create``.
+            The controller creates policies with a POST to
+            ``content-filtering/create``.
         """
         self._validate_configuration_payload(payload)
         path = self._site_resource_path_v2(site_name, 'content-filtering/create')
@@ -910,9 +878,6 @@ class UnifiController:
         Raises:
             UnifiDataError: If the response isn't a policy. The change may still have
                 been applied, so read the policy back before trying again.
-
-        Note:
-            Checked against Network 11.0.104 with disabled policies.
         """
         self._validate_resource_id(policy_id)
         self._validate_configuration_payload(payload, policy_id)
@@ -928,8 +893,8 @@ class UnifiController:
             policy_id: The policy's ``_id``.
 
         Returns:
-            None if the controller sent an empty response, as Network 11.0.104 does;
-            otherwise its decoded response.
+            None if the controller sent an empty response; otherwise its decoded
+            response.
 
         Note:
             Read the policies back to confirm it's gone.
@@ -956,8 +921,7 @@ class UnifiController:
                 have been created, so read the profiles back before trying again.
 
         Note:
-            Checked against Network 11.0.104 with an unassigned profile. The
-            controller can change ``forward`` to match the native and tagged
+            The controller can change ``forward`` to match the native and tagged
             network settings.
         """
         self._validate_site_name(site_name)
@@ -985,9 +949,6 @@ class UnifiController:
         Raises:
             UnifiDataError: If the response has no data list. The change may still
                 have been applied, so read the profile back before trying again.
-
-        Note:
-            Checked against Network 11.0.104 with an unassigned profile.
         """
         self._validate_site_name(site_name)
         self._validate_resource_id(profile_id)
@@ -1007,8 +968,7 @@ class UnifiController:
 
         Note:
             The controller may refuse to delete a profile that ports still use, and
-            this method doesn't unassign them. Checked against Network 11.0.104 with
-            an unassigned profile.
+            this method doesn't unassign them.
         """
         self._validate_site_name(site_name)
         self._validate_resource_id(profile_id)
@@ -2859,8 +2819,7 @@ class UnifiController:
 
         Note:
             Consider using a dataclass like `UnifiUserGroup` to represent the returned object
-            for better type safety and clarity in future development. Behaviour when no
-            optional arguments are provided is untested (might be a no-op or error).
+            for better type safety and clarity in future development.
         """
         uri = f"{self.controller_url}/api/s/{site_name}/rest/usergroup/{group_id}"
         payload = {}

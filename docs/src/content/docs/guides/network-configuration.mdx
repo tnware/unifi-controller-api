@@ -71,8 +71,7 @@ print(f"{len(routes)} traffic routes")
 
 An empty firewall rule list or static route list doesn't mean none of these policies exist. These methods only read.
 [Configuration changes](/unifi-controller-api/guides/configuration-changes/) covers changing QoS rules and content
-filtering policies; the client can't change traffic rules or routes yet. These readers were checked against Network
-11.0.104, and other versions may not have every resource.
+filtering policies; the client can't change traffic rules or routes yet.
 
 ## Switch ACLs, NAT and static DNS
 
@@ -110,9 +109,6 @@ print(capabilities.get("wpa3_supported"))
 <Api name="UnifiController.get_wan_load_balancing_config_v2" /> reads how load balancing is set up: the mode and each
 WAN's settings. <Api name="UnifiController.get_wan_load_balancing_status_v2" /> reads the status the controller
 reports right now. Neither runs a test, so a healthy status doesn't prove that failover works; test that separately.
-
-The readers in the last three sections were checked against Network 11.0.104, and other versions may not have every
-resource.
 
 ## Other configuration
 

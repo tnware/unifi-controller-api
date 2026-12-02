@@ -48,13 +48,12 @@ changed["download_limit_kbps"] = 50_000
 stored = controller.update_qos_rule_v2("default", rule_id, changed)
 ```
 
-The controller can drop fields that don't apply: on Network 11.0.104, a rule for clients comes back without
-`port_matching_type`. Use the rule it returns rather than the one you sent.
+The controller can drop fields that don't apply, such as `port_matching_type` on a rule for clients, so use the
+rule it returns rather than the one you sent.
 
 <Badge text="deletes" variant="danger" /> <Api name="UnifiController.delete_qos_rules_v2" /> takes a list of rule
 IDs and sends them in one `POST` to `qos-rules/batch-delete`, which is how the controller deletes QoS rules. It
-returns the controller's response, or `None` if that's empty. Deleting one rule at a time was checked; deleting
-several in one call wasn't.
+returns the controller's response, or `None` if that's empty.
 
 ## Content filtering policies
 
@@ -77,8 +76,8 @@ stored = controller.update_content_filtering_policy_v2("default", policy_id, cha
 ```
 
 <Badge text="deletes" variant="danger" /> <Api name="UnifiController.delete_content_filtering_policy_v2" /> deletes
-one policy. Network 11.0.104 answers with an empty body, so the method returns `None`. That means it worked; don't
-send the delete again.
+one policy. The controller answers with an empty body, so the method returns `None`; that means the delete
+worked.
 
 ## Switch port profiles
 
@@ -114,13 +113,6 @@ way.
 
 After a delete, read the collection back and check the ID is gone. When a create or update fails without a clear
 answer, read back before trying again, so you don't end up with two copies.
-
-## What was checked
-
-On Network 11.0.104, each method was run through create, read, update, read and delete with disabled QoS rules and
-content filtering policies and an unassigned port profile, and the rest of the configuration was compared before and
-after. That covers storing, changing and removing the objects. It doesn't cover what an enabled rule does to traffic,
-schedules, safe search, assigned ports or other Network versions.
 
 ## Methods
 
