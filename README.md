@@ -49,41 +49,22 @@ pip install unifi-controller-api
 
 ## Use with an AI agent
 
-This repository includes an [Agent Skills](https://agentskills.io/)-compatible
-[UniFi Controller API skill](skills/unifi-controller-api/SKILL.md), references and
-a tested, guarded read-only example. It works as plain instructions too; no
-particular agent or secret manager is required. Review the skill and scripts
-before running them, and keep all resources at the same repository revision.
-
-**Copy this prompt into your agent to set up the package or use an existing install.**
-For a tag, commit or PR preview, replace `main` in the URL with that reviewed ref.
+The repository ships an [Agent Skills](https://agentskills.io/)-compatible
+[skill](skills/unifi-controller-api/SKILL.md) that tells an agent how to install the
+package, connect and read safely, with a guarded read-only example. Paste this prompt
+into your agent:
 
 ```text
-Help me set up or use tnware/unifi-controller-api for my UniFi controller.
-
-Read https://github.com/tnware/unifi-controller-api/blob/main/skills/unifi-controller-api/SKILL.md
-and its referenced setup, response-handling, change-safety and troubleshooting
-files from the same repository revision. If you support skills, install the whole
-skill folder using your normal reviewed installation mechanism; otherwise follow
-those instructions directly. Inspect supplied code before executing it.
-
-Use my existing project environment, or create an isolated one. Confirm my HTTPS
-controller URL, UniFi OS versus legacy mode, site scope and certificate trust.
-Obtain credentials only through my approved secret manager or a local hidden
-prompt—never ask me to paste passwords into chat or put them in command arguments.
-Keep TLS verification enabled. Check the installed package version, source and
-supported arguments before connecting; do not silently install Git main.
-
-Start with the skill's bounded, guarded read-only inventory example. Do not change
-configuration, permissions, firmware, devices or services without separate approval.
-Report the checks actually run and a sanitized summary, not full responses, client
-identities, credentials or raw exceptions. Stop and explain missing access or
-unsupported behavior rather than guessing or claiming success.
+Help me set up or use the unifi-controller-api Python package with my UniFi controller.
+Follow its agent skill and the references next to it, from the same revision:
+https://github.com/tnware/unifi-controller-api/blob/main/skills/unifi-controller-api/SKILL.md
+Look methods up in the docs: https://tnware.github.io/unifi-controller-api/
+Keep TLS verification enabled, never ask me to paste passwords into chat, and make no
+changes to my controller or network without separate approval.
 ```
 
-The skill's [setup guide](skills/unifi-controller-api/references/setup.md) covers
-normal pip/uv installation and approved noninteractive credential handoffs. Skill
-installation alone neither installs the Python dependency nor grants network access.
+To pin a tag or commit, replace `main` in the URL. Installing the skill doesn't install
+the package or grant network access; review the skill and its scripts before running them.
 
 ---
 
