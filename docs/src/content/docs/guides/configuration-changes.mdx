@@ -112,7 +112,7 @@ method doesn't unassign them for you.
 on another DNS server or the site's upstream resolver settings.
 
 For an A record, `key` is the DNS name, `value` is the address, `record_type` is `"A"`, `ttl` is in seconds and
-`enabled` controls whether the record is enabled. The client sends fields as given; it doesn't choose defaults or
+`enabled` turns the record on or off. The client sends fields as given; it doesn't choose defaults or
 validate the payload for each record type.
 
 ```python
@@ -136,8 +136,8 @@ Use the returned `_id` for edits and deletion, not the DNS name in `key`. IDs ca
 
 <Badge text="deletes" variant="danger" /> <Api name="UnifiController.delete_static_dns_record_v2" /> deletes one
 record and returns `None` for an empty response, otherwise the controller's decoded JSON. Read the records back to
-check the ID is gone. Stored changes can precede the gateway's DNS answers, and a deleted record can keep answering
-briefly.
+check the ID is gone. A change shows up in the records before the gateway serves it, and a deleted record can keep
+answering for a short while.
 
 ## Deletes and unclear outcomes
 
