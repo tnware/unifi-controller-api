@@ -6,6 +6,7 @@ allowing export to CSV, JSON, and Python dictionaries without external dependenc
 """
 
 import csv
+import dataclasses
 import json
 from typing import Any, Dict, List, Optional, TypeVar
 
@@ -32,7 +33,10 @@ def to_dict_list(items: List[T]) -> List[Dict[str, Any]]:
     """
     Convert a list of UniFi model objects to a list of dictionaries.
 
-    This is useful for further processing or serialization.
+    This is useful for further processing or serialization. Objects are
+    converted with their ``to_dict()`` method and dictionaries are passed
+    through. Other dataclasses fall back to ``dataclasses.asdict()``; anything
+    else is skipped with a warning.
 
     Args:
         items: List of UniFi model objects (UnifiDevice or UnifiSite)
@@ -47,6 +51,13 @@ def to_dict_list(items: List[T]) -> List[Dict[str, Any]]:
             result.append(item.to_dict())
         elif isinstance(item, dict):
             result.append(item)
+        elif dataclasses.is_dataclass(item) and not isinstance(item, type):
+            result.append(dataclasses.asdict(item))
+        else:
+            logger.warning(
+                f"Skipping {type(item).__name__} in export: it has no to_dict() "
+                "and is not a dict or dataclass"
+            )
 
     return result
 

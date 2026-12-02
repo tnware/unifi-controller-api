@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Optional
+from typing import Any, Dict, Optional
 
 
 @dataclass
@@ -46,3 +46,12 @@ class UnifiClient:
     wlanconf_id: Optional[str] = None
 
     # _extra_fields: Dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """
+        Convert the UnifiClient to a dictionary.
+
+        Returns:
+            Dictionary of the client's fields, leaving out fields that are None.
+        """
+        return {k: v for k, v in self.__dict__.items() if v is not None}
