@@ -1,0 +1,795 @@
+{
+  "baseline_count": 168,
+  "source_count": 349,
+  "output_count": 170,
+  "added_codes": [
+    "UALR6V2",
+    "UDMA67A"
+  ],
+  "removed_codes": [],
+  "modified_baseline_codes": [],
+  "binding_conflicts_retained": [],
+  "source_name_conflicts_retained": [
+    {
+      "code": "BZ2",
+      "retained_name": "Access Point",
+      "source_name": "UAP"
+    },
+    {
+      "code": "BZ2LR",
+      "retained_name": "Access Point Long-Range",
+      "source_name": "UAP-LR"
+    },
+    {
+      "code": "S216150",
+      "retained_name": "Switch 16 PoE (150 W)",
+      "source_name": "US-16-150W"
+    },
+    {
+      "code": "S224250",
+      "retained_name": "Switch 24 PoE (250 W)",
+      "source_name": "US-24-250W"
+    },
+    {
+      "code": "S224500",
+      "retained_name": "Switch 24 PoE (500 W)",
+      "source_name": "US-24-500W"
+    },
+    {
+      "code": "S248500",
+      "retained_name": "Switch 48 PoE (500 W)",
+      "source_name": "US-48-500W"
+    },
+    {
+      "code": "S248750",
+      "retained_name": "Switch 48 PoE (750 W)",
+      "source_name": "US-48-750W"
+    },
+    {
+      "code": "S28150",
+      "retained_name": "Switch 8 PoE (150 W)",
+      "source_name": "US-8-150W"
+    },
+    {
+      "code": "U2HSR",
+      "retained_name": "Access Point Outdoor+",
+      "source_name": "UAP-Outdoor+"
+    },
+    {
+      "code": "U2IW",
+      "retained_name": "Access Point In-Wall",
+      "source_name": "UAP-IW"
+    },
+    {
+      "code": "U2Lv2",
+      "retained_name": "Access Point Long-Range",
+      "source_name": "UAP-LR"
+    },
+    {
+      "code": "U2O",
+      "retained_name": "Access Point Outdoor",
+      "source_name": "UAP-Outdoor"
+    },
+    {
+      "code": "U2Sv2",
+      "retained_name": "Access Point",
+      "source_name": "UAP"
+    },
+    {
+      "code": "U5O",
+      "retained_name": "Access Point Outdoor 5",
+      "source_name": "UAP-Outdoor5"
+    },
+    {
+      "code": "U6ENT",
+      "retained_name": "Access Point WiFi 6 Enterprise",
+      "source_name": "Access Point U6 Enterprise"
+    },
+    {
+      "code": "U6ENTIW",
+      "retained_name": "Access Point WiFi 6 Enterprise In-Wall",
+      "source_name": "Access Point U6 Enterprise In-Wall"
+    },
+    {
+      "code": "U6EXT",
+      "retained_name": "Access Point WiFi 6 Extender",
+      "source_name": "U6-Extender"
+    },
+    {
+      "code": "U6IW",
+      "retained_name": "Access Point WiFi 6 In-Wall",
+      "source_name": "Access Point U6 In-Wall"
+    },
+    {
+      "code": "U6M",
+      "retained_name": "Access Point WiFi 6 Mesh",
+      "source_name": "Access Point U6 Mesh"
+    },
+    {
+      "code": "U7EDU",
+      "retained_name": "Access Point AC EDU",
+      "source_name": "Access Point U7 Lite"
+    },
+    {
+      "code": "U7HD",
+      "retained_name": "Access Point AC HD",
+      "source_name": "UAP-HD"
+    },
+    {
+      "code": "U7IW",
+      "retained_name": "Access Point AC In-Wall",
+      "source_name": "Access Point U7 In-Wall"
+    },
+    {
+      "code": "U7IWP",
+      "retained_name": "Access Point AC In-Wall Pro",
+      "source_name": "Access Point U7 Pro Wall"
+    },
+    {
+      "code": "U7LR",
+      "retained_name": "Access Point AC Long-Range",
+      "source_name": "Access Point U7 Long-Range"
+    },
+    {
+      "code": "U7LT",
+      "retained_name": "Access Point AC Lite",
+      "source_name": "Access Point U6 Plus"
+    },
+    {
+      "code": "U7MP",
+      "retained_name": "Access Point AC Mesh Pro",
+      "source_name": "Access Point U7 Pro Max"
+    },
+    {
+      "code": "U7MSH",
+      "retained_name": "Access Point AC Mesh",
+      "source_name": "Access Point U7 Mesh"
+    },
+    {
+      "code": "U7NHD",
+      "retained_name": "Access Point nanoHD",
+      "source_name": "UAP-nanoHD"
+    },
+    {
+      "code": "U7P",
+      "retained_name": "Access Point Pro",
+      "source_name": "Access Point U6 Pro"
+    },
+    {
+      "code": "U7PG2",
+      "retained_name": "Access Point AC Pro",
+      "source_name": "Access Point U7 Pro XG"
+    },
+    {
+      "code": "U7PRO",
+      "retained_name": "Access Point WiFi 7 Pro",
+      "source_name": "Access Point U7 Pro"
+    },
+    {
+      "code": "U7SHD",
+      "retained_name": "Access Point AC SHD",
+      "source_name": "UAP-SHD"
+    },
+    {
+      "code": "U7UKU",
+      "retained_name": "Swiss Army Knife Ultra",
+      "source_name": "Swiss Army Knife"
+    },
+    {
+      "code": "UACCMPOEAF",
+      "retained_name": "UACC Magic PoE",
+      "source_name": "U-PoE-AF"
+    },
+    {
+      "code": "UAE6",
+      "retained_name": "Access Point WiFi 6 Extender",
+      "source_name": "Access Point E7"
+    },
+    {
+      "code": "UAIW6",
+      "retained_name": "Access Point WiFi 6 In-Wall",
+      "source_name": "Access Point U7 In-Wall"
+    },
+    {
+      "code": "UAL6",
+      "retained_name": "Access Point WiFi 6 Lite",
+      "source_name": "Access Point U7 Pro"
+    },
+    {
+      "code": "UALR6",
+      "retained_name": "Access Point WiFi 6 Long-Range",
+      "source_name": "Access Point U7 Long-Range"
+    },
+    {
+      "code": "UALR6v2",
+      "retained_name": "Access Point WiFi 6 Long-Range",
+      "source_name": "Access Point U7 Long-Range"
+    },
+    {
+      "code": "UALRPL6",
+      "retained_name": "Access Point U6 Long-Range+",
+      "source_name": "Access Point U7 Pro XGS"
+    },
+    {
+      "code": "UAM6",
+      "retained_name": "Access Point WiFi 6 Mesh",
+      "source_name": "Access Point U7 Mesh"
+    },
+    {
+      "code": "UAP6MP",
+      "retained_name": "Access Point WiFi 6 Pro",
+      "source_name": "Access Point U6 Mesh Pro"
+    },
+    {
+      "code": "UAPL6",
+      "retained_name": "Access Point WiFi 6+",
+      "source_name": "Access Point U6 Plus"
+    },
+    {
+      "code": "UCI",
+      "retained_name": "UniFi Cable Internet",
+      "source_name": "UCI"
+    },
+    {
+      "code": "UCK",
+      "retained_name": "Cloud Key",
+      "source_name": "UCK"
+    },
+    {
+      "code": "UCKG2",
+      "retained_name": "Cloud Key Gen2",
+      "source_name": "UCK-G2"
+    },
+    {
+      "code": "UCKP",
+      "retained_name": "Cloud Key Gen2 Plus",
+      "source_name": "UCK-G2-Plus"
+    },
+    {
+      "code": "UCXG",
+      "retained_name": "Access Point XG",
+      "source_name": "CK-Enterprise"
+    },
+    {
+      "code": "UDM",
+      "retained_name": "Dream Machine",
+      "source_name": "UDM"
+    },
+    {
+      "code": "UDMB",
+      "retained_name": "Access Point BeaconHD",
+      "source_name": "Dream Machine Special Edition"
+    },
+    {
+      "code": "UFLHD",
+      "retained_name": "Access Point FlexHD",
+      "source_name": "UAP-FlexHD"
+    },
+    {
+      "code": "UGW3",
+      "retained_name": "Security Gateway",
+      "source_name": "USG"
+    },
+    {
+      "code": "UGW4",
+      "retained_name": "Security Gateway Pro",
+      "source_name": "USG-Pro-4"
+    },
+    {
+      "code": "UGWXG",
+      "retained_name": "Security Gateway XG",
+      "source_name": "USG-XG-8"
+    },
+    {
+      "code": "UHDIW",
+      "retained_name": "Access Point In-Wall HD",
+      "source_name": "UAP-IW-HD"
+    },
+    {
+      "code": "ULTE",
+      "retained_name": "UniFi LTE",
+      "source_name": "U-LTE"
+    },
+    {
+      "code": "ULTEPEU",
+      "retained_name": "UniFi LTE Pro",
+      "source_name": "U-LTE"
+    },
+    {
+      "code": "ULTEPUS",
+      "retained_name": "UniFi LTE Pro",
+      "source_name": "UniFi LTE Backup Pro"
+    },
+    {
+      "code": "UP1",
+      "retained_name": "SmartPower Plug",
+      "source_name": "USP-Plug"
+    },
+    {
+      "code": "UP6",
+      "retained_name": "SmartPower Strip (6 ports)",
+      "source_name": "USP-Strip"
+    },
+    {
+      "code": "US16P150",
+      "retained_name": "Switch 16 PoE (150 W)",
+      "source_name": "Switch 16 PoE"
+    },
+    {
+      "code": "US24P250",
+      "retained_name": "Switch 24 PoE (250 W)",
+      "source_name": "Switch 24 PoE"
+    },
+    {
+      "code": "US24P500",
+      "retained_name": "Switch 24 PoE (500 W)",
+      "source_name": "USW-24-500W"
+    },
+    {
+      "code": "US24PL2",
+      "retained_name": "Switch 24 PoE",
+      "source_name": "USW-24-PoE"
+    },
+    {
+      "code": "US24PRO",
+      "retained_name": "Switch Pro 24 PoE",
+      "source_name": "USW-Pro-24"
+    },
+    {
+      "code": "US24PRO2",
+      "retained_name": "Switch Pro 24",
+      "source_name": "Switch Pro 24 PoE"
+    },
+    {
+      "code": "US48P500",
+      "retained_name": "Switch 48 PoE (500 W)",
+      "source_name": "Switch 48 PoE"
+    },
+    {
+      "code": "US48P750",
+      "retained_name": "Switch 48 PoE (750 W)",
+      "source_name": "USW-48-750W"
+    },
+    {
+      "code": "US48PL2",
+      "retained_name": "Switch 48 PoE",
+      "source_name": "USW-48-PoE"
+    },
+    {
+      "code": "US48PRO",
+      "retained_name": "Switch Pro 48 PoE",
+      "source_name": "USW-Pro-48"
+    },
+    {
+      "code": "US48PRO2",
+      "retained_name": "Switch Pro 48",
+      "source_name": "Switch Pro 48 PoE"
+    },
+    {
+      "code": "US624P",
+      "retained_name": "Switch Enterprise 24 PoE",
+      "source_name": "USW-Enterprise-24-PoE"
+    },
+    {
+      "code": "US648P",
+      "retained_name": "Switch Enterprise 48 PoE",
+      "source_name": "USW-Enterprise-48-PoE"
+    },
+    {
+      "code": "US68P",
+      "retained_name": "Switch Enterprise 8 PoE",
+      "source_name": "Switch Enterprise 8 PoE (Vintage)"
+    },
+    {
+      "code": "US6XG150",
+      "retained_name": "Switch 6 XG PoE",
+      "source_name": "Switch Hi-Capacity Aggregation"
+    },
+    {
+      "code": "US8",
+      "retained_name": "Switch 8",
+      "source_name": "USW-8"
+    },
+    {
+      "code": "US8P150",
+      "retained_name": "Switch 8 PoE (150 W)",
+      "source_name": "USW-8-150W"
+    },
+    {
+      "code": "US8P60",
+      "retained_name": "Switch 8 (60 W)",
+      "source_name": "USW-8-PoE"
+    },
+    {
+      "code": "USAGGPRO",
+      "retained_name": "Switch Aggregation Pro",
+      "source_name": "Switch Aggregation"
+    },
+    {
+      "code": "USC8",
+      "retained_name": "Switch 8",
+      "source_name": "Switch Ultra 60W"
+    },
+    {
+      "code": "USC8P450",
+      "retained_name": "Switch Industrial",
+      "source_name": "Switch Ultra 210W"
+    },
+    {
+      "code": "USFXG",
+      "retained_name": "Switch Flex XG",
+      "source_name": "Switch Pro XG Aggregation"
+    },
+    {
+      "code": "USL16LPB",
+      "retained_name": "Switch Lite 16 PoE",
+      "source_name": "Switch Pro Max 16"
+    },
+    {
+      "code": "USL16P",
+      "retained_name": "Switch 16 PoE",
+      "source_name": "Switch Pro Max 16 PoE"
+    },
+    {
+      "code": "USL16PB",
+      "retained_name": "Switch 16 PoE",
+      "source_name": "Switch Pro Max 16 PoE"
+    },
+    {
+      "code": "USL24",
+      "retained_name": "Switch 24",
+      "source_name": "Switch Pro Max 24"
+    },
+    {
+      "code": "USL24B",
+      "retained_name": "Switch 24",
+      "source_name": "Switch Pro Max 24"
+    },
+    {
+      "code": "USL24P",
+      "retained_name": "Switch 24 PoE",
+      "source_name": "Switch Pro Max 24 PoE"
+    },
+    {
+      "code": "USL24PB",
+      "retained_name": "Switch 24 PoE",
+      "source_name": "Switch Pro Max 24 PoE"
+    },
+    {
+      "code": "USL48",
+      "retained_name": "Switch 48",
+      "source_name": "Switch Pro Max 48"
+    },
+    {
+      "code": "USL48B",
+      "retained_name": "Switch 48",
+      "source_name": "Switch Pro Max 48"
+    },
+    {
+      "code": "USL48P",
+      "retained_name": "Switch 48 PoE",
+      "source_name": "Switch Pro Max 48 PoE"
+    },
+    {
+      "code": "USL48PB",
+      "retained_name": "Switch 48 PoE",
+      "source_name": "Switch Pro Max 48 PoE"
+    },
+    {
+      "code": "USL8A",
+      "retained_name": "Switch Aggregation",
+      "source_name": "Switch Lite 8 PoE"
+    },
+    {
+      "code": "USL8LPB",
+      "retained_name": "Switch Lite 8 PoE",
+      "source_name": "USL8LPB"
+    },
+    {
+      "code": "USL8MP",
+      "retained_name": "Switch Mission Critical",
+      "source_name": "Switch Pro 8 PoE"
+    },
+    {
+      "code": "USM8P",
+      "retained_name": "Switch Ultra",
+      "source_name": "Switch Pro 8 PoE"
+    },
+    {
+      "code": "USM8P210",
+      "retained_name": "Switch Ultra",
+      "source_name": "Switch Ultra 210W"
+    },
+    {
+      "code": "USM8P60",
+      "retained_name": "Switch Ultra",
+      "source_name": "Switch Pro 8 PoE"
+    },
+    {
+      "code": "USPPDUHD",
+      "retained_name": "SmartPower PDU HD",
+      "source_name": "Power Distribution Hi-Density"
+    },
+    {
+      "code": "USPPDUP",
+      "retained_name": "SmartPower PDU Pro",
+      "source_name": "Power Distribution Pro"
+    },
+    {
+      "code": "USPRPS",
+      "retained_name": "SmartPower Redundant Power System",
+      "source_name": "Redundant Power"
+    },
+    {
+      "code": "USPRPSP",
+      "retained_name": "SmartPower Redundant Power System Pro",
+      "source_name": "Redundant Power"
+    },
+    {
+      "code": "USXG",
+      "retained_name": "Switch XG 16",
+      "source_name": "Switch Pro XG Aggregation"
+    },
+    {
+      "code": "USXG24",
+      "retained_name": "Switch Enterprise XG 24",
+      "source_name": "USXG24"
+    },
+    {
+      "code": "UX",
+      "retained_name": "Express",
+      "source_name": "UX"
+    },
+    {
+      "code": "UXBSDM",
+      "retained_name": "WiFi BaseStation XG",
+      "source_name": "UniFi Express 7"
+    },
+    {
+      "code": "UXG",
+      "retained_name": "Next-Generation Gateway Lite",
+      "source_name": "Cloud Gateway Ultra"
+    },
+    {
+      "code": "UXGB",
+      "retained_name": "Next-Generation Gateway",
+      "source_name": "Cloud Gateway Max"
+    },
+    {
+      "code": "UXGPRO",
+      "retained_name": "Next-Generation Gateway Pro",
+      "source_name": "UXG-Pro-US"
+    },
+    {
+      "code": "UXSDM",
+      "retained_name": "WiFi BaseStation XG",
+      "source_name": "UXSDM"
+    }
+  ],
+  "unbound_source_keys": [
+    "E7",
+    "E7-Audience-Indoor",
+    "E7-Audience-US",
+    "E7-Campus-Indoor",
+    "E7-Campus-US",
+    "EAV-Bridge",
+    "EAV-Fiber",
+    "EAV-XG-24-PoE",
+    "ECS-24-PoE",
+    "ECS-24S",
+    "ECS-24S-PoE",
+    "ECS-48-PoE",
+    "ECS-48S",
+    "ECS-48S-PoE",
+    "ECS-Aggregation",
+    "ECS-Core",
+    "EF-Core",
+    "EFG",
+    "ENAS",
+    "G7LT",
+    "U-AirWire",
+    "U-LTE-Backup Pro",
+    "U5G",
+    "U5G-Max-Outdoor-US",
+    "U5G-Max-US",
+    "U6+",
+    "U6-Enterprise",
+    "U6-Enterprise-IW",
+    "U6-IW",
+    "U6-Mesh",
+    "U6-Mesh-Pro",
+    "U6-Pro",
+    "U6MP",
+    "U7-IW",
+    "U7-Industrial",
+    "U7-Lite",
+    "U7-Mesh",
+    "U7-Mesh-Wall-US",
+    "U7-Outdoor",
+    "U7-Pro",
+    "U7-Pro-Max",
+    "U7-Pro-Outdoor-US",
+    "U7-Pro-Wall",
+    "U7-Pro-XG",
+    "U7-Pro-XG-Wall",
+    "U7-Pro-XGS",
+    "U7PIW",
+    "U7PROMAX",
+    "UACC-Flex-Utility-Pro",
+    "UACCEA03",
+    "UAP-AC-M",
+    "UAP-AC-PRO",
+    "UAPA693",
+    "UAPA697",
+    "UAPA698",
+    "UAPA699",
+    "UAPA69E",
+    "UAPA6A4",
+    "UAPA6A5",
+    "UAPA6A6",
+    "UAPA6A9",
+    "UAPA6AB",
+    "UAPA6AC",
+    "UAPA6AE",
+    "UAPA6AF",
+    "UAPA6B0",
+    "UAPA6B1",
+    "UAPA6B3",
+    "UAPA6BA",
+    "UAPA6BC",
+    "UAPA6BE",
+    "UAPA6BF",
+    "UAPEA07",
+    "UAVAA06",
+    "UBB-XG",
+    "UC-Cast-Lite",
+    "UC-Cast-Pro",
+    "UC-EV-Station-Lite",
+    "UC-EV-Station-Pro",
+    "UCG-Fiber",
+    "UCG-Industrial",
+    "UCG-Max",
+    "UCG-Max-NS",
+    "UCG-Ultra",
+    "UCGF",
+    "UDB",
+    "UDB-IoT",
+    "UDB-Pro",
+    "UDB-Pro-Sector",
+    "UDB-Switch",
+    "UDBA69F",
+    "UDBE802",
+    "UDM-Beast",
+    "UDM-Pro",
+    "UDM-Pro-Max",
+    "UDM-SE",
+    "UDMA69B",
+    "UDR-5G-Max",
+    "UK-Ultra",
+    "UKPW",
+    "UMBBE630",
+    "UMBBE631",
+    "UMBBE633",
+    "UMBBE634",
+    "UMR-Industrial",
+    "UMR-US",
+    "UMR-Ultra-US",
+    "UNAS-2",
+    "UNAS-4",
+    "UNAS-Pro",
+    "UNAS-Pro-4",
+    "UNAS-Pro-8",
+    "UPL-Amp",
+    "UPL-Port",
+    "UPS-2U-Pro-US",
+    "UPS-2U-US",
+    "UPS-Tower-US",
+    "USM25G8P",
+    "USMULT",
+    "USP-PDU-HD",
+    "USP-PDU-Pro",
+    "USP-RPS",
+    "USPDA2B",
+    "USPDA2C",
+    "USPM16",
+    "USPM16P",
+    "USPM24",
+    "USPM48",
+    "USW-16-POE",
+    "USW-24",
+    "USW-24-POE",
+    "USW-48",
+    "USW-48-POE",
+    "USW-Aggregation",
+    "USW-Enterprise-8-PoE",
+    "USW-Flex",
+    "USW-Flex-2.5G-5",
+    "USW-Flex-2.5G-8",
+    "USW-Flex-2.5G-8-PoE",
+    "USW-Flex-Mini",
+    "USW-Flex-Utility",
+    "USW-Flex-XG",
+    "USW-Industrial-DIN-2.5G-8-PoE",
+    "USW-Industrial-DIN-8",
+    "USW-Industrial-DIN-8-PoE",
+    "USW-LR-Switch-8-PoE",
+    "USW-Lite-16-PoE",
+    "USW-Lite-8-PoE",
+    "USW-Mission-Critical",
+    "USW-Pro-24-POE",
+    "USW-Pro-48-POE",
+    "USW-Pro-8-PoE",
+    "USW-Pro-Aggregation",
+    "USW-Pro-HD-24",
+    "USW-Pro-HD-24-PoE",
+    "USW-Pro-Max-16",
+    "USW-Pro-Max-16-PoE",
+    "USW-Pro-Max-24",
+    "USW-Pro-Max-24-PoE",
+    "USW-Pro-Max-48",
+    "USW-Pro-Max-48-PoE",
+    "USW-Pro-XG-10-PoE",
+    "USW-Pro-XG-24",
+    "USW-Pro-XG-24-PoE",
+    "USW-Pro-XG-48",
+    "USW-Pro-XG-48-PoE",
+    "USW-Pro-XG-8-PoE",
+    "USW-Pro-XG-Aggregation",
+    "USW-Ultra",
+    "USW-Ultra-210W",
+    "USW-Ultra-60W",
+    "USW-WAN",
+    "USW-WAN-RJ45",
+    "USWDA23",
+    "USWDA24",
+    "USWDA25",
+    "USWDA26",
+    "USWED06",
+    "USWED08",
+    "USWED35",
+    "USWED36",
+    "USWED37",
+    "USWED42",
+    "USWED43",
+    "USWED44",
+    "USWED45",
+    "USWED72",
+    "USWED73",
+    "USWED74",
+    "USWED75",
+    "USWED76",
+    "USWED77",
+    "USWED97",
+    "USWED98",
+    "USWED99",
+    "USWF001",
+    "USWF002",
+    "USWF003",
+    "USWF004",
+    "USWF005",
+    "USWF006",
+    "USWF007",
+    "USWF066",
+    "USWF067",
+    "USWF069",
+    "USWF07D",
+    "UT-ATA",
+    "UT-G3-Handset",
+    "UTP-G3-Touch-Enterprise",
+    "UTP-G3-Touch-Pro",
+    "UTP-G3-Touch-Wall",
+    "UTP-Touch-US",
+    "UTP-TouchMax-US",
+    "UTR",
+    "UTR-LR",
+    "UTREA06",
+    "UTREA08",
+    "UWB-XG",
+    "UX7",
+    "UXGA6AA",
+    "UXGENT",
+    "UXGPROV2"
+  ],
+  "baseline_sha256": "dc9559d4f43bfcbd58db639c5f1fd387f2681c7c5542d63f293f69d1860fa1d9",
+  "source_sha256": "64c5dfd1f197cda027de4b2ae103796d2344935a3eb400bace226e31b46bbe76"
+}

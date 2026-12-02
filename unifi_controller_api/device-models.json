@@ -5917,5 +5917,23 @@
             }
         },
         "adoptability": "adoptable"
+    },
+    "UALR6V2": {
+        "name": "Access Point U7 Long-Range",
+        "names": {
+            "abbreviation": "U7-LR",
+            "fullName": "Access Point U7 Long-Range",
+            "sku": "U7-LR"
+        },
+        "type": "uap"
+    },
+    "UDMA67A": {
+        "name": "Dream Router 7",
+        "names": {
+            "abbreviation": "UDR7",
+            "fullName": "Dream Router 7",
+            "sku": "UDR7"
+        },
+        "type": "udm"
     }
 }

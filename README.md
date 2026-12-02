@@ -165,6 +165,25 @@ Use standard object attribute access (e.g., `device.ip`, `site.desc`) to work wi
 
 ---
 
+## Device Catalogue Maintenance
+
+The bundled `device-models.json` is generated from a preserved historical baseline
+plus explicitly reviewed controller-code bindings. Refreshes never remove or
+replace baseline records. Store SKUs are not assumed to be controller model codes.
+
+```bash
+# Reproduce the committed catalogue and review report, entirely offline:
+python tools/update_device_models.py
+# Check byte-for-byte reproducibility without writing (also runs in CI):
+python tools/update_device_models.py --check
+```
+
+See [the maintenance guide](tools/device-models/README.md) for refreshing public
+source data, provenance/checksums, reviewing new model codes and conflicts, and
+preserving older devices. No scraping or catalogue downloads occur at SDK runtime.
+
+---
+
 ## Logging
 
 Uses standard Python `logging`. Configure the `unifi_controller_api` logger:

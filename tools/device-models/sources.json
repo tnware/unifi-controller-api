@@ -1,0 +1,39 @@
+{
+  "baseline": {
+    "file": "baseline.json",
+    "sha256": "dc9559d4f43bfcbd58db639c5f1fd387f2681c7c5542d63f293f69d1860fa1d9",
+    "git_commit": "29746c209b433e194646babc843b689d6d8f93cb",
+    "description": "Historical SDK catalogue including PR #19; preserve every record and field."
+  },
+  "source": {
+    "file": "upstream-models.json",
+    "sha256": "64c5dfd1f197cda027de4b2ae103796d2344935a3eb400bace226e31b46bbe76",
+    "repository": "https://github.com/merlijntishauser/unifi-topology",
+    "commit": "2b460766e638e711384fb2281a9e1b611c480080",
+    "scraped_at": "2026-12-02T14:36:40.913497+00:00",
+    "license": "MIT; see UPSTREAM-LICENSE.txt",
+    "upstream_sources": "https://store.ui.com, https://fw-update.ubnt.com/api/firmware-latest",
+    "collector_environment": {
+      "python": "3.14.7",
+      "requests": "2.34.2"
+    },
+    "collector_files": {
+      "scripts/scrape_models.py": "e740fd8b15bd23d7539d6c751733b6ea03bf05b625c5a776a59cc90a7a22cc09",
+      "scripts/parse_specs.py": "ecc840ecef657eaaadb3884a2645a03a592abe474055584a4a74605bb014dd02"
+    }
+  },
+  "bindings": {
+    "UDMA67A": {
+      "source_key": "UDR7",
+      "expected_name": "Dream Router 7",
+      "type": "udm",
+      "evidence": "Controller model code and type verified via read-only device discovery; product identity confirmed at https://store.ui.com/us/en/products/udr7"
+    },
+    "UALR6V2": {
+      "source_key": "U7-LR",
+      "expected_name": "Access Point U7 Long-Range",
+      "type": "uap",
+      "evidence": "Upper-case V2 controller code verified via read-only discovery. Upstream PLATFORM_TO_SKU maps UALR6v2 to U7-LR; retain exact controller spelling as an explicit alias, without changing historical U7LR (AC Long-Range)."
+    }
+  }
+}

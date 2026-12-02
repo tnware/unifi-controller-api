@@ -1,0 +1,3910 @@
+{
+  "_meta": {
+    "source": "https://store.ui.com, https://fw-update.ubnt.com/api/firmware-latest",
+    "scraped_at": "2026-12-02T14:36:40.913497+00:00",
+    "description": "UniFi device model codes to friendly names. Scraped from the official Ubiquiti store and firmware API."
+  },
+  "models": {
+    "BZ2": {
+      "name": "UAP",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/3a44dd11-6c86-45ef-8d4e-5dbb91349ea7/changelog"
+    },
+    "BZ2LR": {
+      "name": "UAP-LR",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/bc2689b1-eaab-469c-b14d-f9e7677ae4ec/changelog"
+    },
+    "E7": {
+      "name": "Access Point E7",
+      "url": "https://store.ui.com/us/en/products/e7",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/e7/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 250.0,
+          "depth": 250.0,
+          "height": 43.5
+        },
+        "weight_kg": 1.8,
+        "max_power_w": 43.0,
+        "form_factor": "Ceiling, Wall, VESA Mount"
+      }
+    },
+    "E7-Audience-Indoor": {
+      "name": "Access Point E7 Audience Indoor",
+      "url": "https://store.ui.com/us/en/products/e7-audience-indoor"
+    },
+    "E7-Audience-US": {
+      "name": "Access Point E7 Audience",
+      "url": "https://store.ui.com/us/en/products/e7-audience-us"
+    },
+    "E7-Campus-Indoor": {
+      "name": "Access Point E7 Campus Indoor",
+      "url": "https://store.ui.com/us/en/products/e7-campus-indoor"
+    },
+    "E7-Campus-US": {
+      "name": "Access Point E7 Campus",
+      "url": "https://store.ui.com/us/en/products/e7-campus-us"
+    },
+    "EAV-Bridge": {
+      "name": "Enterprise Audio/Video Bridge",
+      "url": "https://store.ui.com/us/en/products/eav-bridge",
+      "docs": {
+        "guide": "https://ui.com/qig/eav-bridge"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 109.0,
+          "depth": 134.4,
+          "height": 40.4
+        },
+        "weight_kg": 0.56,
+        "max_power_w": 14.0,
+        "form_factor": "DIN rail, Wall, Pole (Included)"
+      }
+    },
+    "EAV-Fiber": {
+      "name": "Switch Enterprise Audio/Video Fiber",
+      "url": "https://store.ui.com/us/en/products/eav-fiber"
+    },
+    "EAV-XG-24-PoE": {
+      "name": "Switch Enterprise Audio/Video XG 24 PoE",
+      "url": "https://store.ui.com/us/en/products/eav-xg-24-poe"
+    },
+    "ECS-24-PoE": {
+      "name": "Switch Enterprise Campus 24 PoE",
+      "url": "https://store.ui.com/us/en/products/ecs-24-poe"
+    },
+    "ECS-24S": {
+      "name": "Switch Enterprise Campus 24S",
+      "url": "https://store.ui.com/us/en/products/ecs-24s"
+    },
+    "ECS-24S-PoE": {
+      "name": "Switch Enterprise Campus 24S PoE",
+      "url": "https://store.ui.com/us/en/products/ecs-24s-poe"
+    },
+    "ECS-48-PoE": {
+      "name": "Switch Enterprise Campus 48 PoE",
+      "url": "https://store.ui.com/us/en/products/ecs-48-poe"
+    },
+    "ECS-48S": {
+      "name": "Switch Enterprise Campus 48S",
+      "url": "https://store.ui.com/us/en/products/ecs-48s"
+    },
+    "ECS-48S-PoE": {
+      "name": "Switch Enterprise Campus 48S PoE",
+      "url": "https://store.ui.com/us/en/products/ecs-48s-poe"
+    },
+    "ECS-Aggregation": {
+      "name": "Switch Enterprise Campus Aggregation",
+      "url": "https://store.ui.com/us/en/products/ecs-aggregation"
+    },
+    "ECS-Core": {
+      "name": "Enterprise Campus Switch Core",
+      "url": "https://store.ui.com/us/en/products/ecs-core"
+    },
+    "EF-Core": {
+      "name": "Enterprise Firewall Core",
+      "url": "https://store.ui.com/us/en/products/ef-core",
+      "docs": {
+        "guide": "https://ui.com/qig/ef-core"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 400.0
+        },
+        "max_power_w": 171.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "EFG": {
+      "name": "Enterprise Firewall",
+      "url": "https://store.ui.com/us/en/products/efg",
+      "docs": {
+        "guide": "https://ui.com/qig/efg"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 325.0
+        },
+        "max_power_w": 82.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "ENAS": {
+      "name": "Enterprise NAS",
+      "url": "https://store.ui.com/us/en/products/enas",
+      "docs": {
+        "guide": "https://ui.com/qig/enas"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 481.4,
+          "depth": 480.0,
+          "height": 132.0
+        },
+        "weight_kg": 16.1,
+        "max_power_w": 550.0,
+        "form_factor": "Rack mount (3U)",
+        "rack_height_u": 3
+      }
+    },
+    "G7LT": {
+      "name": "Access Point U7 Lite",
+      "url": "https://store.ui.com/us/en/products/u7-lite",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-lite"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 171.5,
+          "height": 33.0
+        },
+        "weight_kg": 0.313,
+        "max_power_w": 13.0,
+        "form_factor": "Compact"
+      }
+    },
+    "S216150": {
+      "name": "US-16-150W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/39d3dde4-0489-4819-a804-9260417d6266/changelog"
+    },
+    "S224250": {
+      "name": "US-24-250W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/78ec2bbf-7dda-4a36-966c-f05cb4c16283/changelog"
+    },
+    "S224500": {
+      "name": "US-24-500W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/7d1ef2b5-a828-4182-943d-2e3d3a485971/changelog"
+    },
+    "S248500": {
+      "name": "US-48-500W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/46a5891e-88e6-4a90-88f3-2d450808f2a5/changelog"
+    },
+    "S248750": {
+      "name": "US-48-750W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8a3714d5-534b-41f9-a92d-ff4d4078fa7e/changelog"
+    },
+    "S28150": {
+      "name": "US-8-150W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/43b28d5b-4059-4335-8fd7-bbfd22745e1b/changelog"
+    },
+    "U-AirWire": {
+      "name": "AirWire",
+      "url": "https://store.ui.com/us/en/products/u-airwire",
+      "docs": {
+        "guide": "https://ui.com/qig/u-airwire"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 117.0,
+          "depth": 117.0,
+          "height": 42.5
+        },
+        "weight_kg": 0.544,
+        "max_power_w": 18.0
+      }
+    },
+    "U-LTE-Backup Pro": {
+      "name": "UniFi LTE Backup Pro",
+      "url": "https://store.ui.com/us/en/products/u-lte-backup-pro"
+    },
+    "U2HSR": {
+      "name": "UAP-Outdoor+",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/486b88e1-23e7-438d-b6e3-8f6bdfe3ca8a/changelog"
+    },
+    "U2IW": {
+      "name": "UAP-IW",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/930b5619-cb2c-4075-b62b-135fd094c9ee/changelog"
+    },
+    "U2Lv2": {
+      "name": "UAP-LR",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b5129be5-10e6-4076-8d8a-ac7f4c06891e/changelog"
+    },
+    "U2O": {
+      "name": "UAP-Outdoor",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/d692a802-d636-4c23-9841-97f1d0fcd003/changelog"
+    },
+    "U2Sv2": {
+      "name": "UAP",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/7c4d47da-9d61-4dd7-91a1-8f6afebd2865/changelog"
+    },
+    "U5G": {
+      "name": "UniFi 5G Backup",
+      "url": "https://store.ui.com/us/en/products/u5g-us",
+      "docs": {
+        "guide": "https://ui.com/qig/u5g"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 200.0,
+          "depth": 38.0,
+          "height": 20.2
+        },
+        "weight_kg": 0.122,
+        "form_factor": "Desktop stand, wall, window mount (Included)"
+      }
+    },
+    "U5G-Max-Outdoor-US": {
+      "name": "UniFi 5G Max Outdoor",
+      "url": "https://store.ui.com/us/en/products/u5g-max-outdoor"
+    },
+    "U5G-Max-US": {
+      "name": "UniFi 5G Max",
+      "url": "https://store.ui.com/us/en/products/u5g-max"
+    },
+    "U5O": {
+      "name": "UAP-Outdoor5",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/235b1693-b45d-411c-acf6-b610c8a5d315/changelog"
+    },
+    "U6+": {
+      "name": "Access Point U6 Plus",
+      "url": "https://store.ui.com/us/en/products/u6-plus",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u6+"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 160.0,
+          "height": 33.0
+        },
+        "weight_kg": 0.338,
+        "max_power_w": 9.0,
+        "form_factor": "Compact"
+      }
+    },
+    "U6-Enterprise": {
+      "name": "Access Point U6 Enterprise",
+      "url": "https://store.ui.com/us/en/products/u6-enterprise",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/u6-enterprise_ds.pdf",
+        "guide": "https://dl.ubnt.com/qig/u6-enterprise"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 220.0,
+          "height": 48.0
+        },
+        "weight_kg": 1.1,
+        "max_power_w": 22.0,
+        "form_factor": "Ceiling, Wall Mount"
+      }
+    },
+    "U6-Enterprise-IW": {
+      "name": "Access Point U6 Enterprise In-Wall",
+      "url": "https://store.ui.com/us/en/products/u6-enterprise-iw",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u6-enterprise-iw"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 159.7,
+          "depth": 156.7,
+          "height": 33.8
+        },
+        "weight_kg": 0.884,
+        "max_power_w": 21.0,
+        "form_factor": "Wall Mount"
+      }
+    },
+    "U6-IW": {
+      "name": "Access Point U6 In-Wall",
+      "url": "https://store.ui.com/us/en/products/u6-iw",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u6-iw"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 139.7,
+          "depth": 96.0,
+          "height": 31.2
+        },
+        "weight_kg": 0.46,
+        "max_power_w": 13.0,
+        "form_factor": "Wall Mount"
+      }
+    },
+    "U6-Mesh": {
+      "name": "Access Point U6 Mesh",
+      "url": "https://store.ui.com/us/en/products/u6-mesh",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/u6-mesh_ds",
+        "guide": "https://dl.ui.com/qig/u6-mesh"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 48.5,
+          "height": 159.5
+        },
+        "weight_kg": 0.4,
+        "max_power_w": 13.0,
+        "form_factor": "Tabletop, Wall, and Pole Mount"
+      }
+    },
+    "U6-Mesh-Pro": {
+      "name": "Access Point U6 Mesh Pro",
+      "url": "https://store.ui.com/us/en/products/u6-mesh-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/u6-mesh-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 343.2,
+          "depth": 181.2,
+          "height": 60.2
+        },
+        "weight_kg": 0.819,
+        "max_power_w": 9.0,
+        "form_factor": "Wall, Pole Mount"
+      }
+    },
+    "U6-Pro": {
+      "name": "Access Point U6 Pro",
+      "url": "https://store.ui.com/us/en/products/u6-pro",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/u6-pro_ds.pdf",
+        "guide": "https://dl.ui.com/qig/u6-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 197.0,
+          "height": 35.0
+        },
+        "weight_kg": 0.58,
+        "max_power_w": 13.0,
+        "form_factor": "Ceiling, Wall Mount"
+      }
+    },
+    "U6ENT": {
+      "name": "Access Point U6 Enterprise",
+      "url": "https://store.ui.com/us/en/products/u6-enterprise",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/u6-enterprise_ds.pdf",
+        "guide": "https://dl.ubnt.com/qig/u6-enterprise"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 220.0,
+          "height": 48.0
+        },
+        "weight_kg": 1.1,
+        "max_power_w": 22.0,
+        "form_factor": "Ceiling, Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/53dba281-bb41-4481-892b-c2786b0c0434/changelog"
+    },
+    "U6ENTIW": {
+      "name": "Access Point U6 Enterprise In-Wall",
+      "url": "https://store.ui.com/us/en/products/u6-enterprise-iw",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u6-enterprise-iw"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 159.7,
+          "depth": 156.7,
+          "height": 33.8
+        },
+        "weight_kg": 0.884,
+        "max_power_w": 21.0,
+        "form_factor": "Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/7bcbd19b-8979-4719-8a08-e7381a87992b/changelog"
+    },
+    "U6EXT": {
+      "name": "U6-Extender",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/cf580af7-d60c-4df3-885b-ba3285cd31ff/changelog"
+    },
+    "U6IW": {
+      "name": "Access Point U6 In-Wall",
+      "url": "https://store.ui.com/us/en/products/u6-iw",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u6-iw"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 139.7,
+          "depth": 96.0,
+          "height": 31.2
+        },
+        "weight_kg": 0.46,
+        "max_power_w": 13.0,
+        "form_factor": "Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b54c5425-5d7c-4502-9c4d-c52b1b4ee5af/changelog"
+    },
+    "U6M": {
+      "name": "Access Point U6 Mesh",
+      "url": "https://store.ui.com/us/en/products/u6-mesh",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/u6-mesh_ds",
+        "guide": "https://dl.ui.com/qig/u6-mesh"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 48.5,
+          "height": 159.5
+        },
+        "weight_kg": 0.4,
+        "max_power_w": 13.0,
+        "form_factor": "Tabletop, Wall, and Pole Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b5a48f2c-595a-4938-a0c9-f3b4205ee975/changelog"
+    },
+    "U6MP": {
+      "name": "Access Point U6 Mesh Pro",
+      "url": "https://store.ui.com/us/en/products/u6-mesh-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/u6-mesh-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 343.2,
+          "depth": 181.2,
+          "height": 60.2
+        },
+        "weight_kg": 0.819,
+        "max_power_w": 9.0,
+        "form_factor": "Wall, Pole Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/40d2aed4-6edf-4672-88f8-880d7ad8911e/changelog"
+    },
+    "U7-IW": {
+      "name": "Access Point U7 In-Wall",
+      "url": "https://store.ui.com/us/en/products/u7-iw",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-iw"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 137.0,
+          "depth": 98.7,
+          "height": 30.2
+        },
+        "weight_kg": 0.4,
+        "max_power_w": 13.0,
+        "form_factor": "Wall Mount"
+      }
+    },
+    "U7-Industrial": {
+      "name": "Access Point U7 Industrial",
+      "url": "https://store.ui.com/us/en/products/u7-industrial",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-industrial"
+      },
+      "specs": {
+        "weight_kg": 0.577,
+        "max_power_w": 13.0,
+        "form_factor": "Wall, Pole Mount"
+      }
+    },
+    "U7-LR": {
+      "name": "Access Point U7 Long-Range",
+      "url": "https://store.ui.com/us/en/products/u7-lr",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-lr"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 175.7,
+          "height": 43.0
+        },
+        "weight_kg": 0.448,
+        "max_power_w": 14.0,
+        "form_factor": "Compact"
+      }
+    },
+    "U7-Lite": {
+      "name": "Access Point U7 Lite",
+      "url": "https://store.ui.com/us/en/products/u7-lite",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-lite"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 171.5,
+          "height": 33.0
+        },
+        "weight_kg": 0.313,
+        "max_power_w": 13.0,
+        "form_factor": "Compact"
+      }
+    },
+    "U7-Mesh": {
+      "name": "Access Point U7 Mesh",
+      "url": "https://store.ui.com/us/en/products/u7-mesh",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-mesh"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 48.5,
+          "height": 159.5
+        },
+        "weight_kg": 0.313,
+        "max_power_w": 13.0,
+        "form_factor": "Wall, Pole Mount, Table Stand"
+      }
+    },
+    "U7-Mesh-Wall-US": {
+      "name": "Access Point U7 Mesh Wall",
+      "url": "https://store.ui.com/us/en/products/u7-mesh-wall-us",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-mesh-wall-us"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 169.7,
+          "depth": 112.2,
+          "height": 32.2
+        },
+        "weight_kg": 0.29,
+        "max_power_w": 13.0,
+        "form_factor": "Wall Mount"
+      }
+    },
+    "U7-Outdoor": {
+      "name": "Access Point U7 Outdoor",
+      "url": "https://store.ui.com/us/en/products/u7-outdoor",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-outdoor"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 170.0,
+          "depth": 208.0,
+          "height": 54.5
+        },
+        "weight_kg": 1.2,
+        "max_power_w": 19.0,
+        "form_factor": "Wall, Pole Mount"
+      }
+    },
+    "U7-Pro": {
+      "name": "Access Point U7 Pro",
+      "url": "https://store.ui.com/us/en/products/u7-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 206.0,
+          "height": 46.0
+        },
+        "weight_kg": 0.68,
+        "max_power_w": 21.0,
+        "form_factor": "Ceiling, Wall Mount"
+      }
+    },
+    "U7-Pro-Max": {
+      "name": "Access Point U7 Pro Max",
+      "url": "https://store.ui.com/us/en/products/u7-pro-max",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro-max"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 206.0,
+          "height": 46.0
+        },
+        "weight_kg": 0.68,
+        "max_power_w": 25.0,
+        "form_factor": "Ceiling, Wall Mount"
+      }
+    },
+    "U7-Pro-Outdoor-US": {
+      "name": "Access Point U7 Pro Outdoor",
+      "url": "https://store.ui.com/us/en/products/u7-pro-outdoor-us",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro-outdoor"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 170.0,
+          "depth": 208.0,
+          "height": 66.5
+        },
+        "weight_kg": 1.2,
+        "max_power_w": 21.0,
+        "form_factor": "Wall, Pole Mount"
+      }
+    },
+    "U7-Pro-Wall": {
+      "name": "Access Point U7 Pro Wall",
+      "url": "https://store.ui.com/us/en/products/u7-pro-wall",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro-wall"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 150.0,
+          "depth": 103.0,
+          "height": 36.0
+        },
+        "weight_kg": 0.58,
+        "max_power_w": 22.0,
+        "form_factor": "Wall Mount"
+      }
+    },
+    "U7-Pro-XG": {
+      "name": "Access Point U7 Pro XG",
+      "url": "https://store.ui.com/us/en/products/u7-pro-xg",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u7-pro-xg/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 206.0,
+          "height": 32.5
+        },
+        "weight_kg": 0.75,
+        "max_power_w": 22.0,
+        "form_factor": "Ceiling, Wall Mount"
+      }
+    },
+    "U7-Pro-XG-Wall": {
+      "name": "Access Point U7 Pro XG Wall",
+      "url": "https://store.ui.com/us/en/products/u7-pro-xg-wall",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro-xg-wall"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 155.0,
+          "depth": 108.0,
+          "height": 33.5
+        },
+        "weight_kg": 0.505,
+        "max_power_w": 22.0,
+        "form_factor": "Wall Mount"
+      }
+    },
+    "U7-Pro-XGS": {
+      "name": "Access Point U7 Pro XGS",
+      "url": "https://store.ui.com/us/en/products/u7-pro-xgs",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u7-pro-xgs/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 215.0,
+          "height": 32.5
+        },
+        "weight_kg": 0.8,
+        "max_power_w": 29.0,
+        "form_factor": "Ceiling, Wall Mount"
+      }
+    },
+    "U7EDU": {
+      "name": "Access Point U7 Lite",
+      "url": "https://store.ui.com/us/en/products/u7-lite",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-lite"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 171.5,
+          "height": 33.0
+        },
+        "weight_kg": 0.313,
+        "max_power_w": 13.0,
+        "form_factor": "Compact"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/eff48bc4-6824-46a4-b700-ae6d7d402949/changelog"
+    },
+    "U7HD": {
+      "name": "UAP-HD",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/20124be7-84e0-4e5c-8ec5-c6397a80c06a/changelog"
+    },
+    "U7IW": {
+      "name": "Access Point U7 In-Wall",
+      "url": "https://store.ui.com/us/en/products/u7-iw",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-iw"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 137.0,
+          "depth": 98.7,
+          "height": 30.2
+        },
+        "weight_kg": 0.4,
+        "max_power_w": 13.0,
+        "form_factor": "Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e8329e61-c3c2-449f-bf91-4d45da028b8c/changelog"
+    },
+    "U7IWP": {
+      "name": "Access Point U7 Pro Wall",
+      "url": "https://store.ui.com/us/en/products/u7-pro-wall",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro-wall"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 150.0,
+          "depth": 103.0,
+          "height": 36.0
+        },
+        "weight_kg": 0.58,
+        "max_power_w": 22.0,
+        "form_factor": "Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/97f2e8ac-4896-455f-9c83-be0cbaef38c9/changelog"
+    },
+    "U7LR": {
+      "name": "Access Point U7 Long-Range",
+      "url": "https://store.ui.com/us/en/products/u7-lr",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-lr"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 175.7,
+          "height": 43.0
+        },
+        "weight_kg": 0.448,
+        "max_power_w": 14.0,
+        "form_factor": "Compact"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/ba2d5b45-dd0a-4075-bcd5-7befa6e14399/changelog"
+    },
+    "U7LT": {
+      "name": "Access Point U6 Plus",
+      "url": "https://store.ui.com/us/en/products/u6-plus",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u6+"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 160.0,
+          "height": 33.0
+        },
+        "weight_kg": 0.338,
+        "max_power_w": 9.0,
+        "form_factor": "Compact"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f547b5e0-5951-46f5-bde8-21c4e792965a/changelog"
+    },
+    "U7MP": {
+      "name": "Access Point U7 Pro Max",
+      "url": "https://store.ui.com/us/en/products/u7-pro-max",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro-max"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 206.0,
+          "height": 46.0
+        },
+        "weight_kg": 0.68,
+        "max_power_w": 25.0,
+        "form_factor": "Ceiling, Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/18e7f970-2f2d-4945-b3c8-6ec0bf37c19f/changelog"
+    },
+    "U7MSH": {
+      "name": "Access Point U7 Mesh",
+      "url": "https://store.ui.com/us/en/products/u7-mesh",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-mesh"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 48.5,
+          "height": 159.5
+        },
+        "weight_kg": 0.313,
+        "max_power_w": 13.0,
+        "form_factor": "Wall, Pole Mount, Table Stand"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/6fbd6ac5-a433-4dd4-901a-c153aca259e5/changelog"
+    },
+    "U7NHD": {
+      "name": "UAP-nanoHD",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b9cdd3eb-4ab3-4c0b-bd32-1b5057714902/changelog"
+    },
+    "U7P": {
+      "name": "Access Point U6 Pro",
+      "url": "https://store.ui.com/us/en/products/u6-pro",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/u6-pro_ds.pdf",
+        "guide": "https://dl.ui.com/qig/u6-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 197.0,
+          "height": 35.0
+        },
+        "weight_kg": 0.58,
+        "max_power_w": 13.0,
+        "form_factor": "Ceiling, Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/62a146a0-d8dd-4161-a291-a74fd562b9ce/changelog"
+    },
+    "U7PG2": {
+      "name": "Access Point U7 Pro XG",
+      "url": "https://store.ui.com/us/en/products/u7-pro-xg",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u7-pro-xg/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 206.0,
+          "height": 32.5
+        },
+        "weight_kg": 0.75,
+        "max_power_w": 22.0,
+        "form_factor": "Ceiling, Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/5464c424-a775-4715-8bbc-d84602f55445/changelog"
+    },
+    "U7PIW": {
+      "name": "Access Point U7 Pro XG Wall",
+      "url": "https://store.ui.com/us/en/products/u7-pro-xg-wall",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro-xg-wall"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 155.0,
+          "depth": 108.0,
+          "height": 33.5
+        },
+        "weight_kg": 0.505,
+        "max_power_w": 22.0,
+        "form_factor": "Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/ce08c02d-d967-433a-9405-995b7e14cc23/changelog"
+    },
+    "U7PRO": {
+      "name": "Access Point U7 Pro",
+      "url": "https://store.ui.com/us/en/products/u7-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 206.0,
+          "height": 46.0
+        },
+        "weight_kg": 0.68,
+        "max_power_w": 21.0,
+        "form_factor": "Ceiling, Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/90f8cdba-b584-4ef2-9bda-1693cb902e0d/changelog"
+    },
+    "U7PROMAX": {
+      "name": "Access Point U7 Pro XGS",
+      "url": "https://store.ui.com/us/en/products/u7-pro-xgs",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u7-pro-xgs/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 215.0,
+          "height": 32.5
+        },
+        "weight_kg": 0.8,
+        "max_power_w": 29.0,
+        "form_factor": "Ceiling, Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/963daa83-344e-4dd2-b3b3-ff7ee6049d1a/changelog"
+    },
+    "U7SHD": {
+      "name": "UAP-SHD",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/589b4cf6-d20e-40f4-9e6b-1e7212de27b1/changelog"
+    },
+    "U7UKU": {
+      "name": "Swiss Army Knife",
+      "url": "https://store.ui.com/us/en/products/uk-ultra",
+      "docs": {
+        "guide": "https://ui.com/qig/uk-ultra"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 137.0,
+          "depth": 84.0,
+          "height": 34.0
+        },
+        "weight_kg": 0.173,
+        "max_power_w": 8.0,
+        "form_factor": "Ceiling, Wall, Pole, Table Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/861f05b8-2de4-4bf7-8352-c33eae32f694/changelog"
+    },
+    "UACC-Flex-Utility-Pro": {
+      "name": "Flex Utility Pro",
+      "url": "https://store.ui.com/us/en/products/uacc-flex-utility-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/uacc-flex-utility-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 350.0,
+          "depth": 220.0,
+          "height": 89.0
+        },
+        "weight_kg": 1.6
+      }
+    },
+    "UACCEA03": {
+      "name": "UACCEA03",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b19db03f-6ee1-44bb-85c9-73ab67d3e0fa/changelog"
+    },
+    "UACCMPOEAF": {
+      "name": "U-PoE-AF",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/4ff2cf20-8ac4-453e-8114-033a8f76e404/changelog"
+    },
+    "UAE6": {
+      "name": "Access Point E7",
+      "url": "https://store.ui.com/us/en/products/e7",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/e7/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 250.0,
+          "depth": 250.0,
+          "height": 43.5
+        },
+        "weight_kg": 1.8,
+        "max_power_w": 43.0,
+        "form_factor": "Ceiling, Wall, VESA Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8b656422-f079-4c53-9022-f7fc6566e789/changelog"
+    },
+    "UAIW6": {
+      "name": "Access Point U7 In-Wall",
+      "url": "https://store.ui.com/us/en/products/u7-iw",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-iw"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 137.0,
+          "depth": 98.7,
+          "height": 30.2
+        },
+        "weight_kg": 0.4,
+        "max_power_w": 13.0,
+        "form_factor": "Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f89c5f66-c37e-431d-b109-e545865359fe/changelog"
+    },
+    "UAL6": {
+      "name": "Access Point U7 Pro",
+      "url": "https://store.ui.com/us/en/products/u7-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 206.0,
+          "height": 46.0
+        },
+        "weight_kg": 0.68,
+        "max_power_w": 21.0,
+        "form_factor": "Ceiling, Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f82b528a-5f3b-41d6-9d5a-48a547c28f99/changelog"
+    },
+    "UALR6": {
+      "name": "Access Point U7 Long-Range",
+      "url": "https://store.ui.com/us/en/products/u7-lr",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-lr"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 175.7,
+          "height": 43.0
+        },
+        "weight_kg": 0.448,
+        "max_power_w": 14.0,
+        "form_factor": "Compact"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f0ad755c-79e5-4237-8f0d-ce70300899c6/changelog"
+    },
+    "UALR6v2": {
+      "name": "Access Point U7 Long-Range",
+      "url": "https://store.ui.com/us/en/products/u7-lr",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-lr"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 175.7,
+          "height": 43.0
+        },
+        "weight_kg": 0.448,
+        "max_power_w": 14.0,
+        "form_factor": "Compact"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/d55e8944-816a-466d-aab7-722815fce170/changelog"
+    },
+    "UALRPL6": {
+      "name": "Access Point U7 Pro XGS",
+      "url": "https://store.ui.com/us/en/products/u7-pro-xgs",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u7-pro-xgs/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 215.0,
+          "height": 32.5
+        },
+        "weight_kg": 0.8,
+        "max_power_w": 29.0,
+        "form_factor": "Ceiling, Wall Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/51bd2f90-50d7-44db-b5ff-5e4e9bbdff99/changelog"
+    },
+    "UAM6": {
+      "name": "Access Point U7 Mesh",
+      "url": "https://store.ui.com/us/en/products/u7-mesh",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-mesh"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 48.5,
+          "height": 159.5
+        },
+        "weight_kg": 0.313,
+        "max_power_w": 13.0,
+        "form_factor": "Wall, Pole Mount, Table Stand"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/82d42fc3-772c-4379-9763-0208066b2c15/changelog"
+    },
+    "UAP-AC-M": {
+      "name": "Access Point AC Mesh",
+      "url": "https://store.ui.com/us/en/products/uap-ac-mesh",
+      "docs": {
+        "datasheet": "https://www.ui.com/downloads/datasheets/unifi/UniFi_AC_Mesh_DS.pdf",
+        "guide": "https://dl.ui.com/qig/uap-ac-m/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 353.0,
+          "depth": 46.0,
+          "height": 34.4
+        },
+        "weight_kg": 0.152,
+        "max_power_w": 8.5,
+        "form_factor": "Wall, Pole Mount"
+      }
+    },
+    "UAP-AC-PRO": {
+      "name": "Access Point AC Pro",
+      "url": "https://store.ui.com/us/en/products/uap-ac-pro",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/uap-ac-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 196.7,
+          "height": 35.0
+        },
+        "weight_kg": 0.35,
+        "max_power_w": 9.0,
+        "form_factor": "Ceiling, Wall Mount"
+      }
+    },
+    "UAP6MP": {
+      "name": "Access Point U6 Mesh Pro",
+      "url": "https://store.ui.com/us/en/products/u6-mesh-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/u6-mesh-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 343.2,
+          "depth": 181.2,
+          "height": 60.2
+        },
+        "weight_kg": 0.819,
+        "max_power_w": 9.0,
+        "form_factor": "Wall, Pole Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/7063ccd6-22c1-496e-aa51-ee4e0ed6b03e/changelog"
+    },
+    "UAPA693": {
+      "name": "Access Point U7 Lite",
+      "url": "https://store.ui.com/us/en/products/u7-lite",
+      "docs": {
+        "guide": "https://ui.com/qig/u7-lite"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 171.5,
+          "height": 33.0
+        },
+        "weight_kg": 0.313,
+        "max_power_w": 13.0,
+        "form_factor": "Compact"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e9ebb9f1-8c90-46e3-9e84-3b9e85e7b50b/changelog"
+    },
+    "UAPA697": {
+      "name": "UAPA697",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8f6fc7e9-303d-40cc-bdf5-66015883f784/changelog"
+    },
+    "UAPA698": {
+      "name": "UAPA698",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/4be75606-f2ec-4e67-b115-0314f5b17911/changelog"
+    },
+    "UAPA699": {
+      "name": "UAPA699",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/dba3a635-7a29-42cd-a5a4-01cea6889a7c/changelog"
+    },
+    "UAPA69E": {
+      "name": "UAPA69E",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/fffb3e60-1835-439b-9565-fd45b85637df/changelog"
+    },
+    "UAPA6A4": {
+      "name": "UAPA6A4",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/c4517edf-13d1-4bed-9e2e-7f7346026631/changelog"
+    },
+    "UAPA6A5": {
+      "name": "UAPA6A5",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/33c8c272-d1c0-4e49-9209-c831c1050a9c/changelog"
+    },
+    "UAPA6A6": {
+      "name": "UAPA6A6",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/454e2ac6-2cb2-4639-b9c1-d660d3e43b04/changelog"
+    },
+    "UAPA6A9": {
+      "name": "UAPA6A9",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/94707856-9545-435a-8b4d-a1f404d8c15f/changelog"
+    },
+    "UAPA6AB": {
+      "name": "UAPA6AB",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e406f494-1ce3-4778-a110-90a914570893/changelog"
+    },
+    "UAPA6AC": {
+      "name": "UAPA6AC",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8e362c4a-7afd-4a16-8f9e-b217e87157f3/changelog"
+    },
+    "UAPA6AE": {
+      "name": "UAPA6AE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f28cede3-a72f-419d-a4dd-ad7cefabd66c/changelog"
+    },
+    "UAPA6AF": {
+      "name": "UAPA6AF",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/1ba33c85-81ae-474d-8d6b-017924b23794/changelog"
+    },
+    "UAPA6B0": {
+      "name": "UAPA6B0",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/74ca5a76-584a-4981-afa9-c5e915855d25/changelog"
+    },
+    "UAPA6B1": {
+      "name": "UAPA6B1",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8141efb8-4b90-4003-814b-ddacc2301e88/changelog"
+    },
+    "UAPA6B3": {
+      "name": "UAPA6B3",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/a0156589-5d77-42eb-afa3-4c1942b8c811/changelog"
+    },
+    "UAPA6BA": {
+      "name": "UAPA6BA",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8b6c405d-0711-4e55-9317-4fe08781cca1/changelog"
+    },
+    "UAPA6BC": {
+      "name": "UAPA6BC",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/61ef6720-c849-4b3d-9ab6-278fb4c307b8/changelog"
+    },
+    "UAPA6BE": {
+      "name": "UAPA6BE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/fca9a5bd-164e-421d-afec-e115511e2164/changelog"
+    },
+    "UAPA6BF": {
+      "name": "UAPA6BF",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/ac0211f4-6479-4e76-aaba-b43d27164cd2/changelog"
+    },
+    "UAPEA07": {
+      "name": "UAPEA07",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/51f109ca-b06f-4b4a-9c6f-632ea18f27c9/changelog"
+    },
+    "UAPL6": {
+      "name": "Access Point U6 Plus",
+      "url": "https://store.ui.com/us/en/products/u6-plus",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/u6+"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 160.0,
+          "height": 33.0
+        },
+        "weight_kg": 0.338,
+        "max_power_w": 9.0,
+        "form_factor": "Compact"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f5667cfd-cef6-4796-820b-b72d6848a00c/changelog"
+    },
+    "UAVAA06": {
+      "name": "UAVAA06",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8ccf17cd-b5b6-4543-8c43-3540ee72e748/changelog"
+    },
+    "UBB": {
+      "name": "Building-to-Building Bridge",
+      "url": "https://store.ui.com/us/en/products/ubb",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/ubb/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 140.0,
+          "height": 90.0
+        },
+        "weight_kg": 0.376,
+        "max_power_w": 11.0
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/4ff53502-3e19-41cb-9871-2d14f4e7880c/changelog"
+    },
+    "UBB-XG": {
+      "name": "Building-to-Building Bridge XG",
+      "url": "https://store.ui.com/us/en/products/ubb-xg",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/ubb-xg"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 191.8,
+          "height": 59.0
+        },
+        "weight_kg": 1.7,
+        "max_power_w": 29.0
+      }
+    },
+    "UBBXG": {
+      "name": "Building-to-Building Bridge XG",
+      "url": "https://store.ui.com/us/en/products/ubb-xg",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/ubb-xg"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 191.8,
+          "height": 59.0
+        },
+        "weight_kg": 1.7,
+        "max_power_w": 29.0
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/69bcb4dc-0d4a-481d-9e8b-bd0ad23c08bb/changelog"
+    },
+    "UC-Cast-Lite": {
+      "name": "Display Cast Lite",
+      "url": "https://store.ui.com/us/en/products/uc-cast-lite",
+      "docs": {
+        "guide": "https://ui.com/qig/uc-cast-lite"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 90.0,
+          "depth": 52.0,
+          "height": 31.0
+        },
+        "weight_kg": 0.16,
+        "max_power_w": 5.0
+      }
+    },
+    "UC-Cast-Pro": {
+      "name": "Display Cast Pro",
+      "url": "https://store.ui.com/us/en/products/uc-cast-pro",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/uc-cast-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 123.0,
+          "depth": 52.0,
+          "height": 31.0
+        },
+        "weight_kg": 0.24
+      }
+    },
+    "UC-EV-Station-Lite": {
+      "name": "EV Station Lite",
+      "url": "https://store.ui.com/us/en/products/uc-ev-station-lite",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/uc-ev-station-lite/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 254.7,
+          "depth": 192.7,
+          "height": 85.0
+        },
+        "weight_kg": 5.9,
+        "form_factor": "Wall Mount or Stand"
+      }
+    },
+    "UC-EV-Station-Pro": {
+      "name": "EV Station Pro",
+      "url": "https://store.ui.com/us/en/products/uc-ev-station-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/uc-ev-station-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 280.0,
+          "depth": 178.0,
+          "height": 143.0
+        },
+        "weight_kg": 8.1,
+        "form_factor": "Wall Mount or Stand"
+      }
+    },
+    "UCG-Fiber": {
+      "name": "Cloud Gateway Fiber",
+      "url": "https://store.ui.com/us/en/products/ucg-fiber"
+    },
+    "UCG-Industrial": {
+      "name": "Cloud Gateway Industrial",
+      "url": "https://store.ui.com/us/en/products/ucg-industrial",
+      "docs": {
+        "guide": "https://ui.com/qig/ucg-industrial"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 307.9,
+          "depth": 203.5,
+          "height": 43.7
+        },
+        "max_power_w": 28.0,
+        "form_factor": "Wall-mounted\nCompact desktop (Table stand included)\nRack mount (Accessory sold separately)"
+      }
+    },
+    "UCG-Max": {
+      "name": "Cloud Gateway Max",
+      "url": "https://store.ui.com/us/en/products/ucg-max"
+    },
+    "UCG-Max-NS": {
+      "name": "Cloud Gateway Max NS",
+      "url": "https://store.ui.com/us/en/products/ucg-max-ns"
+    },
+    "UCG-Ultra": {
+      "name": "Cloud Gateway Ultra",
+      "url": "https://store.ui.com/us/en/products/ucg-ultra",
+      "docs": {
+        "guide": "https://ui.com/qig/ucg-ultra"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 141.8,
+          "depth": 127.6,
+          "height": 30.0
+        },
+        "max_power_w": 6.2,
+        "form_factor": "Compact desktop"
+      }
+    },
+    "UCGF": {
+      "name": "Cloud Gateway Fiber",
+      "url": "https://store.ui.com/us/en/products/ucg-fiber"
+    },
+    "UCI": {
+      "name": "UCI",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/df8460ea-ab39-46a8-82da-f3846ef2200d/changelog"
+    },
+    "UCK": {
+      "name": "UCK",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/90de918c-c669-4aaf-bb92-bbcd0b900a6d/changelog"
+    },
+    "UCKG2": {
+      "name": "UCK-G2",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/497a807b-27ef-489f-9e44-a3358a5eb83d/changelog"
+    },
+    "UCKP": {
+      "name": "UCK-G2-Plus",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/9cd52bd9-9961-49a1-954c-28b48aaacf03/changelog"
+    },
+    "UCXG": {
+      "name": "CK-Enterprise",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/9ad0aa1a-1a8c-4618-8d49-e0c5e16b31a7/changelog"
+    },
+    "UDB": {
+      "name": "UniFi Device Bridge",
+      "url": "https://store.ui.com/us/en/products/udb",
+      "docs": {
+        "guide": "https://ui.com/qig/udb"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 130.0,
+          "depth": 55.0,
+          "height": 34.0
+        },
+        "weight_kg": 0.2,
+        "max_power_w": 25.0,
+        "form_factor": "Wall (Included)"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/34560327-e074-4120-98df-90b3d9a29e3f/changelog"
+    },
+    "UDB-IoT": {
+      "name": "Device Bridge IoT",
+      "url": "https://store.ui.com/us/en/products/udb-iot",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/udb-iot"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 63.0,
+          "depth": 44.5,
+          "height": 25.5
+        },
+        "weight_kg": 0.045,
+        "max_power_w": 2.3,
+        "form_factor": "Ultra-Compact"
+      }
+    },
+    "UDB-Pro": {
+      "name": "Device Bridge Pro",
+      "url": "https://store.ui.com/us/en/products/udb-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/udb-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 189.5,
+          "height": 64.3
+        },
+        "weight_kg": 0.431,
+        "max_power_w": 9.0,
+        "form_factor": "Pole (Included)"
+      }
+    },
+    "UDB-Pro-Sector": {
+      "name": "Device Bridge Pro Sector",
+      "url": "https://store.ui.com/us/en/products/udb-pro-sector",
+      "docs": {
+        "guide": "https://ui.com/qig/udb-pro-sector"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 360.9,
+          "depth": 129.6,
+          "height": 71.4
+        },
+        "weight_kg": 0.782,
+        "max_power_w": 6.0
+      }
+    },
+    "UDB-Switch": {
+      "name": "Device Bridge Switch",
+      "url": "https://store.ui.com/us/en/products/udb-switch",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/udb-switch"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 212.9,
+          "depth": 113.0,
+          "height": 32.5
+        },
+        "weight_kg": 0.548,
+        "max_power_w": 25.0
+      }
+    },
+    "UDBA69F": {
+      "name": "UDBA69F",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b2b5a075-f4a1-4900-a30f-92dbc69222e4/changelog"
+    },
+    "UDBE802": {
+      "name": "Device Bridge Pro Sector",
+      "url": "https://store.ui.com/us/en/products/udb-pro-sector",
+      "docs": {
+        "guide": "https://ui.com/qig/udb-pro-sector"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 360.9,
+          "depth": 129.6,
+          "height": 71.4
+        },
+        "weight_kg": 0.782,
+        "max_power_w": 6.0
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/338e95ad-7793-4d2e-9937-a0d04280f217/changelog"
+    },
+    "UDM": {
+      "name": "UDM",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/56d2948a-d5a0-4f9f-af53-bc4a7c492fa2/changelog"
+    },
+    "UDM-Beast": {
+      "name": "Dream Machine Beast",
+      "url": "https://store.ui.com/us/en/products/udm-beast",
+      "docs": {
+        "guide": "https://ui.com/qig/udm-beast"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 325.0
+        },
+        "max_power_w": 100.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "UDM-Pro": {
+      "name": "Dream Machine Pro",
+      "url": "https://store.ui.com/us/en/products/udm-pro",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/udm-pro.pdf",
+        "guide": "https://dl.ui.com/qig/udm-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 285.6
+        },
+        "max_power_w": 33.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "UDM-Pro-Max": {
+      "name": "Dream Machine Pro Max",
+      "url": "https://store.ui.com/us/en/products/udm-pro-max",
+      "docs": {
+        "guide": "https://ui.com/qig/udm-pro-max"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 285.6
+        },
+        "max_power_w": 60.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "UDM-SE": {
+      "name": "Dream Machine Special Edition",
+      "url": "https://store.ui.com/us/en/products/udm-se",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/udm_se_ds.pdf",
+        "guide": "https://dl.ui.com/qig/udm-se"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 285.6
+        },
+        "max_power_w": 50.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "UDMA69B": {
+      "name": "Dream Machine Pro Max",
+      "url": "https://store.ui.com/us/en/products/udm-pro-max",
+      "docs": {
+        "guide": "https://ui.com/qig/udm-pro-max"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 285.6
+        },
+        "max_power_w": 60.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/ff277777-5499-49e0-bcb5-5fc0ee8eedea/changelog"
+    },
+    "UDMA6A8": {
+      "name": "Cloud Gateway Fiber",
+      "url": "https://store.ui.com/us/en/products/ucg-fiber"
+    },
+    "UDMB": {
+      "name": "Dream Machine Special Edition",
+      "url": "https://store.ui.com/us/en/products/udm-se",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/udm_se_ds.pdf",
+        "guide": "https://dl.ui.com/qig/udm-se"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 285.6
+        },
+        "max_power_w": 50.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b57988dd-8871-42c5-9937-159b12f4317c/changelog"
+    },
+    "UDMPRO": {
+      "name": "Dream Machine Pro",
+      "url": "https://store.ui.com/us/en/products/udm-pro",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/udm-pro.pdf",
+        "guide": "https://dl.ui.com/qig/udm-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 285.6
+        },
+        "max_power_w": 33.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/0eecacb0-ab4a-46de-b577-5fe8d21831db/changelog"
+    },
+    "UDR-5G-Max": {
+      "name": "Dream Router 5G Max",
+      "url": "https://store.ui.com/us/en/products/udr-5g-max",
+      "docs": {
+        "guide": "https://ui.com/qig/udr-5g-max"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 110.0,
+          "depth": 110.0,
+          "height": 250.0
+        },
+        "max_power_w": 34.5,
+        "form_factor": "Desktop"
+      }
+    },
+    "UDR7": {
+      "name": "Dream Router 7",
+      "url": "https://store.ui.com/us/en/products/udr7",
+      "docs": {
+        "guide": "https://ui.com/qig/udr7"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "diameter": 110.0,
+          "height": 184.1
+        },
+        "max_power_w": 26.0,
+        "form_factor": "Compact desktop"
+      }
+    },
+    "UFLHD": {
+      "name": "UAP-FlexHD",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/d072188c-89d3-4f04-badc-1228d4250647/changelog"
+    },
+    "UGW3": {
+      "name": "USG",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/803dc567-1c67-45db-b68c-8dfa10145a8f/changelog"
+    },
+    "UGW4": {
+      "name": "USG-Pro-4",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b5444204-2e73-414f-a4f0-98fec667a853/changelog"
+    },
+    "UGWXG": {
+      "name": "USG-XG-8",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e19d3986-ce9d-4c84-a7d7-06d920a5c76a/changelog"
+    },
+    "UHDIW": {
+      "name": "UAP-IW-HD",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e7291e30-692d-4f41-86e9-2521db9c29ea/changelog"
+    },
+    "UK-Ultra": {
+      "name": "Swiss Army Knife",
+      "url": "https://store.ui.com/us/en/products/uk-ultra",
+      "docs": {
+        "guide": "https://ui.com/qig/uk-ultra"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 137.0,
+          "depth": 84.0,
+          "height": 34.0
+        },
+        "weight_kg": 0.173,
+        "max_power_w": 8.0,
+        "form_factor": "Ceiling, Wall, Pole, Table Mount"
+      }
+    },
+    "UKPW": {
+      "name": "Swiss Army Knife",
+      "url": "https://store.ui.com/us/en/products/uk-ultra",
+      "docs": {
+        "guide": "https://ui.com/qig/uk-ultra"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 137.0,
+          "depth": 84.0,
+          "height": 34.0
+        },
+        "weight_kg": 0.173,
+        "max_power_w": 8.0,
+        "form_factor": "Ceiling, Wall, Pole, Table Mount"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e0a3482b-b589-44ac-8058-04e6c5a9fcd9/changelog"
+    },
+    "ULTE": {
+      "name": "U-LTE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/348e6514-2b72-4bbb-b8e9-d42e8e714f6d/changelog"
+    },
+    "ULTEPEU": {
+      "name": "U-LTE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/c87b2c39-51ae-46fe-9175-86a01596ef82/changelog"
+    },
+    "ULTEPUS": {
+      "name": "UniFi LTE Backup Pro",
+      "url": "https://store.ui.com/us/en/products/u-lte-backup-pro",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/c9bf555b-b9f0-45a4-ae51-efb14ba0d0ac/changelog"
+    },
+    "UMBBE630": {
+      "name": "UMBBE630",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/cd062fc6-4d9b-4ecd-851b-0ab75f04cf1e/changelog"
+    },
+    "UMBBE631": {
+      "name": "UMBBE631",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/1183617e-79e1-4803-99fc-e878c11fa511/changelog"
+    },
+    "UMBBE633": {
+      "name": "UMBBE633",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b8b47241-6302-4f59-b011-c91671e4261b/changelog"
+    },
+    "UMBBE634": {
+      "name": "UMBBE634",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/1d109994-f211-4ee1-b552-a9773300cf26/changelog"
+    },
+    "UMR-Industrial": {
+      "name": "Mobile Router Industrial",
+      "url": "https://store.ui.com/us/en/products/umr-industrial-us"
+    },
+    "UMR-US": {
+      "name": "UniFi Mobile Router",
+      "url": "https://store.ui.com/us/en/products/umr-us"
+    },
+    "UMR-Ultra-US": {
+      "name": "Mobile Router Ultra",
+      "url": "https://store.ui.com/us/en/products/umr-ultra-us"
+    },
+    "UNAS-2": {
+      "name": "UNAS 2",
+      "url": "https://store.ui.com/us/en/products/unas-2",
+      "docs": {
+        "guide": "https://ui.com/qig/unas-2-b"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 135.0,
+          "depth": 129.0,
+          "height": 223.7
+        },
+        "weight_kg": 1.3,
+        "max_power_w": 60.0,
+        "form_factor": "Desktop"
+      }
+    },
+    "UNAS-4": {
+      "name": "UNAS 4",
+      "url": "https://store.ui.com/us/en/products/unas-4",
+      "docs": {
+        "guide": "https://ui.com/qig/unas-4-w"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 246.0,
+          "depth": 129.0,
+          "height": 224.5
+        },
+        "weight_kg": 2.6,
+        "max_power_w": 90.0,
+        "form_factor": "Desktop"
+      }
+    },
+    "UNAS-Pro": {
+      "name": "UNAS Pro",
+      "url": "https://store.ui.com/us/en/products/unas-pro",
+      "docs": {
+        "guide": "https://ui.com/qig/unas-pro"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 325.0,
+          "height": 87.4
+        },
+        "weight_kg": 9.2,
+        "max_power_w": 160.0,
+        "form_factor": "Rack mount (2U)",
+        "rack_height_u": 2
+      }
+    },
+    "UNAS-Pro-4": {
+      "name": "UNAS Pro 4",
+      "url": "https://store.ui.com/us/en/products/unas-pro-4",
+      "docs": {
+        "guide": "https://ui.com/qig/unas-pro-4"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 400.0,
+          "height": 43.7
+        },
+        "weight_kg": 6.7,
+        "max_power_w": 150.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "UNAS-Pro-8": {
+      "name": "UNAS Pro 8",
+      "url": "https://store.ui.com/us/en/products/unas-pro-8",
+      "docs": {
+        "guide": "https://ui.com/qig/unas-pro-8"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 480.0,
+          "height": 87.4
+        },
+        "weight_kg": 11.5,
+        "max_power_w": 250.0,
+        "form_factor": "Rack mount (2U)",
+        "rack_height_u": 2
+      }
+    },
+    "UP1": {
+      "name": "USP-Plug",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/7a24f789-2e72-4078-b336-81f104a50bba/changelog"
+    },
+    "UP6": {
+      "name": "USP-Strip",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/255982b8-6385-46d5-8e64-c43ca0a0ccd8/changelog"
+    },
+    "UPL-Amp": {
+      "name": "UniFi PowerAmp",
+      "url": "https://store.ui.com/us/en/products/upl-amp",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/upl-amp-b"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 217.0,
+          "depth": 236.8,
+          "height": 63.7
+        },
+        "weight_kg": 2.4,
+        "max_power_w": 17.0,
+        "form_factor": "Compact Desktop"
+      }
+    },
+    "UPL-Port": {
+      "name": "UniFi PoE Audio Port",
+      "url": "https://store.ui.com/us/en/products/upl-port",
+      "docs": {
+        "guide": "https://ui.com/qig/upl-port-w"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 109.0,
+          "depth": 109.0,
+          "height": 40.5
+        },
+        "weight_kg": 0.25,
+        "max_power_w": 10.0,
+        "form_factor": "Compact Desktop"
+      }
+    },
+    "UPS-2U-Pro-US": {
+      "name": "UPS 2U Pro",
+      "url": "https://store.ui.com/us/en/products/ups-2u-pro-us"
+    },
+    "UPS-2U-US": {
+      "name": "UPS 2U",
+      "url": "https://store.ui.com/us/en/products/ups-2u-us"
+    },
+    "UPS-Tower-US": {
+      "name": "UPS Tower",
+      "url": "https://store.ui.com/us/en/products/ups-tower-us",
+      "docs": {
+        "guide": "https://ui.com/qig/ups-tower"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 288.0,
+          "depth": 99.0,
+          "height": 280.5
+        },
+        "weight_kg": 8.17,
+        "form_factor": "Desktop"
+      }
+    },
+    "US16P150": {
+      "name": "Switch 16 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-16-poe",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-16-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 200.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.8,
+        "max_power_w": 60.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/dd7331d6-d2be-464c-8996-e555cf43c269/changelog"
+    },
+    "US24": {
+      "name": "Switch 24",
+      "url": "https://store.ui.com/us/en/products/usw-24",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-24_ds.pdf",
+        "guide": "https://dl.ui.com/qig/usw-24"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 200.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.7,
+        "max_power_w": 25.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/238678f0-f855-4ca5-bed3-686c45648137/changelog"
+    },
+    "US24P250": {
+      "name": "Switch 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-24-poe",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-24-poe",
+        "datasheet": "https://dl.ui.com/ds/usw_poe_ds"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 200.0,
+          "height": 44.0
+        },
+        "weight_kg": 3.0,
+        "max_power_w": 120.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/225469dc-0144-4425-8a4a-8d4ba21540ca/changelog"
+    },
+    "US24P500": {
+      "name": "USW-24-500W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8820f47c-89e7-4779-b13b-874fbcd136d1/changelog"
+    },
+    "US24PL2": {
+      "name": "USW-24-PoE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/7b2a41ed-d5eb-43c3-a072-1f0a888d84f0/changelog"
+    },
+    "US24PRO": {
+      "name": "USW-Pro-24",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f42c5eaf-567a-4a7e-ac0d-d7366a7fcdd9/changelog"
+    },
+    "US24PRO2": {
+      "name": "Switch Pro 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-24-poe",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-pro-24-poe_ds.pdf",
+        "guide": "https://dl.ui.com/qig/usw-pro-24-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 285.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.3,
+        "max_power_w": 450.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/5e3e7dc5-8624-4fc5-9e65-f0c2c05d2ad3/changelog"
+    },
+    "US48": {
+      "name": "Switch 48",
+      "url": "https://store.ui.com/us/en/products/usw-48",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-48_ds.pdf",
+        "guide": "https://dl.ui.com/qig/usw-48"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 285.0,
+          "height": 44.0
+        },
+        "weight_kg": 3.9,
+        "max_power_w": 40.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/387acd13-5238-436a-bab8-23733f3e5228/changelog"
+    },
+    "US48P500": {
+      "name": "Switch 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-48-poe",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-48-poe",
+        "datasheet": "https://dl.ui.com/ds/usw_poe_ds"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 285.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.5,
+        "max_power_w": 240.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/0ff84c54-a0c9-4407-8ff8-caf9289325e5/changelog"
+    },
+    "US48P750": {
+      "name": "USW-48-750W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/0d329114-a480-4db0-a567-d2ab0102b4b0/changelog"
+    },
+    "US48PL2": {
+      "name": "USW-48-PoE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/2491d79e-aac4-481f-ab42-4bb251b56b6d/changelog"
+    },
+    "US48PRO": {
+      "name": "USW-Pro-48",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/c8aa75b9-acb6-4b54-8dc4-c79a8dd91e48/changelog"
+    },
+    "US48PRO2": {
+      "name": "Switch Pro 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-48-poe",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-pro-48-poe_ds.pdf",
+        "guide": "https://dl.ui.com/qig/usw-pro-48-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 400.0,
+          "height": 44.0
+        },
+        "weight_kg": 6.2,
+        "max_power_w": 660.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/4785a874-ca60-40d6-9841-97daac4ab57a/changelog"
+    },
+    "US624P": {
+      "name": "USW-Enterprise-24-PoE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8e27f9dd-2fce-4d3b-a3a5-a6ec238e3f7e/changelog"
+    },
+    "US648P": {
+      "name": "USW-Enterprise-48-PoE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/ae94a3fc-f321-483d-8c5a-a61fe7e39cfa/changelog"
+    },
+    "US68P": {
+      "name": "Switch Enterprise 8 PoE (Vintage)",
+      "url": "https://store.ui.com/us/en/products/usw-enterprise-8-poe",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-enterprise-8-poe_ds",
+        "guide": "https://dl.ui.com/qig/enterprise-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 200.0,
+          "depth": 248.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.4,
+        "max_power_w": 150.0,
+        "form_factor": "Compact desktop"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e92b7aa6-8464-4574-aa6c-00041be88ca2/changelog"
+    },
+    "US6XG150": {
+      "name": "Switch Hi-Capacity Aggregation",
+      "url": "https://store.ui.com/us/en/products/usw-pro-aggregation",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/aggregation-pro",
+        "datasheet": "https://dl.ui.com/ds/usw-pro-aggregation_ds.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.6,
+        "max_power_w": 100.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/11ae5139-ea53-484c-9598-5f45c207dbc7/changelog"
+    },
+    "US8": {
+      "name": "USW-8",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/477dfc9c-8c4a-43a2-8c9d-548d25f5d4c0/changelog"
+    },
+    "US8P150": {
+      "name": "USW-8-150W",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/fa36dc51-3efe-483a-9915-4e54d4e64f6f/changelog"
+    },
+    "US8P60": {
+      "name": "USW-8-PoE",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/a1b26aaa-6fe9-495a-b918-a4d0a20668ba/changelog"
+    },
+    "USAGGPRO": {
+      "name": "Switch Aggregation",
+      "url": "https://store.ui.com/us/en/products/usw-aggregation",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-aggregation"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 120.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.6,
+        "max_power_w": 36.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/1d1223d9-9cc5-42fe-81b4-0ab6d71f2872/changelog"
+    },
+    "USC8": {
+      "name": "Switch Ultra 60W",
+      "url": "https://store.ui.com/us/en/products/usw-ultra-60w",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/cc9eebe3-604d-4bae-b182-1b3f1f0c609f/changelog"
+    },
+    "USC8P450": {
+      "name": "Switch Ultra 210W",
+      "url": "https://store.ui.com/us/en/products/usw-ultra-210w",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/1ff9775a-272c-4c5c-a9ad-34abe26b54f3/changelog"
+    },
+    "USF5P": {
+      "name": "Switch Flex",
+      "url": "https://store.ui.com/us/en/products/usw-flex",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/USW-Flex_DS.pdf",
+        "guide": "https://dl.ui.com/qig/usw-flex"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 122.5,
+          "depth": 107.1,
+          "height": 28.0
+        },
+        "weight_kg": 0.23,
+        "max_power_w": 51.0,
+        "form_factor": "Compact desktop, wall, pole"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/0ac1c794-aef5-43b9-891a-9bd33c1b4aa4/changelog"
+    },
+    "USFXG": {
+      "name": "Switch Pro XG Aggregation",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-aggregation",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-pro-xg-aggregation/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 480.0
+        },
+        "weight_kg": 7.1,
+        "max_power_w": 200.0,
+        "form_factor": "Rack Mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/70e19d47-45b0-44ab-9068-16b63fdf2139/changelog"
+    },
+    "USL16LP": {
+      "name": "Switch Lite 16 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-lite-16-poe",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-lite-16-poe.pdf",
+        "guide": "https://ui.com/qig/usw-lite-16-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 192.0,
+          "depth": 185.0,
+          "height": 44.0
+        },
+        "weight_kg": 1.2,
+        "max_power_w": 60.0,
+        "form_factor": "Compact desktop, wall"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/c8cca51f-1872-4514-9dd1-062c56fcc39c/changelog"
+    },
+    "USL16LPB": {
+      "name": "Switch Pro Max 16",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-16",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-16"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 325.1,
+          "depth": 160.0,
+          "height": 43.7
+        },
+        "weight_kg": 1.95,
+        "max_power_w": 25.0,
+        "form_factor": "Rack mount (1U), desktop, wall",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b3319e9d-abf5-48e9-93c3-73593f678280/changelog"
+    },
+    "USL16P": {
+      "name": "Switch Pro Max 16 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-16-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-16-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 325.1,
+          "depth": 160.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 210.0,
+        "form_factor": "Rack mount (1U), desktop, wall",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/35352104-70b1-45d1-9a84-355e93653004/changelog"
+    },
+    "USL16PB": {
+      "name": "Switch Pro Max 16 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-16-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-16-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 325.1,
+          "depth": 160.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 210.0,
+        "form_factor": "Rack mount (1U), desktop, wall",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/703f075c-8dcf-432f-8ddf-7ca4cf0776bf/changelog"
+    },
+    "USL24": {
+      "name": "Switch Pro Max 24",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-24",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-24"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.2,
+        "max_power_w": 50.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/4757132a-9477-4986-8181-57522362100a/changelog"
+    },
+    "USL24B": {
+      "name": "Switch Pro Max 24",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-24",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-24"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.2,
+        "max_power_w": 50.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/15510573-5583-4498-8a82-8a7a31a0a55e/changelog"
+    },
+    "USL24P": {
+      "name": "Switch Pro Max 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-24-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-24-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 5.1,
+        "max_power_w": 450.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/46e94f33-eb67-4ad0-bb76-5cafd1df6f0e/changelog"
+    },
+    "USL24PB": {
+      "name": "Switch Pro Max 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-24-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-24-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 5.1,
+        "max_power_w": 450.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/22f79a9d-7530-46e3-ad5e-e731e124f25a/changelog"
+    },
+    "USL48": {
+      "name": "Switch Pro Max 48",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-48",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-48"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.8,
+        "max_power_w": 100.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/cdfc5687-bf17-4a17-995a-f338e4fa0ee1/changelog"
+    },
+    "USL48B": {
+      "name": "Switch Pro Max 48",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-48",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-48"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.8,
+        "max_power_w": 100.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/494a5272-2d6b-48bc-8c83-03f60b9a6b87/changelog"
+    },
+    "USL48P": {
+      "name": "Switch Pro Max 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-48-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-48-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 400.0,
+          "height": 44.0
+        },
+        "weight_kg": 6.2,
+        "max_power_w": 820.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/5b757195-4a27-4fce-818b-1f6ffdbe0503/changelog"
+    },
+    "USL48PB": {
+      "name": "Switch Pro Max 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-48-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-48-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 400.0,
+          "height": 44.0
+        },
+        "weight_kg": 6.2,
+        "max_power_w": 820.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b977e8bd-bdc2-45ac-86c2-e342185db5e9/changelog"
+    },
+    "USL8A": {
+      "name": "Switch Lite 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-lite-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-lite-8-poe",
+        "datasheet": "https://dl.ui.com/ds/usw-lite-8-poe.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 99.6,
+          "depth": 163.7,
+          "height": 31.7
+        },
+        "weight_kg": 0.295,
+        "max_power_w": 60.0,
+        "form_factor": "Compact desktop, wall"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/24b84d90-b41b-4851-94d4-8a427fb206a6/changelog"
+    },
+    "USL8LP": {
+      "name": "Switch Lite 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-lite-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-lite-8-poe",
+        "datasheet": "https://dl.ui.com/ds/usw-lite-8-poe.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 99.6,
+          "depth": 163.7,
+          "height": 31.7
+        },
+        "weight_kg": 0.295,
+        "max_power_w": 60.0,
+        "form_factor": "Compact desktop, wall"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/bea21979-0999-4598-b581-4041fb1f7cd1/changelog"
+    },
+    "USL8LPB": {
+      "name": "USL8LPB",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/232e9103-1652-42ed-ad2e-988693d7440a/changelog"
+    },
+    "USL8MP": {
+      "name": "Switch Pro 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 200.0,
+          "depth": 248.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 150.0,
+        "form_factor": "Compact desktop, wall"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b351b135-770d-4d9d-927b-a338d932b08c/changelog"
+    },
+    "USLP8P": {
+      "name": "Switch Pro 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 200.0,
+          "depth": 248.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 150.0,
+        "form_factor": "Compact desktop, wall"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b98e35bf-4d6e-4208-bf6f-2292e3bb38f4/changelog"
+    },
+    "USM25G8P": {
+      "name": "Switch Ultra 210W",
+      "url": "https://store.ui.com/us/en/products/usw-ultra-210w"
+    },
+    "USM8P": {
+      "name": "Switch Pro 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 200.0,
+          "depth": 248.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 150.0,
+        "form_factor": "Compact desktop, wall"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/3c6f8d93-8fc6-4d6e-89bb-0e19f37f431d/changelog"
+    },
+    "USM8P210": {
+      "name": "Switch Ultra 210W",
+      "url": "https://store.ui.com/us/en/products/usw-ultra-210w",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/a806db2c-4fc4-49bb-8816-6f48cf3f7606/changelog"
+    },
+    "USM8P60": {
+      "name": "Switch Pro 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 200.0,
+          "depth": 248.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 150.0,
+        "form_factor": "Compact desktop, wall"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/efae96b5-09d0-4fb1-a215-b4587fd1a453/changelog"
+    },
+    "USMINI": {
+      "name": "Switch Flex Mini",
+      "url": "https://store.ui.com/us/en/products/usw-flex-mini",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-flex-mini/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 107.0,
+          "depth": 70.0,
+          "height": 21.0
+        },
+        "weight_kg": 0.15,
+        "max_power_w": 2.5,
+        "form_factor": "Compact desktop"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/4cafc8c9-4830-41cf-afc4-ae678c19afed/changelog"
+    },
+    "USMINI2": {
+      "name": "Switch Flex Mini",
+      "url": "https://store.ui.com/us/en/products/usw-flex-mini",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-flex-mini/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 107.0,
+          "depth": 70.0,
+          "height": 21.0
+        },
+        "weight_kg": 0.15,
+        "max_power_w": 2.5,
+        "form_factor": "Compact desktop"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/096c0b64-0711-449e-b812-9efeb6af54ca/changelog"
+    },
+    "USMULT": {
+      "name": "UniFi WAN Switch",
+      "url": "https://store.ui.com/us/en/products/usw-wan",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-wan"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 120.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.2,
+        "max_power_w": 13.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/daee7da6-5c97-4abc-832d-ef682b176e42/changelog"
+    },
+    "USP-PDU-HD": {
+      "name": "Power Distribution Hi-Density",
+      "url": "https://store.ui.com/us/en/products/usp-pdu-hd"
+    },
+    "USP-PDU-Pro": {
+      "name": "Power Distribution Pro",
+      "url": "https://store.ui.com/us/en/products/usp-pdu-pro"
+    },
+    "USP-RPS": {
+      "name": "Redundant Power",
+      "url": "https://store.ui.com/us/en/products/usp-rps",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usp-rps",
+        "datasheet": "https://dl.ui.com/datasheets/unifi/USP-RPS_DS.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 325.6,
+          "height": 43.7
+        },
+        "weight_kg": 5.5,
+        "max_power_w": 995.0
+      }
+    },
+    "USPDA2B": {
+      "name": "USPDA2B",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/01c5e8a0-a173-4322-9576-035c97769f18/changelog"
+    },
+    "USPDA2C": {
+      "name": "USPDA2C",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f5af07d7-96a8-4d76-9bfa-7dbff4b360ae/changelog"
+    },
+    "USPM16": {
+      "name": "Switch Pro Max 16",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-16",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-16"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 325.1,
+          "depth": 160.0,
+          "height": 43.7
+        },
+        "weight_kg": 1.95,
+        "max_power_w": 25.0,
+        "form_factor": "Rack mount (1U), desktop, wall",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/9c3c8f41-4e8f-4a40-85b3-73c6aaac018b/changelog"
+    },
+    "USPM16P": {
+      "name": "Switch Pro Max 16 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-16-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-16-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 325.1,
+          "depth": 160.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 210.0,
+        "form_factor": "Rack mount (1U), desktop, wall",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/ebf77c33-0189-4f79-ade2-f03630f0d21d/changelog"
+    },
+    "USPM24": {
+      "name": "Switch Pro Max 24",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-24",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-24"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.2,
+        "max_power_w": 50.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f7393da3-a340-4a34-b13a-7cd3010d54eb/changelog"
+    },
+    "USPM24P": {
+      "name": "Switch Pro Max 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-24-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-24-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 5.1,
+        "max_power_w": 450.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/aaeea933-ab92-4ff2-bfb4-0acccbbd5d99/changelog"
+    },
+    "USPM48": {
+      "name": "Switch Pro Max 48",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-48",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-48"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.8,
+        "max_power_w": 100.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/25dc8ab0-73a0-441f-b2cc-1ba415c7a651/changelog"
+    },
+    "USPM48P": {
+      "name": "Switch Pro Max 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-48-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-48-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 400.0,
+          "height": 44.0
+        },
+        "weight_kg": 6.2,
+        "max_power_w": 820.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/a0e72069-1a5c-403c-97f3-3740eb475f30/changelog"
+    },
+    "USPPDUHD": {
+      "name": "Power Distribution Hi-Density",
+      "url": "https://store.ui.com/us/en/products/usp-pdu-hd",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/caab6e18-c68e-4cab-9197-ec1136272a55/changelog"
+    },
+    "USPPDUP": {
+      "name": "Power Distribution Pro",
+      "url": "https://store.ui.com/us/en/products/usp-pdu-pro",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/1d601822-9bcc-4bf5-b95f-aa2ee4e13aa6/changelog"
+    },
+    "USPRPS": {
+      "name": "Redundant Power",
+      "url": "https://store.ui.com/us/en/products/usp-rps",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usp-rps",
+        "datasheet": "https://dl.ui.com/datasheets/unifi/USP-RPS_DS.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 325.6,
+          "height": 43.7
+        },
+        "weight_kg": 5.5,
+        "max_power_w": 995.0
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/5e77b5df-40af-44f4-bae6-f969c3346ea7/changelog"
+    },
+    "USPRPSP": {
+      "name": "Redundant Power",
+      "url": "https://store.ui.com/us/en/products/usp-rps",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usp-rps",
+        "datasheet": "https://dl.ui.com/datasheets/unifi/USP-RPS_DS.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 325.6,
+          "height": 43.7
+        },
+        "weight_kg": 5.5,
+        "max_power_w": 995.0
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/3fb054b0-168f-44b4-8d48-ae309552352d/changelog"
+    },
+    "USW-16-POE": {
+      "name": "Switch 16 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-16-poe",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-16-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 200.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.8,
+        "max_power_w": 60.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-24": {
+      "name": "Switch 24",
+      "url": "https://store.ui.com/us/en/products/usw-24",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-24_ds.pdf",
+        "guide": "https://dl.ui.com/qig/usw-24"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 200.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.7,
+        "max_power_w": 25.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-24-POE": {
+      "name": "Switch 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-24-poe",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-24-poe",
+        "datasheet": "https://dl.ui.com/ds/usw_poe_ds"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 200.0,
+          "height": 44.0
+        },
+        "weight_kg": 3.0,
+        "max_power_w": 120.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-48": {
+      "name": "Switch 48",
+      "url": "https://store.ui.com/us/en/products/usw-48",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-48_ds.pdf",
+        "guide": "https://dl.ui.com/qig/usw-48"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 285.0,
+          "height": 44.0
+        },
+        "weight_kg": 3.9,
+        "max_power_w": 40.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-48-POE": {
+      "name": "Switch 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-48-poe",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-48-poe",
+        "datasheet": "https://dl.ui.com/ds/usw_poe_ds"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 285.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.5,
+        "max_power_w": 240.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Aggregation": {
+      "name": "Switch Aggregation",
+      "url": "https://store.ui.com/us/en/products/usw-aggregation",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-aggregation"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 120.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.6,
+        "max_power_w": 36.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Enterprise-8-PoE": {
+      "name": "Switch Enterprise 8 PoE (Vintage)",
+      "url": "https://store.ui.com/us/en/products/usw-enterprise-8-poe",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-enterprise-8-poe_ds",
+        "guide": "https://dl.ui.com/qig/enterprise-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 200.0,
+          "depth": 248.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.4,
+        "max_power_w": 150.0,
+        "form_factor": "Compact desktop"
+      }
+    },
+    "USW-Flex": {
+      "name": "Switch Flex",
+      "url": "https://store.ui.com/us/en/products/usw-flex",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/USW-Flex_DS.pdf",
+        "guide": "https://dl.ui.com/qig/usw-flex"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 122.5,
+          "depth": 107.1,
+          "height": 28.0
+        },
+        "weight_kg": 0.23,
+        "max_power_w": 51.0,
+        "form_factor": "Compact desktop, wall, pole"
+      }
+    },
+    "USW-Flex-2.5G-5": {
+      "name": "Switch Flex Mini 2.5G",
+      "url": "https://store.ui.com/us/en/products/usw-flex-2-5g-5",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-flex-2.5g-5/index.html#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 117.1,
+          "depth": 90.0,
+          "height": 21.2
+        },
+        "weight_kg": 0.206,
+        "max_power_w": 6.4,
+        "form_factor": "Compact desktop"
+      }
+    },
+    "USW-Flex-2.5G-8": {
+      "name": "Switch Flex 2.5G",
+      "url": "https://store.ui.com/us/en/products/usw-flex-2-5g-8",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-flex-2.5g-8"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 212.9,
+          "depth": 76.0,
+          "height": 33.5
+        },
+        "weight_kg": 0.395,
+        "max_power_w": 14.0,
+        "form_factor": "Compact Desktop, wall, DIN, magnetic"
+      }
+    },
+    "USW-Flex-2.5G-8-PoE": {
+      "name": "Switch Flex 2.5G PoE",
+      "url": "https://store.ui.com/us/en/products/usw-flex-2-5g-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-flex-2.5g-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 212.9,
+          "depth": 99.4,
+          "height": 33.5
+        },
+        "weight_kg": 0.567,
+        "max_power_w": 210.0,
+        "form_factor": "Compact Desktop"
+      }
+    },
+    "USW-Flex-Mini": {
+      "name": "Switch Flex Mini",
+      "url": "https://store.ui.com/us/en/products/usw-flex-mini",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-flex-mini/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 107.0,
+          "depth": 70.0,
+          "height": 21.0
+        },
+        "weight_kg": 0.15,
+        "max_power_w": 2.5,
+        "form_factor": "Compact desktop"
+      }
+    },
+    "USW-Flex-Utility": {
+      "name": "Switch Flex Utility",
+      "url": "https://store.ui.com/us/en/products/usw-flexutility",
+      "docs": {
+        "datasheet": "https://dl.ui.com/datasheets/unifi/USW-Flex_DS.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 249.0,
+          "depth": 218.0,
+          "height": 60.0
+        },
+        "weight_kg": 0.74
+      }
+    },
+    "USW-Flex-XG": {
+      "name": "Switch Flex XG",
+      "url": "https://store.ui.com/us/en/products/usw-flex-xg",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/flex-xg",
+        "datasheet": "https://dl.ui.com/ds/usw-flex-xg_ds"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 135.0,
+          "depth": 185.0,
+          "height": 32.0
+        },
+        "weight_kg": 1.2,
+        "max_power_w": 25.0,
+        "form_factor": "Compact desktop, wall"
+      }
+    },
+    "USW-Industrial-DIN-2.5G-8-PoE": {
+      "name": "Switch Industrial DIN 2.5G 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-industrial-din-2-5g-8-poe"
+    },
+    "USW-Industrial-DIN-8": {
+      "name": "Switch Industrial DIN 8",
+      "url": "https://store.ui.com/us/en/products/usw-industrial-din-8"
+    },
+    "USW-Industrial-DIN-8-PoE": {
+      "name": "Switch Industrial DIN 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-industrial-din-8-poe"
+    },
+    "USW-LR-Switch-8-PoE": {
+      "name": "Long-Range Switch 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-lr-switch-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-lr-switch-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 210.0,
+          "depth": 260.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.6,
+        "max_power_w": 720.0,
+        "form_factor": "Rack Mount\nCompact Desktop"
+      }
+    },
+    "USW-Lite-16-PoE": {
+      "name": "Switch Lite 16 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-lite-16-poe",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-lite-16-poe.pdf",
+        "guide": "https://ui.com/qig/usw-lite-16-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 192.0,
+          "depth": 185.0,
+          "height": 44.0
+        },
+        "weight_kg": 1.2,
+        "max_power_w": 60.0,
+        "form_factor": "Compact desktop, wall"
+      }
+    },
+    "USW-Lite-8-PoE": {
+      "name": "Switch Lite 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-lite-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-lite-8-poe",
+        "datasheet": "https://dl.ui.com/ds/usw-lite-8-poe.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 99.6,
+          "depth": 163.7,
+          "height": 31.7
+        },
+        "weight_kg": 0.295,
+        "max_power_w": 60.0,
+        "form_factor": "Compact desktop, wall"
+      }
+    },
+    "USW-Mission-Critical": {
+      "name": "UPS PoE Switch Mission Critical",
+      "url": "https://store.ui.com/us/en/products/usw-mission-critical",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/mission-critical"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 480.0,
+          "height": 44.0
+        },
+        "weight_kg": 9.0,
+        "max_power_w": 240.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-24-POE": {
+      "name": "Switch Pro 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-24-poe",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-pro-24-poe_ds.pdf",
+        "guide": "https://dl.ui.com/qig/usw-pro-24-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 285.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.3,
+        "max_power_w": 450.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-48-POE": {
+      "name": "Switch Pro 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-48-poe",
+      "docs": {
+        "datasheet": "https://dl.ui.com/ds/usw-pro-48-poe_ds.pdf",
+        "guide": "https://dl.ui.com/qig/usw-pro-48-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 400.0,
+          "height": 44.0
+        },
+        "weight_kg": 6.2,
+        "max_power_w": 660.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-8-PoE": {
+      "name": "Switch Pro 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 200.0,
+          "depth": 248.0,
+          "height": 44.0
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 150.0,
+        "form_factor": "Compact desktop, wall"
+      }
+    },
+    "USW-Pro-Aggregation": {
+      "name": "Switch Hi-Capacity Aggregation",
+      "url": "https://store.ui.com/us/en/products/usw-pro-aggregation",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/aggregation-pro",
+        "datasheet": "https://dl.ui.com/ds/usw-pro-aggregation_ds.pdf"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.6,
+        "max_power_w": 100.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-HD-24": {
+      "name": "Switch Pro HD 24",
+      "url": "https://store.ui.com/us/en/products/usw-pro-hd-24",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-hd-24"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 285.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.2,
+        "max_power_w": 60.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-HD-24-PoE": {
+      "name": "Switch Pro HD 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-hd-24-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-hd-24-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 400.0,
+          "height": 44.0
+        },
+        "weight_kg": 6.2,
+        "max_power_w": 660.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-Max-16": {
+      "name": "Switch Pro Max 16",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-16",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-16"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 325.1,
+          "depth": 160.0,
+          "height": 43.7
+        },
+        "weight_kg": 1.95,
+        "max_power_w": 25.0,
+        "form_factor": "Rack mount (1U), desktop, wall",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-Max-16-PoE": {
+      "name": "Switch Pro Max 16 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-16-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-16-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 325.1,
+          "depth": 160.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.1,
+        "max_power_w": 210.0,
+        "form_factor": "Rack mount (1U), desktop, wall",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-Max-24": {
+      "name": "Switch Pro Max 24",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-24",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-24"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.2,
+        "max_power_w": 50.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-Max-24-PoE": {
+      "name": "Switch Pro Max 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-24-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-24-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 5.1,
+        "max_power_w": 450.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-Max-48": {
+      "name": "Switch Pro Max 48",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-48",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-48"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 325.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.8,
+        "max_power_w": 100.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-Max-48-PoE": {
+      "name": "Switch Pro Max 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-max-48-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-max-48-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 400.0,
+          "height": 44.0
+        },
+        "weight_kg": 6.2,
+        "max_power_w": 820.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-XG-10-PoE": {
+      "name": "Switch Pro XG 10 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-10-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-xg-10-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 285.0,
+          "height": 44.0
+        },
+        "weight_kg": 4.6,
+        "max_power_w": 520.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-XG-24": {
+      "name": "Switch Pro XG 24",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-24",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-xg-24"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 480.0,
+          "height": 44.0
+        },
+        "weight_kg": 7.2,
+        "max_power_w": 150.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-XG-24-PoE": {
+      "name": "Switch Pro XG 24 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-24-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-xg-24-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 480.0,
+          "height": 44.0
+        },
+        "weight_kg": 7.9,
+        "max_power_w": 870.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-XG-48": {
+      "name": "Switch Pro XG 48",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-48",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-xg-48"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 480.0,
+          "height": 44.0
+        },
+        "weight_kg": 7.5,
+        "max_power_w": 250.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-XG-48-PoE": {
+      "name": "Switch Pro XG 48 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-48-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-xg-48-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.0,
+          "depth": 480.0,
+          "height": 44.0
+        },
+        "weight_kg": 8.7,
+        "max_power_w": 280.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Pro-XG-8-PoE": {
+      "name": "Switch Pro XG 8 PoE",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-8-poe",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-pro-xg-8-poe"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 210.4,
+          "depth": 173.8,
+          "height": 43.7
+        },
+        "weight_kg": 1.6,
+        "max_power_w": 210.0,
+        "form_factor": "Compact desktop, wall"
+      }
+    },
+    "USW-Pro-XG-Aggregation": {
+      "name": "Switch Pro XG Aggregation",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-aggregation",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-pro-xg-aggregation/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 480.0
+        },
+        "weight_kg": 7.1,
+        "max_power_w": 200.0,
+        "form_factor": "Rack Mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-Ultra": {
+      "name": "Switch Ultra",
+      "url": "https://store.ui.com/us/en/products/usw-ultra"
+    },
+    "USW-Ultra-210W": {
+      "name": "Switch Ultra 210W",
+      "url": "https://store.ui.com/us/en/products/usw-ultra-210w"
+    },
+    "USW-Ultra-60W": {
+      "name": "Switch Ultra 60W",
+      "url": "https://store.ui.com/us/en/products/usw-ultra-60w"
+    },
+    "USW-WAN": {
+      "name": "UniFi WAN Switch",
+      "url": "https://store.ui.com/us/en/products/usw-wan",
+      "docs": {
+        "guide": "https://ui.com/qig/usw-wan"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 120.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.2,
+        "max_power_w": 13.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USW-WAN-RJ45": {
+      "name": "UniFi WAN Switch RJ45",
+      "url": "https://store.ui.com/us/en/products/usw-wan-rj45",
+      "docs": {
+        "guide": "http://ui.com/qig/usw-wan-rj45"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 120.0,
+          "height": 43.7
+        },
+        "weight_kg": 2.3,
+        "max_power_w": 18.0,
+        "form_factor": "Rack mount (1U)",
+        "rack_height_u": 1
+      }
+    },
+    "USWDA23": {
+      "name": "USWDA23",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/842e9072-9069-4169-b212-bdb58cc6d3df/changelog"
+    },
+    "USWDA24": {
+      "name": "USWDA24",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/6dfd6165-fd89-45b3-aeaa-e5af17c20def/changelog"
+    },
+    "USWDA25": {
+      "name": "USWDA25",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/ecd4b64b-2ebb-4cda-b007-a02f9cf73483/changelog"
+    },
+    "USWDA26": {
+      "name": "USWDA26",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/d33364ab-eab4-416d-977f-70d9a9f6e0b8/changelog"
+    },
+    "USWED06": {
+      "name": "USWED06",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/4807ba8c-2ef6-45be-998d-9bef569296ce/changelog"
+    },
+    "USWED08": {
+      "name": "USWED08",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/d39d34af-539b-429e-ad8d-b01081837780/changelog"
+    },
+    "USWED35": {
+      "name": "USWED35",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/03bd9523-f2bf-4780-82dc-268e90b747b6/changelog"
+    },
+    "USWED36": {
+      "name": "USWED36",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/73ab7485-10a0-4e46-b6cc-cbd943ead22c/changelog"
+    },
+    "USWED37": {
+      "name": "Switch Ultra 210W",
+      "url": "https://store.ui.com/us/en/products/usw-ultra-210w",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/2dd96da7-c901-4842-89f9-0ec3937099d5/changelog"
+    },
+    "USWED42": {
+      "name": "USWED42",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/b5cfb8d3-ae65-4b6f-9e5a-9fe08349fe7c/changelog"
+    },
+    "USWED43": {
+      "name": "USWED43",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/01cb158e-8ed8-4302-8d80-5025e93b8004/changelog"
+    },
+    "USWED44": {
+      "name": "USWED44",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/7588b03c-f57d-47aa-b60a-faab5795b9f6/changelog"
+    },
+    "USWED45": {
+      "name": "USWED45",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/3ad3f67f-cd20-464f-aed3-adec569d65d4/changelog"
+    },
+    "USWED72": {
+      "name": "USWED72",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/02ec7ba0-ccc2-4a6d-8fdf-82ed4ee07201/changelog"
+    },
+    "USWED73": {
+      "name": "USWED73",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/2f783418-6748-460d-9a30-caceeaa3afec/changelog"
+    },
+    "USWED74": {
+      "name": "USWED74",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/7a3e486e-c2a0-47f9-81cc-4f138e04e1dd/changelog"
+    },
+    "USWED75": {
+      "name": "USWED75",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/fc1479df-6f3b-4ac1-8b4f-cf2ca1aec29e/changelog"
+    },
+    "USWED76": {
+      "name": "USWED76",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/48aef0fb-3833-4e8c-86b7-fc5d1a6dc43a/changelog"
+    },
+    "USWED77": {
+      "name": "USWED77",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/f1debd65-f70a-40e2-bfe5-b42c3db88d31/changelog"
+    },
+    "USWED97": {
+      "name": "USWED97",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/09938c8f-020a-46f0-b442-044b8a189bf2/changelog"
+    },
+    "USWED98": {
+      "name": "USWED98",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/9d1a9f66-b3fe-4432-9b7d-d9c4ade07e26/changelog"
+    },
+    "USWED99": {
+      "name": "USWED99",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e06e8b77-6d5d-4bf9-a79c-96f571d21f7c/changelog"
+    },
+    "USWF001": {
+      "name": "USWF001",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/39509992-77d6-4fd2-887e-15f60b315c13/changelog"
+    },
+    "USWF002": {
+      "name": "USWF002",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/07d82ca7-556a-42dd-acb1-2a53c4bf34ce/changelog"
+    },
+    "USWF003": {
+      "name": "USWF003",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/eef23ee6-9d3c-4fcc-9c5f-dc3f0f234733/changelog"
+    },
+    "USWF004": {
+      "name": "USWF004",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/70e0c18f-224e-4681-b8ed-3db60ceb65c3/changelog"
+    },
+    "USWF005": {
+      "name": "USWF005",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/9a6c2847-f78f-4314-ac41-e2eff693c517/changelog"
+    },
+    "USWF006": {
+      "name": "USWF006",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/a5fc00c1-926f-4775-9556-4a0dea5f1519/changelog"
+    },
+    "USWF007": {
+      "name": "USWF007",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/9b2abe0f-9297-4648-8b71-938c70111fa4/changelog"
+    },
+    "USWF066": {
+      "name": "USWF066",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/9cb18ef7-eef2-404e-84d2-304f4077d2e5/changelog"
+    },
+    "USWF067": {
+      "name": "USWF067",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e8085713-81cb-40ae-b2d7-d1d02d738732/changelog"
+    },
+    "USWF069": {
+      "name": "USWF069",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/6a42e690-6562-4cc7-be9a-26cb9a449370/changelog"
+    },
+    "USWF07D": {
+      "name": "USWF07D",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/0aa06e9d-0da2-42aa-a2ff-7fe44b79f2d6/changelog"
+    },
+    "USXG": {
+      "name": "Switch Pro XG Aggregation",
+      "url": "https://store.ui.com/us/en/products/usw-pro-xg-aggregation",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/usw-pro-xg-aggregation/#index"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 442.4,
+          "depth": 43.7,
+          "height": 480.0
+        },
+        "weight_kg": 7.1,
+        "max_power_w": 200.0,
+        "form_factor": "Rack Mount (1U)",
+        "rack_height_u": 1
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/5816e47d-94f1-4e76-8cf5-1ba362f60d80/changelog"
+    },
+    "USXG24": {
+      "name": "USXG24",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/a9c1fea2-c5bf-40dd-b460-182a006eac93/changelog"
+    },
+    "UT-ATA": {
+      "name": "Analog Telephone Adapter",
+      "url": "https://store.ui.com/us/en/products/ut-ata",
+      "docs": {
+        "guide": "https://dl.ui.com/qig/ut-ata"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 131.5,
+          "depth": 110.7,
+          "height": 28.2
+        },
+        "weight_kg": 0.3,
+        "form_factor": "Flat/Angle Mount"
+      }
+    },
+    "UT-G3-Handset": {
+      "name": "G3 Wireless Handset",
+      "url": "https://store.ui.com/us/en/products/ut-g3-handset",
+      "docs": {
+        "guide": "https://ui.com/qig/ut-g3-handset"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 186.0,
+          "depth": 53.8,
+          "height": 54.7
+        },
+        "weight_kg": 0.18
+      }
+    },
+    "UTP-G3-Touch-Enterprise": {
+      "name": "Phone G3 Touch Enterprise",
+      "url": "https://store.ui.com/us/en/products/utp-g3-touch-enterprise"
+    },
+    "UTP-G3-Touch-Pro": {
+      "name": "Phone G3 Touch Pro",
+      "url": "https://store.ui.com/us/en/products/utp-g3-touch-pro"
+    },
+    "UTP-G3-Touch-Wall": {
+      "name": "Phone G3 Touch Wall",
+      "url": "https://store.ui.com/us/en/products/utp-g3-touch-wall",
+      "docs": {
+        "guide": "https://ui.com/qig/utp-g3-wall"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 254.4,
+          "depth": 202.5,
+          "height": 70.1
+        },
+        "weight_kg": 1.1,
+        "max_power_w": 11.0,
+        "form_factor": "Wall"
+      }
+    },
+    "UTP-Touch-US": {
+      "name": "Phone G2 Touch",
+      "url": "https://store.ui.com/us/en/products/utp-touch"
+    },
+    "UTP-TouchMax-US": {
+      "name": "Phone G2 Touch Max",
+      "url": "https://store.ui.com/us/en/products/utp-touchmax-u"
+    },
+    "UTR": {
+      "name": "UniFi Travel Router",
+      "url": "https://store.ui.com/us/en/products/utr"
+    },
+    "UTR-LR": {
+      "name": "UniFi Travel Router Long-Range",
+      "url": "https://store.ui.com/us/en/products/utr-lr"
+    },
+    "UTREA06": {
+      "name": "UTREA06",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/fbf62cb7-b5b8-4ed6-a26e-682eb7eb64a3/changelog"
+    },
+    "UTREA08": {
+      "name": "UTREA08",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/e2941364-ab80-4340-ae7e-dac6db004312/changelog"
+    },
+    "UWB-XG": {
+      "name": "WiFi BaseStation XG",
+      "url": "https://store.ui.com/us/en/products/uwb-xg",
+      "docs": {
+        "guide": "https://ui.com/qig/uwb-xg"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 471.1,
+          "depth": 257.5,
+          "height": 94.3
+        },
+        "weight_kg": 3.2,
+        "max_power_w": 31.0,
+        "form_factor": "Wall, Pole, VESA Mount"
+      }
+    },
+    "UX": {
+      "name": "UX",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/38c17929-73bc-46ba-bce0-7d2f0450ddea/changelog"
+    },
+    "UX7": {
+      "name": "UniFi Express 7",
+      "url": "https://store.ui.com/us/en/products/ux7",
+      "docs": {
+        "guide": "https://ui.com/qig/ux7"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 117.0,
+          "depth": 117.0,
+          "height": 42.5
+        },
+        "max_power_w": 22.0,
+        "form_factor": "Compact desktop"
+      }
+    },
+    "UXBSDM": {
+      "name": "UniFi Express 7",
+      "url": "https://store.ui.com/us/en/products/ux7",
+      "docs": {
+        "guide": "https://ui.com/qig/ux7"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 117.0,
+          "depth": 117.0,
+          "height": 42.5
+        },
+        "max_power_w": 22.0,
+        "form_factor": "Compact desktop"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/0dac0845-0288-43be-9ff3-a224f21f833f/changelog"
+    },
+    "UXG": {
+      "name": "Cloud Gateway Ultra",
+      "url": "https://store.ui.com/us/en/products/ucg-ultra",
+      "docs": {
+        "guide": "https://ui.com/qig/ucg-ultra"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 141.8,
+          "depth": 127.6,
+          "height": 30.0
+        },
+        "max_power_w": 6.2,
+        "form_factor": "Compact desktop"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/aae946e4-e16b-4f6c-96a0-b673c5a3810c/changelog"
+    },
+    "UXGA6AA": {
+      "name": "Cloud Gateway Industrial",
+      "url": "https://store.ui.com/us/en/products/ucg-industrial",
+      "docs": {
+        "guide": "https://ui.com/qig/ucg-industrial"
+      },
+      "specs": {
+        "dimensions_mm": {
+          "width": 307.9,
+          "depth": 203.5,
+          "height": 43.7
+        },
+        "max_power_w": 28.0,
+        "form_factor": "Wall-mounted\nCompact desktop (Table stand included)\nRack mount (Accessory sold separately)"
+      },
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/275a0f21-a5de-4d39-84af-275247e78f5c/changelog"
+    },
+    "UXGB": {
+      "name": "Cloud Gateway Max",
+      "url": "https://store.ui.com/us/en/products/ucg-max",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/8cd3d97d-e641-4c66-84b6-4aac53d5a102/changelog"
+    },
+    "UXGENT": {
+      "name": "UXG-Enterprise",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/0144e459-a0ac-4302-88d6-53f025fef92d/changelog"
+    },
+    "UXGPRO": {
+      "name": "UXG-Pro-US",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/378df9ff-e556-44ce-988f-0f9a8b10c0dd/changelog"
+    },
+    "UXGPROV2": {
+      "name": "UXG-Pro-US",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/07fe3236-3eba-4b0a-8805-e8e894a65a6c/changelog"
+    },
+    "UXSDM": {
+      "name": "UXSDM",
+      "firmware_changelog": "https://fw-update.ui.com/api/firmware/289b70d9-29b7-4a9d-a897-4b9e20bcabbf/changelog"
+    }
+  }
+}

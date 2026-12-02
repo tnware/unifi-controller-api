@@ -29,6 +29,8 @@ jobs:
           python -m pip install build twine
       - name: Ruff
         run: ruff check .
+      - name: Verify offline device catalogue regeneration
+        run: python tools/update_device_models.py --check
       - name: Tests
         run: pytest -q
       - name: Build package
