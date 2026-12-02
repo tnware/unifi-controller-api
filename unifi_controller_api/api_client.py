@@ -359,7 +359,7 @@ class UnifiController:
         params: Any = None, headers: Optional[Dict[str, str]] = None,
         timeout: Optional[float] = None,
     ) -> requests.Response:
-        """Send an explicitly selected request to this controller's Network API.
+        """Send a request to the controller's Network API through the signed-in session.
 
         Reuses the existing session, CSRF, configured timeouts and authentication
         retry policy. Does not follow redirects or accept absolute/escaping paths.
@@ -423,7 +423,7 @@ class UnifiController:
         params: Any = None, headers: Optional[Dict[str, str]] = None,
         timeout: Optional[float] = None,
     ) -> Any:
-        """Request JSON without unwrapping envelopes or discarding unknown fields.
+        """Send a request and return the decoded JSON exactly as the controller sent it.
 
         Args:
             method: Explicit HTTP verb; mutations require caller authorization.
@@ -470,7 +470,9 @@ class UnifiController:
         return data
 
     def get_content_filtering_policies_v2(self, site_name: str) -> List[Dict[str, Any]]:
-        """List modern content-filter policies, not legacy filtering flags.
+        """List the site's content filtering policies.
+
+        These are separate from the content-filtering switches in the site settings.
 
         Args:
             site_name: Exact internal site name from site discovery.
@@ -481,7 +483,9 @@ class UnifiController:
         return self._get_site_collection_v2(site_name, 'content-filtering')
 
     def get_traffic_rules_v2(self, site_name: str) -> List[Dict[str, Any]]:
-        """List modern traffic rules without changing legacy firewall-rule semantics.
+        """List the site's traffic rules.
+
+        Traffic rules are separate from firewall rules; this only reads traffic rules.
 
         Args:
             site_name: Exact internal site name from site discovery.
@@ -492,7 +496,9 @@ class UnifiController:
         return self._get_site_collection_v2(site_name, 'trafficrules')
 
     def get_traffic_routes_v2(self, site_name: str) -> List[Dict[str, Any]]:
-        """List modern traffic routes, distinct from legacy static routes.
+        """List the site's traffic routes (policy-based routing).
+
+        These are separate from the static routes returned by get_static_routes().
 
         Args:
             site_name: Exact internal site name from site discovery.
@@ -503,7 +509,9 @@ class UnifiController:
         return self._get_site_collection_v2(site_name, 'trafficroutes')
 
     def get_qos_rules_v2(self, site_name: str) -> List[Dict[str, Any]]:
-        """List modern QoS rules. Empty success does not prove nonempty schema coverage.
+        """List the site's QoS rules.
+
+        An empty list is a valid answer.
 
         Args:
             site_name: Exact internal site name from site discovery.
@@ -514,14 +522,17 @@ class UnifiController:
         return self._get_site_collection_v2(site_name, 'qos-rules')
 
     def get_speedtest_history_v2(self, site_name: str) -> Dict[str, Any]:
-        """Read modern WAN speed-test history without starting a bandwidth test.
+        """Read the site's WAN speed-test history.
+
+        Reads results only; it never starts a speed test.
 
         Args:
             site_name: Exact internal site name from site discovery.
 
         Returns:
             The complete raw object, including its data container and unknown fields.
-            Unlike legacy get_speedtest_results, this uses the modern V2 resource.
+            Unlike get_speedtest_results(), this reads the v2 speed-test resource
+            and returns its object without flattening it.
         """
         data = self.request_json('GET', self._site_resource_path_v2(site_name, 'speedtest'))
         if not isinstance(data, dict):

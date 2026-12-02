@@ -1,0 +1,49 @@
+---
+title: Calling other endpoints
+description: Send requests to controller endpoints the client has no method for, using its existing session.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+
+The client's methods cover the endpoints in the [method index](/unifi-controller-api/reference/methods/). For anything
+else, <Api name="UnifiController.request_json" /> and <Api name="UnifiController.request" /> send a request through the
+same signed-in session, so they get the CSRF token, timeouts and session renewal the built-in methods use.
+
+```python
+policies = controller.request_json("GET", "/v2/api/site/default/content-filtering", timeout=10)
+```
+
+## Paths
+
+Give the path relative to the Network application, starting with `/`. On a UniFi OS console the client already adds
+`/proxy/network`, so the same path works on both kinds of controller.
+
+Put query values in `params` rather than in the path. The client rejects paths that could leave the Network
+application: absolute URLs, `..` segments, encoded slashes, and paths with a query or fragment.
+
+```python
+response = controller.request("GET", "/api/s/default/stat/device", params={"mac": "f4:e2:c6:00:00:01"})
+```
+
+Send a JSON body with `json_payload`; `None` (the default) sends no body.
+
+## What comes back
+
+- `request()` returns the `requests.Response` once the HTTP status has been checked.
+- `request_json()` decodes the body and returns it as is: a list, an object, the full `{"meta": …, "data": …}`
+  envelope, or `None` for an empty `204` or `HEAD` response.
+
+Both raise <Api name="exceptions.UnifiAPIError" /> for HTTP errors, and `request_json()` also raises it when the
+controller answers HTTP 200 with `"rc": "error"`. A body that isn't JSON raises
+<Api name="exceptions.UnifiDataError" />. Redirects are refused rather than followed, including after a session
+renewal.
+
+<Aside type="caution" title="Writes are still writes">
+  Both methods accept any HTTP method, including `POST`, `PUT` and `DELETE`, and session renewal retries apply to
+  those too. If a write times out, read the object back before sending it again: the first attempt may have been
+  applied.
+</Aside>
+
+The older <Api name="UnifiController.invoke_get_rest_api_call" /> still takes a full URL for `GET` requests and works
+as before.
