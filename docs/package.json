@@ -7,6 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "test": "node --test tests/*.test.mjs",
+    "prebuild": "npm test",
     "build": "astro build && node tools/check-method-catalog.mjs",
     "preview": "astro preview"
   },

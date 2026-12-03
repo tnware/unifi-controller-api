@@ -1,0 +1,126 @@
+---
+import { loadCatalogue } from '../lib/device-catalogue.mjs';
+import '../styles/device-catalogue.css';
+const { rows, types, withheld, historical, sources } = loadCatalogue();
+const repo = 'https://github.com/tnware/unifi-controller-api';
+const fieldLabels = { ports: 'Ports', radios: 'Radios', power: 'Power' };
+---
+
+<section class="device-catalogue not-content" aria-label="Device catalogue">
+  <p class="catalogue-meta">
+    <span><strong>{rows.length}</strong> models</span>
+    <span>Ubiquiti data from Network <code>{sources.bundle.version}</code></span>
+    <a href="#how-this-list-is-built">How this list is built</a>
+  </p>
+
+  <div class="catalogue-controls" hidden>
+    <label class="catalogue-search">
+      <span class="sr-only">Search devices</span>
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg>
+      <input id="device-search" type="search" placeholder="Search by name, SKU, model code or capability" autocomplete="off" spellcheck="false" />
+    </label>
+    <label class="catalogue-type">
+      <span class="sr-only">Device type</span>
+      <select id="device-type">
+        <option value="">All types</option>
+        {types.map((type) => <option value={type.code}>{type.label ? `${type.label} (${type.code})` : type.code} · {type.count}</option>)}
+      </select>
+    </label>
+    <button type="button" class="catalogue-reset" hidden>Clear</button>
+  </div>
+  <p class="catalogue-count" role="status" aria-live="polite" aria-atomic="true">{rows.length} of {rows.length} models</p>
+  <noscript><p class="catalogue-noscript">Search needs JavaScript. Every model is listed below; use your browser's Find.</p></noscript>
+  <p class="catalogue-empty" hidden>No models match. Try part of the name, the model code, or another type.</p>
+
+  <div class="catalogue-table">
+    <div class="catalogue-head" aria-hidden="true">
+      <span></span><span>Product</span><span>Model code</span><span>Type</span><span>Recorded</span>
+    </div>
+    {rows.map((row) => (
+      <details class="device-entry" id={row.id} data-search={row.search} data-type={row.type}>
+        <summary>
+          <svg class="device-chevron" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3.5 10.5 8 6 12.5"></path></svg>
+          <span class="device-identity">
+            <strong>{row.name}</strong>
+            {row.sku && <span class="device-sku">{row.sku}</span>}
+          </span>
+          <code class="device-code">{row.code}</code>
+          <span class="device-type">
+            {row.typeLabel ?? row.type}
+            {row.historical && <span class="device-flag" title="Kept from earlier catalogue data; not in Ubiquiti's current data">historical</span>}
+          </span>
+          <span class="device-fields">{row.recorded.map((field) => <span>{fieldLabels[field]}</span>)}</span>
+        </summary>
+        <div class="device-detail">
+          <a class="device-permalink" href={`#${encodeURIComponent(row.id)}`}>Link to {row.code}</a>
+          {row.details.length || row.capabilities.length ? (
+            <div class="device-facts">
+              {row.details.map((section) => (
+                <section aria-label={`${row.code} ${fieldLabels[section.key]}`}>
+                  <h3>{fieldLabels[section.key]}</h3>
+                  {section.table ? (
+                    <table>
+                      <thead><tr><th></th>{section.table.columns.map((column) => <th scope="col"><code>{column}</code></th>)}</tr></thead>
+                      <tbody>
+                        {section.table.rows.map(([key, ...values]) => (
+                          <tr><th scope="row"><code>{key}</code></th>{values.map((value) => <td>{value}</td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <dl>{section.facts.map(([key, value]) => <><dt><code>{key}</code></dt><dd>{value}</dd></>)}</dl>
+                  )}
+                </section>
+              ))}
+              {row.capabilities.length > 0 && (
+                <section aria-label={`${row.code} capabilities`}>
+                  <h3>Capabilities</h3>
+                  <div class="capability-list">{row.capabilities.map((capability) => <code>{capability}</code>)}</div>
+                </section>
+              )}
+            </div>
+          ) : (
+            <p class="not-recorded">Ubiquiti's data records no ports, radios, power or capabilities for this model.</p>
+          )}
+          <details class="device-raw" data-pagefind-ignore>
+            <summary>Full record (JSON)</summary>
+            <pre tabindex="0" aria-label={`${row.code} full JSON record`}><code>{JSON.stringify(row.record, null, 2)}</code></pre>
+          </details>
+        </div>
+      </details>
+    ))}
+  </div>
+
+  <details class="catalogue-provenance" id="how-this-list-is-built">
+    <summary>How this list is built</summary>
+    <div>
+      <p>
+        The page is built from the same <code>device-models.json</code> the package ships, so it lists exactly the
+        models that <code>model_name</code> can name. It's regenerated with the docs and makes no requests when you view
+        it.
+      </p>
+      <dl>
+        <dt>Hardware data</dt><dd><a href={sources.bundle.url}>Network {sources.bundle.version} web app</a></dd>
+        <dt>Product names</dt><dd><a href={sources.products.url}>Ubiquiti's public product catalogue</a> <code>{sources.products.version.slice(0, 12)}</code></dd>
+        <dt>Historical models</dt><dd>{historical} models kept from earlier catalogue data that Ubiquiti's current data no longer lists</dd>
+        <dt>Maintenance</dt><dd><a href={`${repo}/blob/main/tools/device-models/README.md`}>Refreshing the device catalogue</a></dd>
+      </dl>
+      <p>
+        Names are matched by the exact model code, not by store SKU. A field that isn't shown isn't in Ubiquiti's data;
+        it doesn't mean the device lacks it.
+      </p>
+      {withheld.length > 0 && (
+        <p>
+          {withheld.length} newer model codes are left out because Ubiquiti's data has no product name for them or
+          disagrees about their type: {withheld.map((code, i) => <>{i > 0 && ', '}<code>{code}</code></>)}.
+        </p>
+      )}
+    </div>
+  </details>
+</section>
+
+<script>
+  import { enhanceCatalogue } from '../lib/device-catalogue-client';
+  const catalogue = document.querySelector<HTMLElement>('.device-catalogue');
+  if (catalogue) enhanceCatalogue(catalogue);
+</script>
