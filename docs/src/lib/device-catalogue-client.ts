@@ -25,6 +25,7 @@ export function enhanceCatalogue(root: HTMLElement) {
     }
     count!.textContent = `${visible} of ${rows.length} models`;
     empty!.hidden = visible !== 0;
+    reset!.hidden = !search!.value && !type!.value;
     if (syncUrl) {
       const url = new URL(window.location.href);
       if (search!.value) url.searchParams.set('q', search!.value); else url.searchParams.delete('q');

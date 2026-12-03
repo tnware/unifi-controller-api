@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { flattenFacts, loadCatalogue, projectCatalogue } from '../src/lib/device-catalogue.mjs';
+import { flattenFacts, loadCatalogue, projectCatalogue, tableFor } from '../src/lib/device-catalogue.mjs';
 
 const sources = { bundle: { version: 'example' }, products: { version: 'example' } };
 const device = (changes = {}) => ({ name: 'Device', type: 'future-type', ...changes });
@@ -52,9 +52,23 @@ test('all bundled records are represented once, with byte-equivalent JSON values
   const result = loadCatalogue();
   assert.equal(result.rows.length, Object.keys(sdk).length);
   assert.equal(new Set(result.rows.map((row) => row.id)).size, result.rows.length);
-  for (const row of result.rows) assert.deepEqual(row.record, sdk[row.code]);
-  assert.equal(result.rows.find((r) => r.code === 'UDMA67A').name, 'Dream Router 7');
-  assert.equal(result.rows.find((r) => r.code === 'UALR6v2').name, 'Access Point U6 Long-Range');
+  for (const row of result.rows) {
+    assert.deepEqual(row.record, sdk[row.code]);
+    // Derived, so a catalogue refresh that rewords a name doesn't break the docs build.
+    assert.equal(row.name, sdk[row.code].names?.fullName || sdk[row.code].name);
+  }
+});
+
+test('keyed flat objects become tables; anything else stays a list of facts', () => {
+  assert.deepEqual(tableFor({ na: { maxPower: 26, gain: 3 }, ng: { gain: 5 } }), {
+    columns: ['gain', 'maxPower'],
+    rows: [['na', '3', '26'], ['ng', '5', '']],
+  });
+  for (const value of [undefined, null, [], { standard: 24 }, { na: { nested: { x: 1 } } }, {}]) assert.equal(tableFor(value), null);
+  const result = projectCatalogue({ AP: device({ type: 'uap', radios: { ng: { gain: 0 } } }) }, {}, sources);
+  assert.equal(result.rows[0].typeLabel, 'Access points');
+  assert.deepEqual(result.rows[0].details.map((section) => section.key), ['radios']);
+  assert.equal(result.types[0].label, 'Access points');
 });
 
 test('invalid bundled records fail the build instead of creating misleading empty rows', () => {
