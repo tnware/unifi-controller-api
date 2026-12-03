@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.5.0](https://github.com/tnware/unifi-controller-api/compare/v0.4.0...v0.5.0) (2026-12-03)
+
+
+### Features
+
+* add 99 device models to the bundled catalogue ([69e0027](https://github.com/tnware/unifi-controller-api/commit/69e002733027364a6625db6ee9bc34e2c6b0e4d1))
+* add configuration management and network diagnostics ([#47](https://github.com/tnware/unifi-controller-api/issues/47)) ([8b47e74](https://github.com/tnware/unifi-controller-api/commit/8b47e7436fe273793652daa8c8f004e1d6ca1193))
+* add extra_fields to the export helpers for uniform unknown-field handling ([f70dd78](https://github.com/tnware/unifi-controller-api/commit/f70dd788ce44e2df2da6f5b7bd8be0829343060a))
+* add network discovery readers ([#49](https://github.com/tnware/unifi-controller-api/issues/49)) ([9f374d1](https://github.com/tnware/unifi-controller-api/commit/9f374d1ff5c1b583c940934c9f60492d0c7fe917))
+* add request()/request_json() and readers for traffic rules, routes, QoS, content filtering and speed-test history ([c563cd0](https://github.com/tnware/unifi-controller-api/commit/c563cd05af34aaebabc56bec7e863c3adaf2c79b))
+* add strict_mapping to raise on records typed reads can't map ([f70dd78](https://github.com/tnware/unifi-controller-api/commit/f70dd788ce44e2df2da6f5b7bd8be0829343060a))
+* manage static DNS records ([#48](https://github.com/tnware/unifi-controller-api/issues/48)) ([19eca83](https://github.com/tnware/unifi-controller-api/commit/19eca83c3e464e37c5347f4661e603a191f0f6f2))
+* read ACL, NAT, DNS, configuration defaults and WAN status ([#45](https://github.com/tnware/unifi-controller-api/issues/45)) ([7d399a0](https://github.com/tnware/unifi-controller-api/commit/7d399a051b50b7fd5ec89bc12dc6376e08c85cb8))
+
+
+### Bug Fixes
+
+* keep controller data and request values out of SDK logs ([f70dd78](https://github.com/tnware/unifi-controller-api/commit/f70dd788ce44e2df2da6f5b7bd8be0829343060a))
+* keep unknown fields in typed models (LLDP entries, clients) ([f70dd78](https://github.com/tnware/unifi-controller-api/commit/f70dd788ce44e2df2da6f5b7bd8be0829343060a))
+* mask device and WLAN keys in to_dict() by default ([f70dd78](https://github.com/tnware/unifi-controller-api/commit/f70dd788ce44e2df2da6f5b7bd8be0829343060a))
+* update 61 device model names to Ubiquiti's current names (for example, U7PRO is now Access Point U7 Pro) ([69e0027](https://github.com/tnware/unifi-controller-api/commit/69e002733027364a6625db6ee9bc34e2c6b0e4d1))
+
+
+### Documentation
+
+* add searchable device catalogue reference ([#51](https://github.com/tnware/unifi-controller-api/issues/51)) ([b64eaaa](https://github.com/tnware/unifi-controller-api/commit/b64eaaa91ea01aa3f133191fe7ff908348efe519))
+* overhaul the README ([#46](https://github.com/tnware/unifi-controller-api/issues/46)) ([fdfa44b](https://github.com/tnware/unifi-controller-api/commit/fdfa44bb967d2ec321f86b894619c5346e25d606))
+
 ## [0.4.0](https://github.com/tnware/unifi-controller-api/compare/v0.3.2...v0.4.0) (2026-12-02)
 
 
