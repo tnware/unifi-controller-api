@@ -126,9 +126,9 @@ export default defineConfig({
           demote: ['project/**', '404'],
           exclude: ['project/changelog', 'project/contributing', '404'],
           // Keep headings and lists on their own lines, and drop Starlight's
-          // "Section titled …" heading anchors from every output.
+          // "Section titled …" anchors and repeated full device JSON from text output.
           minify: { whitespace: false },
-          customSelectors: { all: ['.sl-anchor-link'] },
+          customSelectors: { all: ['.sl-anchor-link', '.device-raw'] },
         }),
         starlightLinksValidator({
           errorOnInvalidHashes: true,
@@ -168,7 +168,7 @@ export default defineConfig({
         },
         {
           label: 'Reference',
-          items: [{ slug: 'reference/methods' }, pydocsSidebarGroup],
+          items: [{ slug: 'reference/methods' }, { slug: 'reference/devices' }, pydocsSidebarGroup],
         },
         {
           label: 'Project',

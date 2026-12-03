@@ -1,0 +1,86 @@
+---
+import { loadCatalogue } from '../lib/device-catalogue.mjs';
+import '../styles/device-catalogue.css';
+const { rows, types, withheld, historical, sources } = loadCatalogue();
+const repo = 'https://github.com/tnware/unifi-controller-api';
+const fieldLabels = { ports: 'Ports', radios: 'Radios', power: 'Power' };
+---
+
+<section class="device-catalogue not-content" aria-label="Bundled device catalogue">
+  <p class="catalogue-lede">Find a controller identity. Inspect the metadata. Use the exact code in your scripts.</p>
+  <div class="catalogue-stats">
+    <div><strong>{rows.length}</strong><span>bundled models</span></div>
+    <div><strong>{types.length}</strong><span>controller types</span></div>
+    <div><strong>{withheld.length}</strong><span>new codes withheld</span></div>
+  </div>
+  <p class="catalogue-note"><strong>Reference data, not a compatibility matrix.</strong> Capabilities are upstream metadata,
+    not proof of firmware or API support. Missing fields mean <em>not recorded</em>, not unsupported.</p>
+
+  <details class="catalogue-provenance">
+    <summary><span>Sources &amp; coverage</span><span class="source-version">Network {sources.bundle.version}</span></summary>
+    <div>
+      <p>This index is rendered from the same JSON the SDK ships. It is rebuilt with the docs; it makes no live requests.</p>
+      <dl>
+        <dt>Hardware snapshot</dt><dd><a href={sources.bundle.url}>Network {sources.bundle.version}</a></dd>
+        <dt>Product catalogue</dt><dd><a href={sources.products.url}>Ubiquiti public catalogue</a> · <code>{sources.products.version}</code></dd>
+        <dt>Historical entries</dt><dd>{historical} retained models absent from the hardware snapshot</dd>
+        <dt>Maintenance</dt><dd><a href={`${repo}/blob/main/tools/device-models/README.md`}>Refresh procedure and merge policy</a></dd>
+      </dl>
+      <p>Names join by exact controller code, not by store SKU. Controller types are raw SDK classes, not a product-family taxonomy.</p>
+      <details>
+        <summary>Why are {withheld.length} new codes withheld?</summary>
+        <p>These hardware codes are not in the bundled SDK catalogue. Missing canonical names or source-type disagreements
+          prevent automatic inclusion; this index does not guess their identities.</p>
+        <div class="capability-list">{withheld.map((code) => <code>{code}</code>)}</div>
+      </details>
+    </div>
+  </details>
+
+  <div class="catalogue-controls" hidden>
+    <label class="search-label" for="device-search">Find a device
+      <input id="device-search" type="search" placeholder="Name, model code, SKU or capability…" autocomplete="off" spellcheck="false" />
+    </label>
+    <label for="device-type">Controller type
+      <select id="device-type"><option value="">All types</option>{types.map((type) => <option value={type.code}>{type.code} · {type.count}</option>)}</select>
+    </label>
+    <button type="button" class="catalogue-reset">Reset</button>
+  </div>
+  <div class="catalogue-list-heading"><p class="catalogue-count" role="status" aria-live="polite" aria-atomic="true">{rows.length} of {rows.length} models</p><span>Expand a row for details</span></div>
+  <noscript><p>Search needs JavaScript. All models and expandable details remain available below; use your browser’s Find.</p></noscript>
+  <p class="catalogue-empty" hidden>No matching devices. Try a shorter name, exact controller code, or another type.</p>
+  <div class="catalogue-column-labels" aria-hidden="true"><span>Product / SKU</span><span>Model code / type</span><span>Recorded fields</span><span></span></div>
+  <div class="catalogue-entries">
+    {rows.map((row) => (
+      <details class="device-entry" id={row.id} data-search={row.search} data-type={row.type}>
+        <summary>
+          <span class="device-identity"><strong>{row.name}</strong><span>{row.sku || 'SKU not recorded'}</span></span>
+          <span class="device-code"><code>{row.code}</code><span>{row.type}{row.historical && ' · historical'}</span></span>
+          <span class="device-fields">{row.recorded.length ? row.recorded.map((field) => <span>{fieldLabels[field]}</span>) : <span class="not-recorded">Not recorded</span>}</span>
+          <span class="device-chevron" aria-hidden="true">↗</span>
+        </summary>
+        <div class="device-detail">
+          <div class="device-detail-header"><span>Recorded hardware metadata</span><a href={`#${encodeURIComponent(row.id)}`} aria-label={`Permanent link to ${row.code}`}>Link to {row.code} ↗</a></div>
+          <div class="device-facts">
+            {row.sections.map((section) => (
+              <section aria-label={`${row.code} ${fieldLabels[section.key]}`}>
+                <h3>{fieldLabels[section.key]}</h3>
+                {section.facts.length ? <dl>{section.facts.map(([key, value]) => <><dt><code>{key}</code></dt><dd>{value}</dd></>)}</dl> : <p>Not recorded</p>}
+              </section>
+            ))}
+          </div>
+          <section class="device-capabilities" aria-label={`${row.code} recorded capabilities`}>
+            <h3>Capabilities</h3>
+            <div class="capability-list">{row.capabilities.length ? row.capabilities.map((capability) => <code>{capability}</code>) : <span class="not-recorded">Not recorded</span>}</div>
+          </section>
+          <details class="device-raw" data-pagefind-ignore><summary>Full SDK record <span>JSON · includes features, compliance and other fields where recorded</span></summary><pre tabindex="0" aria-label={`${row.code} full JSON record`}><code>{JSON.stringify(row.record, null, 2)}</code></pre></details>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { enhanceCatalogue } from '../lib/device-catalogue-client';
+  const catalogue = document.querySelector<HTMLElement>('.device-catalogue');
+  if (catalogue) enhanceCatalogue(catalogue);
+</script>
