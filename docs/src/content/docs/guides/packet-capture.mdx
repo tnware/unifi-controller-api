@@ -1,0 +1,89 @@
+---
+title: Packet capture
+description: Capture traffic on a gateway or access point, check the capture's status and download the archive.
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import MethodGroup from '../../../components/MethodGroup.astro';
+
+<Badge text="writes" variant="caution" /> These methods run the same packet capture as the controller's UI: start a
+capture on one of a device's networks, check its status, stop it early if you need to, and download the archive.
+They don't need SSH on the gateway, but the device and Network version have to support capture.
+
+<Aside type="caution" title="Captures hold real traffic">
+  A capture can contain passwords, private addresses and other people's traffic. Keep captures short and the files
+  private.
+</Aside>
+
+## One capture per device
+
+Each device runs one capture at a time and keeps only the latest archive. There's no capture ID: starting a capture
+replaces the previous archive, and stopping stops whatever the device is running, even if someone else started it.
+Check the status before you start.
+
+## Start a capture
+
+<Api name="UnifiController.start_packet_capture_v2" /> takes the device's MAC address, the `_id` of the network to
+capture on (a LAN or a WAN, from `get_unifi_site_networkconf()`) and a duration from 30 to 300 seconds:
+
+```python
+site = "default"
+mac = "00:00:5e:00:53:01"
+print(controller.get_packet_capture_status_v2(site, mac))
+
+controller.start_packet_capture_v2(site, mac, network_id, duration=60)
+```
+
+For an access point, pass `traffic_type="WIRELESS"` and the radio bands to capture, such as `radio_bands=["na"]`.
+Wireless capture can disturb the radio, so avoid it on a busy network.
+
+The controller usually acknowledges with an empty response, which the method returns as `None`. A capture records
+the whole network you pick; filter the file afterwards.
+
+## Check or stop it
+
+<Api name="UnifiController.get_packet_capture_status_v2" /> returns the controller's status as it is, usually a
+string: `CAPTURING` while the capture runs and `READY_TO_DOWNLOAD` once the archive is uploaded. Treat a state you
+don't recognise as not ready. `NOT_FOUND` doesn't tell you whether an earlier archive can still be downloaded.
+
+The capture stops by itself after its duration. To stop it early, call
+<Api name="UnifiController.stop_packet_capture_v2" />, then read the status until the archive is ready:
+
+```python
+controller.stop_packet_capture_v2(site, mac)
+```
+
+If a start or stop times out or returns something unreadable, read the status before sending it again; the first
+request may have worked. [Session renewal](/unifi-controller-api/getting-started/connecting/#session-renewal) can
+resend a command after a `401`; use a client with `auth_retry_enabled=False` if you'd rather handle that yourself.
+
+## Download the archive
+
+<Api name="UnifiController.download_packet_capture_v2" /> returns the archive, a `.tar.gz` file, as bytes. It streams
+the download and raises <Api name="exceptions.UnifiDataError" /> if the archive is bigger than `max_bytes` (64 MiB by
+default) or the controller sends something other than a gzip file. `timeout` applies to each read, not the whole
+download.
+
+```python
+import os
+
+archive = controller.download_packet_capture_v2(site, mac, max_bytes=32 * 1024 * 1024)
+fd = os.open("capture.tar.gz", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, "wb") as output:
+    output.write(archive)
+```
+
+The example creates a new file only you can read. Check the archive's member names before extracting it. The
+controller keeps its own copy; these methods don't delete it.
+
+## What a capture shows
+
+A capture only sees traffic that passes through the device's CPU, so hardware-offloaded traffic can be missing.
+Packets can be cut short (the snapshot length is in the file), and dropped packets aren't reported. Capturing also
+adds load, and traffic through the device can slow down while it runs. Check that known traffic shows up before you
+rely on a capture, and don't read a missing packet as proof that the device dropped it.
+
+## Methods
+
+<MethodGroup id="packet-capture" />

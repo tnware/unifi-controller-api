@@ -161,6 +161,7 @@ export default defineConfig({
             { slug: 'guides/firewall-rules', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/statistics' },
             { slug: 'guides/wifi-diagnostics' },
+            { slug: 'guides/packet-capture', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/device-commands', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/exporting' },
             { slug: 'guides/errors-and-logging' },

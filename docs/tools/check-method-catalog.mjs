@@ -18,7 +18,7 @@ const local = new Set(['normalize_mac', 'load_device_models', 'generate_device_r
 for (const [name, row] of rows) {
   const expected = local.has(name) ? 'local'
     : /^(delete|forget)_/.test(name) ? 'destructive'
-    : ['authenticate', 'devices_report'].includes(name) || /^(get|list|count|invoke_get)_/.test(name) ? 'read'
+    : ['authenticate', 'devices_report', 'download_packet_capture_v2'].includes(name) || /^(get|list|count|invoke_get)_/.test(name) ? 'read'
     : 'write';
   assert.equal(row.effect, expected, `${name} effect`);
   if (expected === 'destructive') assert(row.text.includes('Deletes controller data'), name);
@@ -28,6 +28,10 @@ for (const [name, row] of rows) {
   if (expected === 'read') assert(!/Changes controller state|Deletes controller data/.test(row.text), name);
 }
 const endpoints = {
+  start_packet_capture_v2: ['POST', '/v2/api/site/{site_name}/pcap-start'],
+  get_packet_capture_status_v2: ['GET', '/v2/api/site/{site_name}/pcap-status/{mac}'],
+  stop_packet_capture_v2: ['POST', '/v2/api/site/{site_name}/pcap-stop/{mac}'],
+  download_packet_capture_v2: ['GET', '/v2/api/site/{site_name}/pcap-get/{mac}'],
   create_qos_rule_v2: ['POST', '/v2/api/site/{site_name}/qos-rules'],
   update_qos_rule_v2: ['PUT', '/v2/api/site/{site_name}/qos-rules/{rule_id}'],
   delete_qos_rules_v2: ['POST', '/v2/api/site/{site_name}/qos-rules/batch-delete'],

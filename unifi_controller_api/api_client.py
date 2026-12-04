@@ -35,6 +35,42 @@ from .exceptions import (
 logger = get_logger(__name__)
 
 
+# The most of a streamed error body kept for the exception's details.
+_STREAMED_ERROR_LIMIT = 65536
+
+
+def _keep_streamed_redirect_unread(response: requests.Response, *args: Any, **kwargs: Any) -> requests.Response:
+    """Response hook for streamed requests: stop requests reading a redirect's body.
+
+    Even with allow_redirects=False, requests reads a redirect's whole body to
+    prepare Response.next. Without a Location header it doesn't; the caller still
+    refuses the redirect by its status code.
+    """
+    if response.is_redirect:
+        del response.headers['location']
+    return response
+
+
+def _streamed_error_details(response: requests.Response) -> Dict[str, Any]:
+    """Read at most _STREAMED_ERROR_LIMIT bytes of a streamed error body for UnifiAPIError."""
+    body = bytearray()
+    try:
+        for chunk in response.iter_content(chunk_size=8192):
+            body.extend(chunk)
+            if len(body) > _STREAMED_ERROR_LIMIT:
+                break
+    except (requests.exceptions.RequestException, AttributeError, OSError):
+        pass
+    data = None
+    if body and len(body) <= _STREAMED_ERROR_LIMIT:
+        try:
+            data = json.loads(bytes(body))
+        except ValueError:
+            data = None
+    text = bytes(body[:_STREAMED_ERROR_LIMIT]).decode('utf-8', errors='replace')
+    return {'status_code': response.status_code, 'response_text': text, 'response_json': data}
+
+
 def _error_kind(error: BaseException) -> str:
     """Describe an exception for logs without its message.
 
@@ -299,6 +335,7 @@ class UnifiController:
         headers: Optional[Dict[str, str]] = None,
         timeout: Optional[float] = None,
         allow_redirects: Optional[bool] = None,
+        stream: bool = False,
     ) -> requests.Response:
         """
         Make an API request with the specified method, handling potential re-authentication.
@@ -313,6 +350,7 @@ class UnifiController:
             headers: Optional dictionary of additional headers.
             timeout: Optional request timeout in seconds.
             allow_redirects: Optional redirect override. Omitted by legacy callers.
+            stream: Leave the response body unread for a caller-owned download.
 
         Returns:
             requests.Response: The response object from the requests library.
@@ -331,6 +369,9 @@ class UnifiController:
         }
         if allow_redirects is not None:
             request_kwargs['allow_redirects'] = allow_redirects
+        if stream:
+            request_kwargs['stream'] = True
+            request_kwargs['hooks'] = {'response': [_keep_streamed_redirect_unread]}
 
         if headers:
             request_kwargs['headers'] = headers
@@ -363,6 +404,8 @@ class UnifiController:
                                 f"Attempting re-authentication (try {retry+1}/{self.auth_retry_count})..."
                             )
 
+                            if stream:
+                                response.close()
                             self.authenticate(self._username, self._password)
                             logger.info(
                                 "Re-authentication successful. Retrying original request.")
@@ -391,6 +434,8 @@ class UnifiController:
                             break
 
                     if response.status_code == 401:
+                        if stream:
+                            response.close()
                         raise UnifiAuthenticationError(
                             f"Authentication failed after {self.auth_retry_count} attempts. "
                             "Session could not be renewed."
@@ -409,12 +454,15 @@ class UnifiController:
             if not isinstance(e, UnifiAuthenticationError):
                 error_msg = f"API {method} request to {url} failed: {str(e)}"
                 logger.error(f"API {method} request to {url} failed ({_error_kind(e)})")
-                raise UnifiAPIError(
-                    error_msg,
-                    method=method,
-                    url=url,
-                    response=getattr(e, "response", None),
-                ) from e
+                error_response = getattr(e, "response", None)
+                # A streamed body is read only up to a limit; the exception would otherwise read all of it.
+                details = (_streamed_error_details(error_response) if stream and error_response is not None
+                           else {'response': error_response})
+                try:
+                    raise UnifiAPIError(error_msg, method=method, url=url, **details) from e
+                finally:
+                    if stream and error_response is not None:
+                        error_response.close()
             else:
                 raise
 
@@ -422,6 +470,7 @@ class UnifiController:
         self, method: str, path: str, *, json_payload: Any = None,
         params: Any = None, headers: Optional[Dict[str, str]] = None,
         timeout: Optional[float] = None,
+        stream: bool = False,
     ) -> requests.Response:
         """Send a request to the controller's Network API through the signed-in session.
 
@@ -440,6 +489,8 @@ class UnifiController:
             params: Query parameters using requests' encoding, including list values.
             headers: Optional additional request headers. Do not log sensitive values.
             timeout: Optional per-call override of request_timeout.
+            stream: Return an unread body. The caller must close the response,
+                including when it stops reading early.
 
         Returns:
             Original requests.Response after HTTP status checking. This raw interface
@@ -473,13 +524,18 @@ class UnifiController:
         url = requests.Request('GET', base + path, params=params).prepare().url
         if url is None:
             raise ValueError("Invalid controller request URL")
+        stream_kwargs = {'stream': True} if stream else {}
         response = self._invoke_api_call(
             method.upper(), url, json_payload=json_payload, headers=headers,
-            timeout=timeout, allow_redirects=False,
+            timeout=timeout, allow_redirects=False, **stream_kwargs,
         )
         if 300 <= response.status_code < 400:
-            raise UnifiAPIError("Controller redirect refused", method=method.upper(),
-                                url=url, response=response)
+            details = _streamed_error_details(response) if stream else {'response': response}
+            try:
+                raise UnifiAPIError("Controller redirect refused", method=method.upper(), url=url, **details)
+            finally:
+                if stream:
+                    response.close()
         return response
 
     def request_json(
@@ -588,6 +644,148 @@ class UnifiController:
             Raw rule records unchanged; no bandwidth conversions are applied.
         """
         return self._get_site_collection_v2(site_name, 'qos-rules')
+
+    def start_packet_capture_v2(
+        self, site_name: str, mac: str, network_id: str, *, duration: int = 30,
+        traffic_type: str = 'WIRED', radio_bands: Optional[List[str]] = None,
+    ) -> Any:
+        """Start a packet capture on one of a device's networks.
+
+        A device runs one capture at a time and keeps only the latest archive, so a
+        new capture replaces the previous one. Captures can contain sensitive traffic.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            mac: The gateway's or access point's MAC address.
+            network_id: The ``_id`` of the network to capture on, a LAN or a WAN.
+            duration: How long to capture, in seconds, from 30 to 300.
+            traffic_type: ``WIRED`` (the default) or ``WIRELESS``. Wireless capture
+                needs an access point that supports it.
+            radio_bands: For a wireless capture, the radio bands to capture, such as
+                ``["na"]``, sent as given. Leave it out for a wired capture.
+
+        Returns:
+            The controller's JSON acknowledgement, or None if it sent an empty one.
+            The capture stops by itself after ``duration``; read the status to see
+            when its archive is ready.
+
+        Raises:
+            UnifiDataError: If the acknowledgement isn't valid JSON. The capture may
+                still have started, so read the status before trying again.
+        """
+        mac = self._packet_capture_mac(mac)
+        self._validate_resource_id(network_id)
+        if type(duration) is not int or not 30 <= duration <= 300:
+            raise ValueError("Expected a capture duration from 30 through 300 seconds")
+        if traffic_type not in ('WIRED', 'WIRELESS'):
+            raise ValueError("Expected WIRED or WIRELESS traffic")
+        payload = {'cmd': 'pcap-start', 'mac': mac, 'network_id': network_id,
+                   'duration': duration, 'traffic_type': traffic_type}
+        if traffic_type == 'WIRELESS':
+            if (not isinstance(radio_bands, list) or not radio_bands
+                    or not all(isinstance(band, str) and band for band in radio_bands)):
+                raise ValueError("Expected radio bands for a wireless capture")
+            payload['radio_bands'] = list(radio_bands)
+        elif radio_bands is not None:
+            raise ValueError("Radio bands apply only to wireless captures")
+        return self._send_command('POST', self._site_resource_path_v2(site_name, 'pcap-start'),
+                                  payload, what='capture acknowledgement')
+
+    def _packet_capture_mac(self, mac: str) -> str:
+        normalized = self.normalize_mac(mac) if isinstance(mac, str) else ''
+        if not re.fullmatch(r'(?:[0-9a-f]{2}:){5}[0-9a-f]{2}', normalized):
+            raise ValueError("Expected a device MAC address")
+        return normalized
+
+    def get_packet_capture_status_v2(self, site_name: str, mac: str) -> Any:
+        """Read the device's packet-capture status.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            mac: The gateway's or access point's MAC address.
+
+        Returns:
+            The controller's JSON status, usually a string such as ``CAPTURING`` or
+            ``READY_TO_DOWNLOAD``. Other states are returned as they are.
+            ``NOT_FOUND`` doesn't say whether an earlier archive can still be
+            downloaded.
+        """
+        mac = quote(self._packet_capture_mac(mac), safe='')
+        path = self._site_resource_path_v2(site_name, f'pcap-status/{mac}')
+        return self.request_json('GET', path)
+
+    def stop_packet_capture_v2(self, site_name: str, mac: str) -> Any:
+        """Stop the device's running capture.
+
+        This stops whatever capture the device is running, not a particular one.
+        The device then finishes and uploads the archive; read the status to see
+        when it's ready.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            mac: The gateway's or access point's MAC address.
+
+        Returns:
+            The controller's JSON acknowledgement, or None if it sent an empty one.
+
+        Raises:
+            UnifiDataError: If the acknowledgement isn't valid JSON. The capture may
+                still have stopped, so read the status before trying again.
+        """
+        mac = quote(self._packet_capture_mac(mac), safe='')
+        path = self._site_resource_path_v2(site_name, f'pcap-stop/{mac}')
+        return self._send_command('POST', path, {'cmd': 'pcap-stop'}, what='capture acknowledgement')
+
+    def download_packet_capture_v2(
+        self, site_name: str, mac: str, *, max_bytes: int = 67108864,
+        timeout: Optional[float] = None,
+    ) -> bytes:
+        """Download the device's capture archive as bytes.
+
+        The archive is a ``.tar.gz`` file. The download is streamed and stops at
+        ``max_bytes``; nothing is written to disk.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            mac: The gateway's or access point's MAC address.
+            max_bytes: The largest archive to accept, 64 MiB by default.
+            timeout: Overrides the client's request timeout for each read; it isn't
+                a limit on the whole download.
+
+        Returns:
+            The archive's bytes. Treat them as private, and check member names
+            before extracting the archive.
+
+        Raises:
+            UnifiDataError: If the archive is larger than ``max_bytes`` or the
+                controller didn't send a gzip archive. No partial bytes are returned.
+            UnifiAPIError: On an HTTP, network or controller error.
+        """
+        if type(max_bytes) is not int or max_bytes <= 0:
+            raise ValueError("Expected a positive maximum capture size")
+        mac = quote(self._packet_capture_mac(mac), safe='')
+        path = self._site_resource_path_v2(site_name, f'pcap-get/{mac}')
+        response = self.request('GET', path, timeout=timeout, stream=True)
+        try:
+            data = bytearray()
+            for chunk in response.iter_content(chunk_size=min(65536, max_bytes + 1)):
+                if len(data) + len(chunk) > max_bytes:
+                    raise UnifiDataError("Capture archive exceeds max_bytes")
+                data.extend(chunk)
+            if not data.startswith(b'\x1f\x8b'):
+                try:
+                    body = json.loads(data)
+                except (ValueError, UnicodeError):
+                    pass
+                else:
+                    self._raise_for_api_error(body, response, response.url, 'GET')
+                raise UnifiDataError("Expected a gzip capture archive")
+            return bytes(data)
+        except requests.exceptions.RequestException as error:
+            raise UnifiAPIError("Capture download failed", method='GET',
+                                url=response.url) from error
+        finally:
+            response.close()
 
     def get_speedtest_history_v2(self, site_name: str) -> Dict[str, Any]:
         """Read the site's WAN speed-test history.
@@ -716,7 +914,7 @@ class UnifiController:
         """
         self._validate_resource_id(record_id)
         path = self._site_resource_path_v2(site_name, 'static-dns') + f'/{record_id}'
-        return self._send_deletion('DELETE', path)
+        return self._send_command('DELETE', path)
 
     def get_wlan_defaults_v2(self, site_name: str) -> List[Dict[str, Any]]:
         """List the defaults the controller uses for new Wi-Fi networks, one per variant.
@@ -1037,15 +1235,19 @@ class UnifiController:
         if resource_id is not None and '_id' in payload and payload['_id'] != resource_id:
             raise ValueError("Payload _id does not match the target resource ID")
 
-    def _send_deletion(self, method: str, path: str, json_payload: Any = None) -> Any:
-        """Send a deletion and decode the response, treating an empty HTTP 200 body as success."""
+    def _send_command(self, method: str, path: str, json_payload: Any = None, *,
+                      what: str = 'deletion response') -> Any:
+        """Send a command or deletion and decode the reply, treating an empty 200 or a 204 as success."""
         response = self.request(method, path, json_payload=json_payload)
         if response.status_code == 204 or (response.status_code == 200 and not response.content):
             return None
         try:
             data = response.json()
         except ValueError as error:
-            raise UnifiDataError("Controller deletion response is not valid JSON") from error
+            raise UnifiDataError(
+                f"The controller's {what} isn't valid JSON. It may still have taken effect; "
+                "read the state back before trying again."
+            ) from error
         self._raise_for_api_error(data, response, response.url or self.controller_url.rstrip('/') + path, method)
         return data
 
@@ -1134,7 +1336,7 @@ class UnifiController:
         for rule_id in rule_ids:
             self._validate_resource_id(rule_id)
         path = self._site_resource_path_v2(site_name, 'qos-rules/batch-delete')
-        return self._send_deletion('POST', path, json_payload=rule_ids)
+        return self._send_command('POST', path, json_payload=rule_ids)
 
     def create_content_filtering_policy_v2(self, site_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         """Create a content filtering policy.
@@ -1202,7 +1404,7 @@ class UnifiController:
         """
         self._validate_resource_id(policy_id)
         path = self._site_resource_path_v2(site_name, 'content-filtering') + f'/{policy_id}'
-        return self._send_deletion('DELETE', path)
+        return self._send_command('DELETE', path)
 
     def create_port_profile(self, site_name: str, payload: Dict[str, Any]) -> List[Dict[str, Any]]:
         """Create a switch port profile.
@@ -1274,7 +1476,7 @@ class UnifiController:
         self._validate_site_name(site_name)
         self._validate_resource_id(profile_id)
         path = f'/api/s/{site_name}/rest/portconf/{profile_id}'
-        envelope = self._send_deletion('DELETE', path)
+        envelope = self._send_command('DELETE', path)
         return [] if envelope is None else self._written_records(envelope, 'port profile')
 
     def _extract_csrf_token(self) -> Optional[str]:
