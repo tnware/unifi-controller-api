@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/tnware/unifi-controller-api/compare/v0.5.0...v0.6.0) (2026-12-04)
+
+
+### Features
+
+* add native packet capture lifecycle and downloads ([#52](https://github.com/tnware/unifi-controller-api/issues/52)) ([81596bd](https://github.com/tnware/unifi-controller-api/commit/81596bd9d803ab8fc6c1812f4ecca207067a35ff))
+
 ## [0.5.0](https://github.com/tnware/unifi-controller-api/compare/v0.4.0...v0.5.0) (2026-12-03)
 
 
