@@ -263,6 +263,13 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
     ],
   },
   {
+    id: 'packet-capture',
+    label: 'Packet capture',
+    guide: 'guides/packet-capture/',
+    names: ['start_packet_capture_v2', 'get_packet_capture_status_v2',
+      'stop_packet_capture_v2', 'download_packet_capture_v2'],
+  },
+  {
     id: 'events',
     label: 'Events and alarms',
     guide: 'guides/sites-and-devices/',
@@ -308,7 +315,7 @@ const LOCAL = new Set(['normalize_mac', 'load_device_models', 'generate_device_r
 const HELPERS = new Set(['normalize_mac', 'authenticate']);
 
 /** Calls that reach the controller without changing its configuration. */
-const READ_EXTRA = new Set(['authenticate', 'devices_report']);
+const READ_EXTRA = new Set(['authenticate', 'devices_report', 'download_packet_capture_v2']);
 
 function effectOf(name: string): Effect {
   if (LOCAL.has(name)) return 'local';

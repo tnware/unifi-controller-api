@@ -31,8 +31,9 @@ snapshot, so report a mismatch honestly and do not retry indefinitely.
 
 ## Typed model details
 
-Only methods with a `raw` argument can return models; every other helper returns
-dictionaries. Within typed rows:
+Only methods with a `raw` argument can return models. Other helpers have their
+own contracts: collections, JSON objects or scalars, raw Responses and binary
+downloads are not interchangeable. Within typed rows:
 
 - Up to 0.4.0, `UnifiClient` has no `_extra_fields`, so `raw=False` drops unknown
   client fields. Later releases keep them, and their `to_dict_list()`/export helpers
@@ -129,6 +130,37 @@ operation, and keep the integration isolated and regression-tested. Do not write
 second authentication stack or substitute bare Session writes that omit the SDK's
 CSRF handling. Missing helper support is a
 package improvement candidate, not a reason to expand live scope.
+
+## Native packet capture
+
+When present in the installed version, `start_packet_capture_v2`,
+`get_packet_capture_status_v2`, `stop_packet_capture_v2` and
+`download_packet_capture_v2` use the native Network API, not gateway SSH.
+Start/stop require diagnostic-command authorization. Select the exact device MAC,
+network configuration `_id` and internal site name. Durations are seconds.
+
+Check activity and coordinate ownership first: capture state and the downloadable
+artifact are device-scoped, with no SDK-generated job identity. Start can replace
+an existing archive; stop can affect another operator's capture. Command success
+may be an empty HTTP 200/204 (`None`); a malformed nonempty acknowledgement is an
+error whose outcome must be reconciled through status before retrying. Status is
+raw JSON, often a string; do not index it as a fabricated job object or coerce an
+unknown state to success. Acknowledgement, active capture, completed upload and
+file availability are separate observations.
+
+Download returns gzip archive **bytes**, not JSON, a URL or a local filename. It
+uses the existing TLS/session/timeout owner, rejects redirects, bounds the streamed
+body with `max_bytes` and closes it after reading or failure. Save locally using
+an operator-chosen path and restrictive permissions. Never log capture content,
+follow returned URLs, blindly extract tar paths or publish capture files with a
+public PR. The helpers don't delete the controller's retained artifact.
+
+Qualify packet visibility with real control traffic before drawing conclusions.
+Hardware offload, truncation and unreported capture drops can limit the evidence,
+and native capture mode can itself affect the datapath. A changed transfer rate
+while capture is active is an observer effect to investigate, not proof of a
+specific dropping component. Do not enable SSH or alter offload to unblock this
+API path. See the documentation's Packet capture guide for usage and limits.
 
 ## Model names
 

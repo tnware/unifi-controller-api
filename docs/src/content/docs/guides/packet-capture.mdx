@@ -1,0 +1,86 @@
+---
+title: Packet capture
+description: Start, inspect, stop and download a native gateway or access-point capture.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+
+These helpers use the controller's native Network packet-capture endpoints. They do not need gateway SSH.
+The selected device and Network version must support this feature; a successful login does not establish support.
+
+<Aside type="caution" title="Capture real traffic deliberately">
+Starting and stopping are commands, not read-only queries. Captures may include credentials, private addresses and
+other people's traffic. Coordinate with other operators: the endpoint has one capture slot per device and no job
+ID. A new start can replace the previous archive; a stop affects whichever capture is running on that device.
+Use a short window and protect the downloaded bytes. These helpers do not enable SSH or change traffic policies.
+</Aside>
+
+## Select the device and network
+
+Use the gateway or AP's `mac`, the site's **internal name**, and the network configuration's `_id`.
+The network ID is not a Linux interface name. Gateway captures can select a LAN network or WAN uplink.
+An access point can use `traffic_type="WIRELESS"` with its `radio_bands` identifiers instead of the wired default.
+Wireless capture can affect radio operation; check the device's behavior before using it on an occupied network.
+
+```python
+site = "default"
+mac = "00:00:5e:00:53:01"  # replace with your selected device
+network_id = "your-network-id"
+status = controller.get_packet_capture_status_v2(site, mac)
+# Continue only after checking status and coordinating capture ownership.
+ack = controller.start_packet_capture_v2(site, mac, network_id, duration=30)
+```
+
+<Api name="UnifiController.start_packet_capture_v2" /> sends `cmd="pcap-start"`, the selected device/network,
+traffic type and a duration from 30 through 300 seconds. It returns JSON acknowledgements unchanged, or `None` for an empty HTTP 200/204 success.
+It does not automatically wait, restart a failed capture or apply a packet filter. The native wired request
+captures the selected network; filter the file locally when the controller offers no narrower selector.
+
+## Observe or stop
+
+<Api name="UnifiController.get_packet_capture_status_v2" /> returns the raw JSON status, not a constructed job
+object. Preserve unfamiliar states rather than treating them as success. `CAPTURING` indicates activity;
+`NOT_FOUND` alone is not proof that a completed file does or does not exist. The UI also receives asynchronous
+capture/upload notifications. File readiness and capture activity are separate checks.
+
+The device stops automatically after the requested duration. To stop **your own** capture early:
+
+```python
+ack = controller.stop_packet_capture_v2(site, mac)
+status = controller.get_packet_capture_status_v2(site, mac)
+```
+
+A stop acknowledgement is not completed cleanup. Allow the device to stop and upload its archive, then read back
+status. If a start or stop times out, reconcile the device's state before sending another command. The methods
+inherit the client's authentication retry policy; disable automatic authentication replay for a tightly fenced
+capture experiment and don't blindly retry an ambiguous start.
+
+## Download privately
+
+<Api name="UnifiController.download_packet_capture_v2" /> returns the `.tar.gz` archive bytes, not JSON and not a
+URL. It streams through the existing signed-in session, refuses redirects, enforces `max_bytes` while reading and
+closes the response on every download outcome. It neither writes a file nor follows a controller-supplied URL or
+filename. `timeout` overrides the per-request/read timeout; it is not a total download deadline.
+
+```python
+import os
+
+archive = controller.download_packet_capture_v2(site, mac, max_bytes=32 * 1024 * 1024, timeout=15)
+fd = os.open("capture.tar.gz", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, "wb") as output:
+    output.write(archive)
+```
+
+Download only when the archive is ready. A missing file or rejected request raises the existing SDK API error;
+a size overrun, empty response or non-gzip success raises `UnifiDataError`. No partial archive is returned.
+A gzip signature is a format check, not validation of every archive member. Inspect member names and sizes;
+do not blindly extract untrusted tar paths. The methods do not delete the controller's retained capture artifact.
+
+## Interpret visibility correctly
+
+Capturing packets is not proof that every forwarded packet is CPU-visible. Hardware offload, snap length,
+interface selection, capture drops and capture timing can limit the evidence. Use a known traffic control to
+confirm the selected boundary is visible. Do not infer a gateway drop from an absent packet unless the source
+and destination capture boundaries are qualified and their matching intervals overlap. Never disable offload
+just to improve a capture without separately assessing and authorizing the traffic impact.
