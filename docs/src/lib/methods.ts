@@ -339,7 +339,7 @@ function normaliseEndpoint(path: string): string {
 /** HTTP verbs and endpoints a method calls, read from its source. */
 function extractCalls(body: string): { verbs: string[]; endpoints: string[] } {
   const verbs = new Set<string>();
-  for (const m of body.matchAll(/method=['"](GET|POST|PUT|DELETE|PATCH)['"]|(?:_invoke_api_call|request(?:_json)?|_send_deletion)\(\s*['"](GET|POST|PUT|DELETE|PATCH)['"]/g)) {
+  for (const m of body.matchAll(/method=['"](GET|POST|PUT|DELETE|PATCH)['"]|(?:_invoke_api_call|request(?:_json)?|_send_command)\(\s*['"](GET|POST|PUT|DELETE|PATCH)['"]/g)) {
     verbs.add(m[1] ?? m[2]);
   }
   if (/\binvoke_get_rest_api_call\(/.test(body)) verbs.add('GET');

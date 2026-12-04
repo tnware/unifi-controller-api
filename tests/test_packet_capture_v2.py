@@ -206,7 +206,7 @@ def test_empty_successful_command_ack_does_not_hide_committed_capture(method, co
 def test_malformed_command_ack_requires_status_reconciliation(method):
     reply = response()
     reply._content = b'not JSON'
-    with pytest.raises(UnifiDataError, match='reconcile status'):
+    with pytest.raises(UnifiDataError, match='read the state back'):
         invoke(controller([reply]), method)
 
 

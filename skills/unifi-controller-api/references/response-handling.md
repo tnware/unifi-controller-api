@@ -135,32 +135,30 @@ package improvement candidate, not a reason to expand live scope.
 
 When present in the installed version, `start_packet_capture_v2`,
 `get_packet_capture_status_v2`, `stop_packet_capture_v2` and
-`download_packet_capture_v2` use the native Network API, not gateway SSH.
-Start/stop require diagnostic-command authorization. Select the exact device MAC,
-network configuration `_id` and internal site name. Durations are seconds.
+`download_packet_capture_v2` use the Network API, not gateway SSH. Start and stop
+change device state: get approval as for other device commands. Use the exact
+device MAC, the network's `_id` and the internal site name. Durations are seconds.
 
-Check activity and coordinate ownership first: capture state and the downloadable
-artifact are device-scoped, with no SDK-generated job identity. Start can replace
-an existing archive; stop can affect another operator's capture. Command success
-may be an empty HTTP 200/204 (`None`); a malformed nonempty acknowledgement is an
-error whose outcome must be reconciled through status before retrying. Status is
-raw JSON, often a string; do not index it as a fabricated job object or coerce an
-unknown state to success. Acknowledgement, active capture, completed upload and
-file availability are separate observations.
+Each device has one capture and one archive, with no capture ID: start replaces the
+previous archive, and stop stops whatever is running, including another operator's
+capture. Check the status first. Start and stop can return `None` for an empty
+success; an unreadable acknowledgement raises, and the command may still have
+applied, so read the status before retrying. Status is raw JSON, usually a string;
+treat unknown states as not ready. A started capture, a finished upload and a
+downloadable archive are separate things to check.
 
-Download returns gzip archive **bytes**, not JSON, a URL or a local filename. It
-uses the existing TLS/session/timeout owner, rejects redirects, bounds the streamed
-body with `max_bytes` and closes it after reading or failure. Save locally using
-an operator-chosen path and restrictive permissions. Never log capture content,
-follow returned URLs, blindly extract tar paths or publish capture files with a
-public PR. The helpers don't delete the controller's retained artifact.
+Download returns gzip archive bytes, not JSON, a URL or a file. It uses the client's
+session, TLS and timeout, refuses redirects, stops at `max_bytes` and always closes
+the response. Save it to a path the operator chooses, with restrictive permissions.
+Never log capture content, follow returned URLs, extract tar paths without checking
+them, or attach captures to a public PR. The helpers don't delete the controller's
+copy.
 
-Qualify packet visibility with real control traffic before drawing conclusions.
-Hardware offload, truncation and unreported capture drops can limit the evidence,
-and native capture mode can itself affect the datapath. A changed transfer rate
-while capture is active is an observer effect to investigate, not proof of a
-specific dropping component. Do not enable SSH or alter offload to unblock this
-API path. See the documentation's Packet capture guide for usage and limits.
+Check what a capture can see with known traffic before drawing conclusions.
+Hardware offload, truncated packets and unreported drops limit what it shows, and
+capturing can itself slow traffic. A missing packet or a slower transfer during a
+capture isn't proof that a specific component dropped traffic. Don't enable SSH or
+change offload settings to work around this. See the docs' Packet capture guide.
 
 ## Model names
 
