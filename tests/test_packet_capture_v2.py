@@ -223,3 +223,69 @@ def test_streams_close_after_exhausted_or_failed_authentication(authentication_f
     assert first.close.call_count >= 1
     if not authentication_fails:
         second.close.assert_called_once()
+
+
+class CountingBody(io.BytesIO):
+    """A response body that records how many bytes were read from it."""
+
+    def __init__(self, data):
+        super().__init__(data)
+        self.bytes_read = 0
+
+    def read(self, size=-1):
+        chunk = super().read(size)
+        self.bytes_read += len(chunk)
+        return chunk
+
+
+BIG = 4 * 1024 * 1024
+LIMIT = 65536 + 8192  # the kept prefix plus one chunk
+
+
+@pytest.mark.parametrize('status', [404, 500])
+def test_streamed_error_body_is_read_only_up_to_a_limit(status):
+    reply = binary_reply(b'x' * BIG, status)
+    body = CountingBody(b'x' * BIG)
+    reply.raw = body
+    client = controller([reply])
+    with pytest.raises(UnifiAPIError) as caught:
+        invoke(client, METHODS[3])
+    assert caught.value.status_code == status
+    assert body.bytes_read <= LIMIT
+    assert caught.value.response_json is None and len(caught.value.response_text) <= 65536
+    reply.close.assert_called()
+
+
+def test_small_streamed_error_body_keeps_its_json():
+    error = {'meta': {'rc': 'error', 'msg': 'api.err.Example'}}
+    reply = binary_reply(json.dumps(error).encode(), 400)
+    with pytest.raises(UnifiAPIError) as caught:
+        invoke(controller([reply]), METHODS[3])
+    assert caught.value.response_json == error
+    assert 'api.err.Example' in str(caught.value)
+
+
+def test_streamed_redirect_body_is_not_read_by_requests():
+    body = CountingBody(b'x' * BIG)
+
+    class Adapter(BaseAdapter):
+        def send(self, request, **kwargs):
+            reply = requests.Response()
+            reply.status_code = 307
+            reply.headers['Location'] = 'https://external.example/capture'
+            reply.raw = body
+            reply.url = request.url
+            reply.request = request
+            return reply
+
+        def close(self):
+            pass
+
+    client = controller([])
+    client.session = requests.Session()
+    client.session.trust_env = False
+    client.session.mount('https://', Adapter())
+    with pytest.raises(UnifiAPIError, match='redirect refused'):
+        invoke(client, METHODS[3])
+    # requests would otherwise read the whole body to prepare Response.next.
+    assert body.bytes_read <= LIMIT

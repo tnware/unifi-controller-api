@@ -35,6 +35,42 @@ from .exceptions import (
 logger = get_logger(__name__)
 
 
+# The most of a streamed error body kept for the exception's details.
+_STREAMED_ERROR_LIMIT = 65536
+
+
+def _keep_streamed_redirect_unread(response: requests.Response, *args: Any, **kwargs: Any) -> requests.Response:
+    """Response hook for streamed requests: stop requests reading a redirect's body.
+
+    Even with allow_redirects=False, requests reads a redirect's whole body to
+    prepare Response.next. Without a Location header it doesn't; the caller still
+    refuses the redirect by its status code.
+    """
+    if response.is_redirect:
+        del response.headers['location']
+    return response
+
+
+def _streamed_error_details(response: requests.Response) -> Dict[str, Any]:
+    """Read at most _STREAMED_ERROR_LIMIT bytes of a streamed error body for UnifiAPIError."""
+    body = bytearray()
+    try:
+        for chunk in response.iter_content(chunk_size=8192):
+            body.extend(chunk)
+            if len(body) > _STREAMED_ERROR_LIMIT:
+                break
+    except (requests.exceptions.RequestException, AttributeError, OSError):
+        pass
+    data = None
+    if body and len(body) <= _STREAMED_ERROR_LIMIT:
+        try:
+            data = json.loads(bytes(body))
+        except ValueError:
+            data = None
+    text = bytes(body[:_STREAMED_ERROR_LIMIT]).decode('utf-8', errors='replace')
+    return {'status_code': response.status_code, 'response_text': text, 'response_json': data}
+
+
 def _error_kind(error: BaseException) -> str:
     """Describe an exception for logs without its message.
 
@@ -335,6 +371,7 @@ class UnifiController:
             request_kwargs['allow_redirects'] = allow_redirects
         if stream:
             request_kwargs['stream'] = True
+            request_kwargs['hooks'] = {'response': [_keep_streamed_redirect_unread]}
 
         if headers:
             request_kwargs['headers'] = headers
@@ -417,15 +454,13 @@ class UnifiController:
             if not isinstance(e, UnifiAuthenticationError):
                 error_msg = f"API {method} request to {url} failed: {str(e)}"
                 logger.error(f"API {method} request to {url} failed ({_error_kind(e)})")
+                error_response = getattr(e, "response", None)
+                # A streamed body is read only up to a limit; the exception would otherwise read all of it.
+                details = (_streamed_error_details(error_response) if stream and error_response is not None
+                           else {'response': error_response})
                 try:
-                    raise UnifiAPIError(
-                        error_msg,
-                        method=method,
-                        url=url,
-                        response=getattr(e, "response", None),
-                    ) from e
+                    raise UnifiAPIError(error_msg, method=method, url=url, **details) from e
                 finally:
-                    error_response = getattr(e, 'response', None)
                     if stream and error_response is not None:
                         error_response.close()
             else:
@@ -495,9 +530,9 @@ class UnifiController:
             timeout=timeout, allow_redirects=False, **stream_kwargs,
         )
         if 300 <= response.status_code < 400:
+            details = _streamed_error_details(response) if stream else {'response': response}
             try:
-                raise UnifiAPIError("Controller redirect refused", method=method.upper(),
-                                    url=url, response=response)
+                raise UnifiAPIError("Controller redirect refused", method=method.upper(), url=url, **details)
             finally:
                 if stream:
                     response.close()
