@@ -76,3 +76,23 @@ Report the resource class, safe change summary, readback and functional evidence
 remaining uncertainty and restoration outcome. Keep credentials, tokens, client
 identities and private payloads out of public issue/PR text. Authorization to
 operate a private controller is not authorization to publish its configuration.
+
+## DHCP and network addressing
+
+A DHCP pool is the range the gateway hands out within a subnet; it isn't a VLAN
+or a security boundary. Shrinking it doesn't end existing leases, so don't reuse
+the dropped addresses straight away. The DHCP/IP table can list offline clients
+that have reservations, and neither it nor the excluded-address view shows every
+address in use.
+
+Target networks and clients by `_id`. Clear a reservation with
+`set_client_fixed_ip(..., False)`, which keeps the client record; `forget_client`
+deletes the client's history. A custom DHCP option has an `_id` and a numeric
+code, and a network stores its value under `dhcpd_user_option_<_id>`. Remove the
+value from every network before deleting the option.
+
+Creating or deleting a network can make the gateway reprovision even when the
+network has no clients, and the controller can add or remove its own zone and
+policy entries with it. After a network change, check connectivity through the
+gateway, not just the stored record. If a write times out, read the state back
+instead of sending it again.

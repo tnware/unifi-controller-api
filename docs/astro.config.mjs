@@ -156,6 +156,7 @@ export default defineConfig({
             { slug: 'guides/sites-and-devices' },
             { slug: 'guides/clients', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/network-configuration' },
+            { slug: 'guides/dhcp', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/configuration-changes', label: 'Config changes', badge: { text: 'writes', variant: 'caution' } },
             { slug: 'guides/other-endpoints' },
             { slug: 'guides/firewall-rules', badge: { text: 'writes', variant: 'caution' } },

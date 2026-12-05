@@ -54,6 +54,8 @@ for net in controller.get_unifi_site_networkconf("default", raw=False):
 `purpose` tells LANs (`corporate`), guest networks (`guest`), WAN uplinks (`wan`) and VPNs apart. Pass `network_id`
 to fetch one network. The `_id` values here are what other calls take as `network_id`, for example
 [reserving a client's IP address](/unifi-controller-api/guides/clients/#changing-clients).
+To change DHCP pools and settings, reserve addresses, or create and delete networks, see
+[DHCP and addressing](/unifi-controller-api/guides/dhcp/).
 
 ## Switch port profiles
 

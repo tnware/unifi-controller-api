@@ -1,0 +1,143 @@
+---
+title: DHCP and addressing
+description: Change DHCP pools and settings, reserve addresses, manage custom DHCP options, and create or delete networks.
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+import Api from '../../../components/Api.astro';
+import MethodGroup from '../../../components/MethodGroup.astro';
+
+<Badge text="writes" variant="caution" /> A network's DHCP settings are part of its configuration, so most changes
+here are network updates: the pool, the lease time, what DHCP hands out and custom options. Reservations are set on
+client records. The [Configuration changes](/unifi-controller-api/guides/configuration-changes/#how-these-methods-work)
+conventions apply: pick objects by `_id`, read before you write, and read back after.
+
+<Aside type="caution" title="A change applies to the whole network">
+  Pool, subnet and DHCP mode changes affect every client on the network and can make the gateway reprovision.
+  Network and client records can hold credentials and identify people, so don't log them whole.
+</Aside>
+
+## Read the current state
+
+These methods take a network's `_id` from <Api name="UnifiController.get_unifi_site_networkconf" />, not its VLAN
+number or name. The network's pool runs from `dhcpd_start` to `dhcpd_stop`.
+
+```python
+site = "default"
+network = controller.get_unifi_site_networkconf(site, network_id=network_id)[0]
+print(network.get("dhcpd_start"), network.get("dhcpd_stop"))
+
+table = controller.get_dhcp_leases_v2(site, network_id)
+reservations = controller.get_dhcp_reservations(site, network_id)
+```
+
+<Api name="UnifiController.get_dhcp_leases_v2" /> returns the controller's DHCP/IP table, with its entries under
+`dhcp_lease_info`. Leave out `network_id` for the whole site. The table can include offline clients that have a
+reservation, so an entry isn't always a current lease. `lease_expiration_time` is in Unix seconds.
+
+<Api name="UnifiController.get_dhcp_reservations" /> returns the client records that have a fixed IP, for the site
+or one network. <Api name="UnifiController.get_dhcp_excluded_ips_v2" /> returns the controller's excluded-address
+view for a network.
+
+Before you pick an address, check the reservations, the table and any hosts you've given a static address. None of
+these lists shows every address in use on its own.
+
+## Change the pool
+
+Read the network, change the range and send the whole record back:
+
+```python
+network = controller.get_unifi_site_networkconf(site, network_id=network_id)[0]
+network["dhcpd_start"] = "192.0.2.100"
+network["dhcpd_stop"] = "192.0.2.200"
+controller.update_network_configuration(site, network_id, network)
+
+stored = controller.get_unifi_site_networkconf(site, network_id=network_id)[0]
+assert (stored["dhcpd_start"], stored["dhcpd_stop"]) == ("192.0.2.100", "192.0.2.200")
+```
+
+<Api name="UnifiController.update_network_configuration" /> sends the record as given. If someone edits the network
+between your read and your write, your write overwrites their change, so read just before you write.
+
+Shrinking the pool doesn't end existing leases, so clients can keep addresses outside the new range for a while.
+Don't give those addresses to static hosts straight away. Keep static addresses outside the pool, and use
+reservations for clients that should always get the same address.
+
+## Reservations
+
+To reserve an address for a client the controller doesn't know yet, use
+<Api name="UnifiController.create_dhcp_reservation" />. The client doesn't need to be online. To move or clear the
+reservation later, pass the returned `_id` to <Api name="UnifiController.set_client_fixed_ip" />:
+
+```python
+client = controller.create_dhcp_reservation(
+    site, "00:00:5e:00:53:01", network_id, "192.0.2.50", name="Front desk printer"
+)[0]
+
+controller.set_client_fixed_ip(site, client["_id"], True, network_id, "192.0.2.60")  # move it
+controller.set_client_fixed_ip(site, client["_id"], False)                           # clear it
+```
+
+If the controller already has a record for the client, call `set_client_fixed_ip` with its `_id` instead, as in
+[Changing clients](/unifi-controller-api/guides/clients/#changing-clients). The address has to be in the network's
+subnet, inside or outside the pool.
+
+Clearing a reservation keeps the client's record and history; `forget_client()` deletes them. Setting or clearing a
+reservation doesn't renew the client's lease or disconnect it, so the client gets the reserved address the next time
+it asks for one.
+
+## DHCP settings
+
+The DHCP server's settings are fields on the network. Change them with
+<Api name="UnifiController.update_network_configuration" />, the same way as the pool:
+
+| Setting | Fields |
+| --- | --- |
+| DHCP server on | `dhcpd_enabled: True`, `dhcp_relay_enabled: False` |
+| DHCP off | `dhcpd_enabled: False`, `dhcp_relay_enabled: False` |
+| DHCP relay | `dhcpd_enabled: False`, `dhcp_relay_enabled: True`, `dhcp_relay_servers` |
+| Lease time | `dhcpd_leasetime`, in seconds |
+| Gateway handed out | `dhcpd_gateway_enabled`, `dhcpd_gateway` |
+| DNS servers handed out | `dhcpd_dns_enabled`, `dhcpd_dns_1` to `dhcpd_dns_4` |
+| Domain name | `domain_name` |
+
+The controller checks the values when you save. IPv6 fields such as `dhcpdv6_start` are sent as given too.
+
+## Custom DHCP options
+
+A custom option has two parts: a definition, listed by <Api name="UnifiController.get_dhcp_options" />, and a value
+on each network that uses it. A network stores the value under `dhcpd_user_option_` followed by the definition's
+`_id`, not its numeric code:
+
+```python
+option = controller.create_dhcp_option(
+    site, {"name": "ExampleOption", "code": 224, "type": "text", "signed": False}
+)[0]
+
+network = controller.get_unifi_site_networkconf(site, network_id=network_id)[0]
+network[f"dhcpd_user_option_{option['_id']}"] = "example-value"
+controller.update_network_configuration(site, network_id, network)
+```
+
+To change a definition, pass it as read, with your changes, to <Api name="UnifiController.update_dhcp_option" />.
+The controller decides which codes and types it accepts.
+
+Before <Api name="UnifiController.delete_dhcp_option" />, remove the option's value from every network that has one.
+Deleting the definition doesn't remove the values, and the controller may refuse while networks still use it.
+
+## Create or delete a network
+
+<Api name="UnifiController.create_network_configuration" /> takes the network's configuration and returns the stored
+network with its new `_id`. Set the subnet, VLAN, DHCP mode and `enabled` yourself. The new network isn't assigned
+to any Wi-Fi network or switch port. The controller can fill in other fields and add its own zone and policy entries
+for the network, so check the fields you set rather than expecting the whole record back unchanged.
+
+<Api name="UnifiController.delete_network_configuration" /> deletes the network with that `_id`. Move Wi-Fi networks
+and switch ports off it first; the method doesn't detach them. Client history is kept. Read the networks afterwards
+to confirm it's gone.
+
+Creating or deleting a network can make the gateway reprovision, even when no clients use it.
+
+## Methods
+
+<MethodGroup id="dhcp" />
