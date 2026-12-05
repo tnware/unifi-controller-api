@@ -48,6 +48,7 @@ IDENTIFIERS: Dict[str, Any] = {
     "rule_ids": ["5f0000000000000000000010"],
     "policy_id": "5f0000000000000000000011",
     "profile_id": "5f0000000000000000000012",
+    "option_id": "5f0000000000000000000013",
     "record_id": "11111111-2222-4333-8444-555555555555",
     "url": ORIGIN + "/api/self",
     # request()/request_json(): a real verb and path, so the sweep reaches the transport.

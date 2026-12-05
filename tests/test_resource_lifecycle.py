@@ -16,6 +16,12 @@ CASES = [
     ('create_content_filtering_policy_v2', 'POST', '/v2/api/site/selected-site/content-filtering/create', 'create'),
     ('update_content_filtering_policy_v2', 'PUT', '/v2/api/site/selected-site/content-filtering/example-id', 'update'),
     ('delete_content_filtering_policy_v2', 'DELETE', '/v2/api/site/selected-site/content-filtering/example-id', 'delete'),
+    ('create_network_configuration', 'POST', '/api/s/selected-site/rest/networkconf', 'create'),
+    ('delete_network_configuration', 'DELETE', '/api/s/selected-site/rest/networkconf/example-id', 'delete'),
+    ('update_network_configuration', 'PUT', '/api/s/selected-site/rest/networkconf/example-id', 'update'),
+    ('create_dhcp_option', 'POST', '/api/s/selected-site/rest/dhcpoption', 'create'),
+    ('update_dhcp_option', 'PUT', '/api/s/selected-site/rest/dhcpoption/example-id', 'update'),
+    ('delete_dhcp_option', 'DELETE', '/api/s/selected-site/rest/dhcpoption/example-id', 'delete'),
     ('create_port_profile', 'POST', '/api/s/selected-site/rest/portconf', 'create'),
     ('update_port_profile', 'PUT', '/api/s/selected-site/rest/portconf/example-id', 'update'),
     ('delete_port_profile', 'DELETE', '/api/s/selected-site/rest/portconf/example-id', 'delete'),
@@ -27,7 +33,7 @@ CASES = [
 
 def returned(case, body):
     """Port-profile methods return the data list, like the other /api/s methods."""
-    return body['data'] if case[0].endswith('port_profile') else body
+    return body['data'] if case[2].startswith('/api/s/') else body
 
 
 def invoke(client, case, site='selected-site', identifier='example-id', payload=None):
@@ -160,7 +166,7 @@ def test_known_empty_deletion_success_needs_no_json_or_second_request(case, stat
     reply = response(status=status)
     reply._content = b''
     client = controller([reply])
-    assert invoke(client, case) == ([] if case[0] == 'delete_port_profile' else None)
+    assert invoke(client, case) == ([] if case[2].startswith('/api/s/') else None)
     assert len(client.session.calls) == 1
 
 

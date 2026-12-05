@@ -28,6 +28,17 @@ for (const [name, row] of rows) {
   if (expected === 'read') assert(!/Changes controller state|Deletes controller data/.test(row.text), name);
 }
 const endpoints = {
+  create_network_configuration: ['POST', '/api/s/{site_name}/rest/networkconf'],
+  update_network_configuration: ['PUT', '/api/s/{site_name}/rest/networkconf/{network_id}'],
+  delete_network_configuration: ['DELETE', '/api/s/{site_name}/rest/networkconf/{network_id}'],
+  get_dhcp_leases_v2: ['GET', '/v2/api/site/{site_name}/active-leases'],
+  get_dhcp_excluded_ips_v2: ['GET', '/v2/api/site/{site_name}/excluded-ips/{network_id}'],
+  get_dhcp_reservations: ['GET', '/api/s/{site_name}/rest/user'],
+  create_dhcp_reservation: ['POST', '/api/s/{site_name}/rest/user'],
+  get_dhcp_options: ['GET', '/api/s/{site_name}/rest/dhcpoption'],
+  create_dhcp_option: ['POST', '/api/s/{site_name}/rest/dhcpoption'],
+  update_dhcp_option: ['PUT', '/api/s/{site_name}/rest/dhcpoption/{option_id}'],
+  delete_dhcp_option: ['DELETE', '/api/s/{site_name}/rest/dhcpoption/{option_id}'],
   start_packet_capture_v2: ['POST', '/v2/api/site/{site_name}/pcap-start'],
   get_packet_capture_status_v2: ['GET', '/v2/api/site/{site_name}/pcap-status/{mac}'],
   stop_packet_capture_v2: ['POST', '/v2/api/site/{site_name}/pcap-stop/{mac}'],
@@ -79,4 +90,16 @@ const group = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-configuration-comma
 assert(group && plain(group).includes('8 writes') && plain(group).includes('4 deletes'), 'Lifecycle capability counts must retain destructive calls');
 const wifi = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-wifi-diagnostics"[^>]*>([\s\S]*?)<\/a>/)?.[1];
 assert(wifi && plain(wifi).includes('6 reads') && !/writes|deletes/.test(plain(wifi)), 'Wi-Fi query POSTs must count as reads');
+assert(rows.get('get_dhcp_leases_v2').text.replace(/\s/g, '').includes('/v2/api/site/{site_name}/active-leases/{network_id}'), 'Selected-network lease endpoint');
+const dhcp = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-dhcp"[^>]*>([\s\S]*?)<\/a>/)?.[1];
+const dhcpNames = Object.keys(endpoints).filter((name) => name.includes('dhcp') || name.endsWith('_network_configuration'));
+const dhcpCounts = dhcpNames.reduce((counts, name) => {
+  const effect = rows.get(name).effect;
+  counts[effect] = (counts[effect] ?? 0) + 1;
+  return counts;
+}, {});
+for (const [effect, count] of Object.entries(dhcpCounts)) {
+  const label = effect === 'destructive' ? 'deletes' : effect === 'write' ? 'writes' : 'reads';
+  assert(dhcp && plain(dhcp).includes(`${count} ${label}`), `DHCP ${label} count`);
+}
 console.log(`Verified ${rows.size} rendered method labels, ${Object.keys(endpoints).length} endpoints and homepage counts.`);
