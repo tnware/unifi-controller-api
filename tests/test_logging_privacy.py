@@ -66,6 +66,11 @@ NON_TEXT: Dict[str, Any] = {
     "tx_power": 10,
     "sites": [{"name": "default", "desc": "Default"}],
 }
+# Methods that validate an argument locally get a valid value for it, so the
+# sweep reaches the controller; their free-form arguments still carry the canary.
+VALID_ARGUMENTS: Dict[str, Dict[str, Any]] = {
+    "create_dhcp_reservation": {"fixed_ip": "192.0.2.50", "name": CANARY},
+}
 # A controller record that carries secrets and lacks the fields most models require.
 RECORD = {"name": CANARY, "desc": CANARY, "x_passphrase": CANARY, "msg": CANARY, "unexpected": CANARY}
 
@@ -149,7 +154,15 @@ def arguments_for(name: str) -> Dict[str, Any]:
             kwargs[param.name] = True
         else:
             kwargs[param.name] = CANARY
+    kwargs.update(VALID_ARGUMENTS.get(name, {}))
     return kwargs
+
+
+@pytest.mark.parametrize("name", sorted(VALID_ARGUMENTS))
+def test_methods_with_validated_arguments_reach_the_controller(name):
+    controller = make_controller("records")
+    getattr(controller, name)(**arguments_for(name))
+    assert controller.session.calls == 1
 
 
 @pytest.mark.parametrize("mode", ["records", "http_error", "error_envelope", "not_json", "transport"])

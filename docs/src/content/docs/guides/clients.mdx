@@ -78,7 +78,8 @@ controller.set_client_fixed_ip("default", client_id, True, network_id=lan_id, fi
 
 `network_id` is the `_id` of a network from
 [`get_unifi_site_networkconf`](/unifi-controller-api/guides/network-configuration/). Pass `False` as the third
-argument to remove the reservation.
+argument to remove the reservation. To reserve an address for a client the controller hasn't seen yet, see
+[Reservations](/unifi-controller-api/guides/dhcp/#reservations).
 
 ### Guest access
 

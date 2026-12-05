@@ -79,21 +79,20 @@ operate a private controller is not authorization to publish its configuration.
 
 ## DHCP and network addressing
 
-A DHCP pool is an allocation range within a subnet, not a VLAN or security
-boundary. Shrinking it does not revoke existing leases or immediately free those
-addresses for static reuse. The DHCP/IP table may include offline configured
-reservations; neither it nor the computed excluded-address view proves an IP is
-unused or provides an arbitrary exclusion-range editor.
+A DHCP pool is the range the gateway hands out within a subnet; it isn't a VLAN
+or a security boundary. Shrinking it doesn't end existing leases, so don't reuse
+the dropped addresses straight away. The DHCP/IP table can list offline clients
+that have reservations, and neither it nor the excluded-address view shows every
+address in use.
 
-Use the actual network and client record IDs. Clear a reservation with
-`set_client_fixed_ip(..., False)` to retain its client/history; `forget_client`
-is a separate destructive operation. Custom option definitions have an `_id`
-and a numeric code: per-network `dhcpd_user_option_<id>` keys use the definition
-ID. Remove network references before deleting a definition.
+Target networks and clients by `_id`. Clear a reservation with
+`set_client_fixed_ip(..., False)`, which keeps the client record; `forget_client`
+deletes the client's history. A custom DHCP option has an `_id` and a numeric
+code, and a network stores its value under `dhcpd_user_option_<_id>`. Remove the
+value from every network before deleting the option.
 
-Network creation/deletion can provision the gateway and create/remove
-controller-owned zone membership, policies and UI metadata, even when the new
-network has no clients. Bound temporary fixtures by exact owned IDs and verify
-these dependencies disappear, alongside unchanged pre-existing configuration.
-Separate short provisioning telemetry transitions from actual DNS/HTTPS or
-client-connectivity failures, and never replay an ambiguous write while waiting.
+Creating or deleting a network can make the gateway reprovision even when the
+network has no clients, and the controller can add or remove its own zone and
+policy entries with it. After a network change, check connectivity through the
+gateway, not just the stored record. If a write times out, read the state back
+instead of sending it again.

@@ -2169,40 +2169,81 @@ class UnifiController:
             return raw_results
 
     def create_network_configuration(self, site_name: str, payload: Dict[str, Any]) -> List[Dict[str, Any]]:
-        """Create a network, including its DHCP configuration.
+        """Create a network, including its DHCP settings.
 
         Args:
             site_name: The site's internal name, such as ``default``.
-            payload: The controller's network configuration. Set VLAN, subnet,
-                DHCP mode and enabled state deliberately; do not copy another
-                network's identity. Unknown fields are sent unchanged.
+            payload: The network's configuration. Set its subnet, VLAN, DHCP mode
+                and ``enabled`` yourself, and don't copy ``_id`` or ``site_id`` from
+                another network. Fields are sent as given.
 
         Returns:
-            The data list with the stored network and its new ``_id``.
+            The controller's data list, holding the stored network and its new
+            ``_id``.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The network may still
+                have been created, so read the networks back before trying again.
 
         Note:
-            Creating a routed network can provision the gateway. This does not
-            assign it to an SSID or a switch port.
+            Creating a network can make the gateway reprovision. The new network
+            isn't assigned to any Wi-Fi network or switch port.
         """
         self._validate_site_name(site_name)
         self._validate_configuration_payload(payload)
         path = f'/api/s/{site_name}/rest/networkconf'
         return self._written_records(self.request_json('POST', path, json_payload=payload), 'network configuration')
 
+    def update_network_configuration(
+        self, site_name: str, network_id: str, payload: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        """Update a network's configuration, including its DHCP settings.
+
+        The change applies to every client on the network. Start from the network
+        as read and change only what you mean to. The controller validates the
+        payload; this method doesn't pick a subnet, allocate addresses or end
+        leases.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            network_id: The network's ``_id``, not its VLAN number.
+            payload: The network with your changes. An ``_id`` in it must match
+                ``network_id``. DHCP fields include ``dhcpd_start``,
+                ``dhcpd_stop`` and ``dhcpd_leasetime`` (in seconds).
+
+        Returns:
+            The controller's data list, holding the stored network with all fields
+            retained.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The change may still
+                have been applied, so read the network back before trying again.
+
+        Note:
+            Shrinking a DHCP pool doesn't end existing leases, so don't reuse the
+            addresses it drops straight away.
+        """
+        self._validate_site_name(site_name)
+        self._validate_resource_id(network_id)
+        self._validate_configuration_payload(payload, network_id)
+        path = f'/api/s/{site_name}/rest/networkconf/{network_id}'
+        return self._written_records(self.request_json('PUT', path, json_payload=payload), 'network configuration')
+
     def delete_network_configuration(self, site_name: str, network_id: str) -> List[Dict[str, Any]]:
-        """Delete a network by its ``_id`` without requesting reference removal.
+        """Delete a network.
 
         Args:
             site_name: The site's internal name, such as ``default``.
             network_id: The network's ``_id``.
 
         Returns:
-            The controller's data list, normally empty.
+            The controller's data list, usually empty.
 
         Note:
-            Deleting a network can interrupt its clients and provision the
-            gateway. This does not detach ports/SSIDs, force deletion, or remove
-            client history. Resolve dependencies before deleting.
+            Deleting a network can interrupt its clients and make the gateway
+            reprovision. This method doesn't detach the network from Wi-Fi
+            networks or switch ports, so move those off it first. Client history
+            is kept.
         """
         self._validate_site_name(site_name)
         self._validate_resource_id(network_id)
@@ -2210,19 +2251,56 @@ class UnifiController:
         envelope = self._send_command('DELETE', path)
         return [] if envelope is None else self._written_records(envelope, 'network configuration')
 
-    def get_dhcp_reservations(
+    def get_dhcp_leases_v2(
         self, site_name: str, network_id: Optional[str] = None
-    ) -> List[Dict[str, Any]]:
-        """Read configured fixed-IP reservations, including offline clients.
+    ) -> Dict[str, Any]:
+        """Read the DHCP/IP table for the site or one network.
 
         Args:
             site_name: The site's internal name, such as ``default``.
-            network_id: Optionally filter by this network's exact ``_id``.
+            network_id: A network's ``_id``. Leave it out for the whole site.
 
         Returns:
-            Configured client records whose ``use_fixedip`` is true, retaining
-            all fields. Filtering is local; these aren't active DHCP leases.
-            Records can identify clients, so don't log the complete list.
+            The controller's object, including ``dhcp_lease_info`` and unknown
+            fields. It can list offline clients that have a reservation, not just
+            current leases, and ``lease_expiration_time`` is in Unix seconds.
+            Entries identify clients, so don't log the whole object. An address
+            that isn't listed may still be in use.
+        """
+        if network_id is not None:
+            self._validate_resource_id(network_id)
+            return self._get_site_object_v2(site_name, f'active-leases/{network_id}')
+        return self._get_site_object_v2(site_name, 'active-leases')
+
+    def get_dhcp_excluded_ips_v2(self, site_name: str, network_id: str) -> Dict[str, Any]:
+        """Read the controller's excluded-address view for a network.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            network_id: The network's ``_id``.
+
+        Returns:
+            The controller's object, unknown fields included. The controller
+            computes it, so there's no method to edit it, and it isn't a complete
+            list of the addresses in use.
+        """
+        self._validate_resource_id(network_id)
+        return self._get_site_object_v2(site_name, f'excluded-ips/{network_id}')
+
+    def get_dhcp_reservations(
+        self, site_name: str, network_id: Optional[str] = None
+    ) -> List[Dict[str, Any]]:
+        """Read the site's fixed-IP reservations, including offline clients'.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            network_id: Only return reservations on the network with this ``_id``.
+
+        Returns:
+            The configured client records whose ``use_fixedip`` is true, with all
+            fields retained. These are reservations, not current leases. The
+            controller returns every configured client and the filtering happens
+            here. Records identify clients, so don't log the whole list.
         """
         self._validate_site_name(site_name)
         if network_id is not None:
@@ -2239,24 +2317,32 @@ class UnifiController:
         self, site_name: str, mac: str, network_id: str, fixed_ip: str, *,
         name: Optional[str] = None
     ) -> List[Dict[str, Any]]:
-        """Create an IPv4 reservation for a client that need not be online.
+        """Reserve an IPv4 address for a client the controller doesn't know yet.
+
+        The client doesn't need to be online.
 
         Args:
             site_name: The site's internal name, such as ``default``.
-            mac: The real client's MAC address. Supported MAC formatting is
-                normalized by the client's existing MAC normalizer.
-            network_id: The network's ``_id``.
-            fixed_ip: The requested IPv4 address in that network's subnet.
-            name: An optional client alias.
+            mac: The client's MAC address, with colons, hyphens, dots or no
+                separators.
+            network_id: The ``_id`` of the network the address is on.
+            fixed_ip: The IPv4 address to reserve, inside that network's subnet.
+            name: A name for the client.
 
         Returns:
-            The data list holding the configured client. Keep its ``_id`` for
-            ``set_client_fixed_ip`` updates or clearing the reservation.
+            The controller's data list, holding the new client record. Keep its
+            ``_id`` to change or clear the reservation with ``set_client_fixed_ip``.
+
+        Raises:
+            ValueError: If the MAC or IPv4 address isn't valid.
+            UnifiDataError: If the response has no data list. The reservation may
+                still have been created, so read the reservations back before
+                trying again.
 
         Note:
-            Check existing clients/reservations first. This creates configuration;
-            it does not renew a lease, disconnect a client or prove the address
-            is unused. Clearing ``use_fixedip`` retains the client history.
+            If the controller already has a record for the client, use
+            ``set_client_fixed_ip`` with its ``_id`` instead. A reservation doesn't
+            renew the client's lease or disconnect it.
         """
         self._validate_site_name(site_name)
         self._validate_resource_id(network_id)
@@ -2278,80 +2364,11 @@ class UnifiController:
         path = f'/api/s/{site_name}/rest/user'
         return self._written_records(self.request_json('POST', path, json_payload=payload), 'DHCP reservation')
 
-    def update_network_configuration(
-        self, site_name: str, network_id: str, payload: Dict[str, Any]
-    ) -> List[Dict[str, Any]]:
-        """Update a network's configuration, including its DHCP settings.
-
-        This can change addressing and connectivity for the whole network. Start
-        from a fresh raw network record, retain unrelated/unknown fields, and
-        change only the intended settings. The controller validates the payload;
-        this method does not infer a subnet, allocate addresses or reclaim leases.
-
-        Args:
-            site_name: The site's internal name, such as ``default``.
-            network_id: The network's ``_id``, not a VLAN number.
-            payload: The network configuration with the intended changes. An
-                ``_id`` in it must match ``network_id``. DHCP fields include
-                ``dhcpd_start``, ``dhcpd_stop`` and ``dhcpd_leasetime`` (seconds).
-
-        Returns:
-            The controller's data list with the stored network, unknown fields
-            included. Read it back to confirm the effective configuration.
-
-        Raises:
-            UnifiDataError: If the reply has no data list. The update may still
-                have applied; read the network before trying again.
-
-        Note:
-            Shrinking a DHCP pool does not revoke existing leases or make the
-            excluded addresses immediately safe to reuse. A pool is not a VLAN
-            or an access-control boundary.
-        """
-        self._validate_site_name(site_name)
-        self._validate_resource_id(network_id)
-        self._validate_configuration_payload(payload, network_id)
-        path = f'/api/s/{site_name}/rest/networkconf/{network_id}'
-        return self._written_records(self.request_json('PUT', path, json_payload=payload), 'network configuration')
-
-    def get_dhcp_leases_v2(
-        self, site_name: str, network_id: Optional[str] = None
-    ) -> Dict[str, Any]:
-        """Read the DHCP/IP table for the site or one network.
-
-        Args:
-            site_name: The site's internal name, such as ``default``.
-            network_id: A network's ``_id``; omit for the site-wide view.
-
-        Returns:
-            The complete controller object, including ``dhcp_lease_info`` and
-            unknown fields. It can include offline configured reservations,
-            not just negotiated leases. Entries identify clients/devices and contain
-            ``lease_expiration_time`` in Unix seconds. This is a snapshot, not
-            an address allocator or proof that an absent address is unused.
-        """
-        if network_id is not None:
-            self._validate_resource_id(network_id)
-            return self._get_site_object_v2(site_name, f'active-leases/{network_id}')
-        return self._get_site_object_v2(site_name, 'active-leases')
-
-    def get_dhcp_excluded_ips_v2(self, site_name: str, network_id: str) -> Dict[str, Any]:
-        """Read the controller's excluded-address view for a network.
-
-        Args:
-            site_name: The site's internal name, such as ``default``.
-            network_id: The network's ``_id``.
-
-        Returns:
-            The whole computed object, preserving unknown fields. This does not
-            create exclusions or establish support for arbitrary holes inside a
-            DHCP pool. Do not use it alone as an address-conflict check.
-        """
-        self._validate_resource_id(network_id)
-        return self._get_site_object_v2(site_name, f'excluded-ips/{network_id}')
-
     def get_dhcp_options(self, site_name: str) -> List[Dict[str, Any]]:
-        """List custom DHCP option definitions, not their per-network values.
+        """List the site's custom DHCP option definitions.
+
+        Each network stores its own value for an option in its configuration, not
+        here.
 
         Args:
             site_name: The site's internal name, such as ``default``.
@@ -2370,14 +2387,21 @@ class UnifiController:
     def create_dhcp_option(self, site_name: str, payload: Dict[str, Any]) -> List[Dict[str, Any]]:
         """Create a custom DHCP option definition.
 
+        Creating a definition doesn't give it a value on any network.
+
         Args:
             site_name: The site's internal name, such as ``default``.
-            payload: The definition as accepted by the controller, including its
-                name, code and type. Creating a definition does not assign its
-                value to a network.
+            payload: The definition, including its name, numeric ``code`` and
+                ``type``. Fields are sent as given.
 
         Returns:
-            The data list containing the stored definition and its ``_id``.
+            The controller's data list, holding the stored definition and its new
+            ``_id``.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The definition may
+                still have been created, so read the definitions back before trying
+                again.
         """
         self._validate_site_name(site_name)
         self._validate_configuration_payload(payload)
@@ -2392,15 +2416,19 @@ class UnifiController:
         Args:
             site_name: The site's internal name, such as ``default``.
             option_id: The definition's ``_id``, not its numeric DHCP code.
-            payload: The definition as read, with your changes. An ``_id`` in
-                it must match ``option_id``; unknown fields are sent unchanged.
+            payload: The definition as read, with your changes. An ``_id`` in it
+                must match ``option_id``. Fields are sent as given.
 
         Returns:
-            The controller's data list containing the updated definition.
+            The controller's data list, holding the stored definition.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The change may still
+                have been applied, so read the definition back before trying again.
 
         Note:
-            A definition can be referenced by multiple networks. This does not
-            update their ``dhcpd_user_option_<option_id>`` values.
+            This doesn't change the option's value on any network. Networks store
+            it under ``dhcpd_user_option_<option_id>``.
         """
         self._validate_site_name(site_name)
         self._validate_resource_id(option_id)
@@ -2409,18 +2437,19 @@ class UnifiController:
         return self._written_records(self.request_json('PUT', path, json_payload=payload), 'DHCP option')
 
     def delete_dhcp_option(self, site_name: str, option_id: str) -> List[Dict[str, Any]]:
-        """Delete a custom DHCP option definition by its ``_id``.
+        """Delete a custom DHCP option definition.
 
         Args:
             site_name: The site's internal name, such as ``default``.
-            option_id: The definition's ``_id``, not the DHCP option code.
+            option_id: The definition's ``_id``, not its numeric DHCP code.
 
         Returns:
-            The controller's data list, normally empty.
+            The controller's data list, usually empty.
 
         Note:
-            Check network references first. This does not remove per-network
-            values and does not promise that a referenced definition is deletable.
+            Remove the option's value from every network first. This method
+            doesn't, and the controller may refuse to delete a definition that's
+            still in use.
         """
         self._validate_site_name(site_name)
         self._validate_resource_id(option_id)
