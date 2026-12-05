@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/tnware/unifi-controller-api/compare/v0.5.0...v0.6.0) (2026-12-05)
+
+
+### Features
+
+* add DHCP and network addressing operations ([#54](https://github.com/tnware/unifi-controller-api/issues/54)) ([6cec15e](https://github.com/tnware/unifi-controller-api/commit/6cec15e530587efb32fe9aee96507915f498e819))
+* add native packet capture lifecycle and downloads ([#52](https://github.com/tnware/unifi-controller-api/issues/52)) ([81596bd](https://github.com/tnware/unifi-controller-api/commit/81596bd9d803ab8fc6c1812f4ecca207067a35ff))
+
 ## [0.5.0](https://github.com/tnware/unifi-controller-api/compare/v0.4.0...v0.5.0) (2026-12-03)
 
 
