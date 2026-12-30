@@ -69,6 +69,9 @@ NON_TEXT: Dict[str, Any] = {
 # Methods that validate an argument locally get a valid value for it, so the
 # sweep reaches the controller; their free-form arguments still carry the canary.
 VALID_ARGUMENTS: Dict[str, Dict[str, Any]] = {
+    "set_site_snmp_settings": {
+        "payload": {"key": "snmp", "enabled": True, "community": CANARY, "enabledV3": False},
+    },
     "create_dhcp_reservation": {"fixed_ip": "192.0.2.50", "name": CANARY},
 }
 # A controller record that carries secrets and lacks the fields most models require.
