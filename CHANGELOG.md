@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.0](https://github.com/tnware/unifi-controller-api/compare/v0.6.0...v0.7.0) (2026-12-30)
+
+
+### Features
+
+* configure site-wide SNMP monitoring ([#55](https://github.com/tnware/unifi-controller-api/issues/55)) ([a6a7e35](https://github.com/tnware/unifi-controller-api/commit/a6a7e357c263325c5cc5aa9baad406cddac13bf6))
+
+
+### Bug Fixes
+
+* honor V2 client history and traffic usage filters ([#56](https://github.com/tnware/unifi-controller-api/issues/56)) ([b037bbb](https://github.com/tnware/unifi-controller-api/commit/b037bbb9e064ec17e305ba7bcfecbd82e13c871d))
+
 ## [0.6.0](https://github.com/tnware/unifi-controller-api/compare/v0.5.0...v0.6.0) (2026-12-05)
 
 
