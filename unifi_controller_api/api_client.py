@@ -1114,6 +1114,20 @@ class UnifiController:
         """
         return self._get_site_collection_v2(site_name, 'firewall-app-blocks')
 
+    def get_site_topology_v2(self, site_name: str) -> Dict[str, Any]:
+        """Read the site's live network topology, not Wi-Fi roaming history.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+
+        Returns:
+            The complete snapshot object, including any unknown fields. Match
+            ``vertices`` by MAC. Each edge links ``uplink_mac`` (parent) to
+            ``downlink_mac`` (child). The controller can omit intermediate
+            switches or retain offline devices.
+        """
+        return self._get_site_object_v2(site_name, 'topology/snapshot/live')
+
     def get_wireless_links_v2(self, site_name: str) -> List[Dict[str, Any]]:
         """Read wireless uplink and downlink relationships for site devices.
 

@@ -97,6 +97,26 @@ Codes it doesn't know are copied through unchanged, so `model_name` is never emp
 The [device catalogue](/unifi-controller-api/reference/devices/) lists every model code the package can name, with its
 SKU and recorded hardware details.
 
+## Live topology
+
+<Api name="UnifiController.get_site_topology_v2" /> returns the graph shown in the site's topology view.
+Use `gateway_mac` to locate the gateway when present. Match each edge to its parent and child by MAC:
+
+```python
+snapshot = controller.get_site_topology_v2("default")
+vertices = {v["mac"].lower(): v for v in snapshot.get("vertices", []) if v.get("mac")}
+for edge in snapshot.get("edges", []):
+    parent = vertices.get((edge.get("uplink_mac") or "").lower())
+    child = vertices.get((edge.get("downlink_mac") or "").lower())
+    if parent and child:
+        print(parent.get("type"), edge.get("uplink_port_number"), child.get("type"))
+```
+
+A wired edge may include port numbers and `rate_mbps`. A wireless edge may include `essid` and
+`wireless_links`. The graph can include offline devices and omit intermediate switches, so an edge
+doesn't prove a direct cable connection. For historical Wi-Fi transitions, use the
+<Api name="UnifiController.get_wifi_roaming_topology_v2" /> query instead.
+
 ## Devices across every site
 
 <Api name="UnifiController.devices_report" /> fetches the detailed device list of each site you pass and returns

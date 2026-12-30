@@ -89,6 +89,7 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
     names: [
       'get_unifi_site',
       'get_unifi_site_health',
+      'get_site_topology_v2',
       'get_site_settings',
       'get_dashboard_metrics',
       'get_site_admins',
