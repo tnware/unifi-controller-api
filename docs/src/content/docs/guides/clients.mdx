@@ -29,7 +29,19 @@ Newer Network applications also serve a v2 endpoint that includes traffic usage 
 active = controller.get_active_clients_v2("default", include_unifi_devices=False)
 ```
 
+Pass `include_traffic_usage=False` to skip usage statistics. When enabled (the default), the controller
+can include fields such as `usage_bytes`. A missing field is not a zero counter.
+
 ## Clients that have left
+
+`get_offline_clients_v2` requests all retained offline history by default (`within_hours=0`), excluding
+blocked clients. Use a positive lookback for recent departures, or set `only_non_blocked=False` to
+remove the non-blocked filter:
+
+```python
+recent = controller.get_offline_clients_v2("default", within_hours=24)
+retained = controller.get_offline_clients_v2("default", only_non_blocked=False)
+```
 
 | You want                                        | Call                                                          |
 | ----------------------------------------------- | ------------------------------------------------------------- |
