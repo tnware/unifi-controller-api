@@ -4655,13 +4655,11 @@ class UnifiController:
         Returns:
             Raw API response from the V2 endpoint.
         """
-        # Note the V2 API path structure
         uri = f"{self.controller_url}/v2/api/site/{site_name}/clients/active"
         params = {
-            'include_traffic_usage': include_traffic_usage,
-            'include_unifi_devices': include_unifi_devices,
+            'includeTrafficUsage': 'true' if include_traffic_usage else 'false',
+            'includeUnifiDevices': 'true' if include_unifi_devices else 'false',
         }
-        # V2 API endpoints seem to often use GET with query params
         full_uri = uri + "?" + requests.compat.urlencode(params)
 
         logger.info(
@@ -4708,9 +4706,9 @@ class UnifiController:
         """
         uri = f"{self.controller_url}/v2/api/site/{site_name}/clients/history"
         params = {
-            'only_non_blocked': only_non_blocked,
-            'include_unifi_devices': include_unifi_devices,
-            'within_hours': within_hours,
+            'onlyNonBlocked': 'true' if only_non_blocked else 'false',
+            'includeUnifiDevices': 'true' if include_unifi_devices else 'false',
+            'withinHours': within_hours,
         }
         full_uri = uri + "?" + requests.compat.urlencode(params)
 
