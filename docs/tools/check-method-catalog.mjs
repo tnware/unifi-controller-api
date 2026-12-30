@@ -69,6 +69,7 @@ const endpoints = {
   get_static_dns_devices_v2: ['GET', '/v2/api/site/{site_name}/static-dns/devices'],
   get_mdns_services_v2: ['GET', '/v2/api/site/{site_name}/lan/mdns'],
   get_firewall_application_blocks_v2: ['GET', '/v2/api/site/{site_name}/firewall-app-blocks'],
+  get_site_topology_v2: ['GET', '/v2/api/site/{site_name}/topology/snapshot/live'],
   get_wireless_links_v2: ['GET', '/v2/api/site/{site_name}/device/wireless-links'],
   get_device_wireless_links_v2: ['GET', '/v2/api/site/{site_name}/device/{device_mac}/wireless-links'],
 };
