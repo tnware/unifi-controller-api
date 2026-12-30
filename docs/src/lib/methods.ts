@@ -234,6 +234,7 @@ const GROUPS: { id: string; label: string; guide?: string; names: string[] }[] =
     label: 'Configuration changes',
     guide: 'guides/configuration-changes/',
     names: [
+      'set_site_snmp_settings',
       'create_qos_rule_v2',
       'update_qos_rule_v2',
       'delete_qos_rules_v2',

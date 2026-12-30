@@ -1,6 +1,6 @@
 ---
 title: Configuration changes
-description: Create, replace and delete QoS rules, content filtering policies, switch port profiles and static DNS records.
+description: Configure site-wide SNMP monitoring and manage QoS rules, content filtering policies, switch port profiles and static DNS records.
 ---
 
 import { Aside, Badge } from '@astrojs/starlight/components';
@@ -31,6 +31,34 @@ controller state**, and the delete methods **Deletes controller data**. To read 
   yourself.
 - Keep the `_id` the controller returns, and read the object back after every write. A timeout or an unreadable
   response doesn't mean the controller rejected the change, so check before you create anything again.
+
+## Site-wide SNMP monitoring
+
+<Api name="UnifiController.set_site_snmp_settings" /> affects **all supported devices in the site**, not one
+router or switch. It takes the `snmp` section, not an object ID. `enabled` controls v1 and v2c together;
+`enabledV3` controls v3 separately. Read the section first so you don't disable an existing version or
+replace another monitor's credentials.
+
+This example only sets up v1/v2c on a site with no saved SNMP section. Supply a non-default community
+through your secret store. Anyone who knows it and can reach the service can read monitoring data.
+V1/v2c sends the community in clear text, so restrict access to trusted monitoring hosts.
+
+```python
+settings = controller.get_site_settings("default")
+if any(section.get("key") == "snmp" for section in settings):
+    raise RuntimeError("Review the existing SNMP settings before replacing them")
+
+controller.set_site_snmp_settings("default", {
+    "key": "snmp",
+    "enabled": True,
+    "community": community,
+    "enabledV3": False,
+})
+saved = next(s for s in controller.get_site_settings("default") if s.get("key") == "snmp")
+```
+
+Don't log the settings or the returned data list. Check the saved flags and poll a supported device from
+your monitoring host to verify that it responds.
 
 ## QoS rules
 

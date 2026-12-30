@@ -43,6 +43,7 @@ const endpoints = {
   get_packet_capture_status_v2: ['GET', '/v2/api/site/{site_name}/pcap-status/{mac}'],
   stop_packet_capture_v2: ['POST', '/v2/api/site/{site_name}/pcap-stop/{mac}'],
   download_packet_capture_v2: ['GET', '/v2/api/site/{site_name}/pcap-get/{mac}'],
+  set_site_snmp_settings: ['POST', '/api/s/{site_name}/set/setting/snmp'],
   create_qos_rule_v2: ['POST', '/v2/api/site/{site_name}/qos-rules'],
   update_qos_rule_v2: ['PUT', '/v2/api/site/{site_name}/qos-rules/{rule_id}'],
   delete_qos_rules_v2: ['POST', '/v2/api/site/{site_name}/qos-rules/batch-delete'],
@@ -87,7 +88,7 @@ const home = plain(await load('../dist/index.html'));
 assert(home.includes(`${rows.size} public methods`), 'Homepage total must match rendered catalog');
 const homepageHtml = await load('../dist/index.html');
 const group = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-configuration-commands"[^>]*>([\s\S]*?)<\/a>/)?.[1];
-assert(group && plain(group).includes('8 writes') && plain(group).includes('4 deletes'), 'Lifecycle capability counts must retain destructive calls');
+assert(group && plain(group).includes('9 writes') && plain(group).includes('4 deletes'), 'Lifecycle capability counts must retain destructive calls');
 const wifi = homepageHtml.match(/<a\b[^>]*href="[^"]*#group-wifi-diagnostics"[^>]*>([\s\S]*?)<\/a>/)?.[1];
 assert(wifi && plain(wifi).includes('6 reads') && !/writes|deletes/.test(plain(wifi)), 'Wi-Fi query POSTs must count as reads');
 assert(rows.get('get_dhcp_leases_v2').text.replace(/\s/g, '').includes('/v2/api/site/{site_name}/active-leases/{network_id}'), 'Selected-network lease endpoint');

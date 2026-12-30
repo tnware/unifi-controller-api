@@ -4846,6 +4846,41 @@ class UnifiController:
         #       or a single large UnifiSiteSettings container.
         return raw_results
 
+    def set_site_snmp_settings(self, site_name: str, payload: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """Set SNMP monitoring for supported devices across a site.
+
+        Read the ``snmp`` section with ``get_site_settings`` first. The controller
+        can omit it when SNMP hasn't been configured. Version 1 and 2c share one
+        switch and a read-only community. Version 3 has its own switch.
+
+        Args:
+            site_name: The site's internal name, such as ``default``.
+            payload: The complete SNMP settings with ``key`` set to ``snmp``,
+                booleans ``enabled`` (v1/v2c) and ``enabledV3``, and ``community``
+                if v1/v2c is enabled. Include the v3 credentials (``username``
+                and ``x_password``) when using v3. The controller validates them.
+
+        Returns:
+            The controller's data list with all fields retained. Both the request
+            and the response can contain credentials.
+
+        Raises:
+            UnifiDataError: If the response has no data list. The change may still
+                have been applied, so read the settings back before trying again.
+        """
+        self._validate_site_name(site_name)
+        self._validate_configuration_payload(payload)
+        if payload.get('key') != 'snmp':
+            raise ValueError("Expected the snmp settings section")
+        if not all(isinstance(payload.get(key), bool) for key in ('enabled', 'enabledV3')):
+            raise ValueError("Set both enabled and enabledV3 to booleans")
+        if payload['enabled']:
+            community = payload.get('community')
+            if not isinstance(community, str) or not community or any(c.isspace() for c in community):
+                raise ValueError("SNMP v1/v2c requires a nonempty community without whitespace")
+        path = f'/api/s/{site_name}/set/setting/snmp'
+        return self._written_records(self.request_json('POST', path, json_payload=payload), 'SNMP settings')
+
     def get_port_forward_stats(self, site_name: str) -> List[Dict[str, Any]]:
         """
         Fetch port forwarding statistics (e.g., packet/byte counts for rules).
